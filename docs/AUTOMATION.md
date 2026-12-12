@@ -49,12 +49,17 @@ needs a token for that sign-in. In a terminal on your own computer:
 claude setup-token
 ```
 
-It opens the browser, you approve, and it prints a long-lived token. Then store it as a repository
-secret (paste the token when asked; it is not shown or saved anywhere else):
+It opens the browser, you approve, and it prints a long-lived token starting with `sk-ant-oat`.
+Copy the whole token (it may wrap onto a second line), then store it as a repository secret:
 
 ```bash
-gh secret set CLAUDE_CODE_OAUTH_TOKEN --repo drabid09/health-check
+sh scripts/store-claude-token.sh
 ```
+
+The script reads the token from the clipboard, removes the line break the terminal's wrapping
+adds, checks it looks like a token, stores it with `gh secret set`, and clears the clipboard. It
+never displays the token. Pasting into the `gh secret set` prompt by hand is unreliable: a wrapped
+token contains a line break, and the prompt stops at it, storing an empty or truncated secret.
 
 Then re-run everything once: Actions → investigations → Run workflow → tick "Re-run every investigation".
 
