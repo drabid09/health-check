@@ -132,7 +132,7 @@ setting. Run the tests with:
 | Retrieval | SQLite FTS5 (BM25, Porter stemming) over the version-controlled corpus |
 | Analysis | Claude API via the Anthropic SDK, structured outputs, pluggable provider interface |
 | Charts | server-rendered SVG from source series |
-| CI | GitHub Actions: tests on Python 3.9 and 3.12; scheduled corpus refresh |
+| CI | GitHub Actions: tests on Python 3.12 and 3.13; scheduled corpus refresh |
 
 The brief preferred Next.js, PostgreSQL with PostGIS and pgvector, and a multi-agent design. The
 first version uses simpler equivalents so that the whole pipeline works with one process and no

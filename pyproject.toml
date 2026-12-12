@@ -15,7 +15,7 @@ dependencies = [
     "python-multipart>=0.0.9",
     "sqlalchemy>=2.0",
     "pydantic>=2.6",
-    "anthropic>=0.60",
+    "anthropic>=0.60,<2",
 ]
 
 [project.optional-dependencies]
