@@ -1,0 +1,535 @@
+{
+ "schema": 1,
+ "id": 4,
+ "mode": "answer",
+ "question": "How common is snakebite in Nepal, and how many people who are bitten get antivenom in time?",
+ "asked_by": "drabid09",
+ "analysis": null,
+ "context": [],
+ "revision": 1,
+ "gap_issue": 5,
+ "generated": "2026-12-12 16:09 UTC",
+ "model_ready": true,
+ "model": "claude_code:claude-opus-5-5",
+ "answer": [
+  {
+   "statement": "Short answer: these documents can't tell you how common snakebite is in Nepal as a rate, or what share of all people bitten get antivenom in time. Every Nepal snakebite source here is a study from one hospital or a trial. They describe people who reached those hospitals, not the national population or any community. What they do show is that snakebite is a large clinical burden in the Terai and that delay before antivenom is a recurring problem. None of these items has been checked by a person on the platform, so confidence is at most moderate.",
+   "basis": "evidence",
+   "refs": [
+    "R10",
+    "R12",
+    "R13",
+    "R9",
+    "R11"
+   ],
+   "confidence": "moderate",
+   "caveat": "These are facility-level studies (Bharatpur, Bheri, Lahan/Siraha, and three Terai trial centres). They are not national surveillance and not measurements of any specific community."
+  },
+  {
+   "statement": "How common: the only national-level statement is the general claim that snakebite envenomation affects thousands of people in Nepal each year. That source was published in 2016 and its data are from 2007. It gives no rate and no method for the figure. Hospital volumes give a sense of scale. Bharatpur Hospital (Chitwan, Terai) saw 342 snakebite patients between April and September 2007. Bheri Hospital (south-western Nepal) admitted 476 between May and December 2017. Lahan Hospital (Siraha) saw 3,499 between April 2014 and March 2024, about 350 a year.",
+   "basis": "evidence",
+   "refs": [
+    "R10",
+    "R12",
+    "R13"
+   ],
+   "confidence": "moderate",
+   "caveat": "Hospital caseloads depend on catchment size, referral patterns and whether people seek care at all, so they cannot be turned into incidence. The 'thousands annually' statement is a background claim in a 2016 paper, not a measured estimate."
+  },
+  {
+   "statement": "Most bites seen in hospital are not envenomed, and the share varies a lot between hospitals. At Lahan, 4.6% of patients (160 of 3,499) had systemic envenomation, 70% of them with neurotoxicity. At Bheri, 29% (139 of 476) had signs of envenomation, 91% of those neurotoxic. At Lahan, 73.2% of bites happened in the monsoon, and night-time bites during sleep were strongly linked to envenomation (odds ratio 28.4).",
+   "basis": "evidence",
+   "refs": [
+    "R13",
+    "R12"
+   ],
+   "confidence": "moderate",
+   "caveat": "The two hospitals used different definitions and populations, so the figures cannot be pooled. The associations come from observational data."
+  },
+  {
+   "statement": "Who gets antivenom: among envenomed patients who reached hospital, most received it. That was 124 of 139 (89%) at Bheri in 2017 and 34 of 39 enrolled envenomed patients at Bharatpur in 2007. But at Lahan, 11.25% of envenomed patients died before antivenom could be given, often arriving in cardiac arrest.",
+   "basis": "evidence",
+   "refs": [
+    "R12",
+    "R10",
+    "R13"
+   ],
+   "confidence": "moderate",
+   "caveat": "The denominators are envenomed hospital patients only. People who died at home, went only to traditional healers, or never reached hospital are not counted, so these figures overstate antivenom coverage among all people bitten."
+  },
+  {
+   "statement": "Timing: delays are common and appear to matter. At Lahan (2014 to 2024), the median time from bite to arrival was 4.8 hours, only 3.5% arrived within the first hour, and arriving after 6 hours was linked to higher odds of death (odds ratio 4.2). At Bharatpur (2007), antivenom was given a median of 4.3 hours after the bite. At Bheri (2017), median arrival time was shorter, at 1.5 hours (IQR 0.8 to 4).",
+   "basis": "evidence",
+   "refs": [
+    "R13",
+    "R10",
+    "R12"
+   ],
+   "confidence": "moderate",
+   "caveat": "The link between delay and death is observational and may be confounded by bite severity or snake species. None of these studies defines 'in time' as a coverage indicator, so the share treated in time cannot be calculated from them."
+  },
+  {
+   "statement": "Many deaths happen before people reach care. At Bheri, 6 of the 10 deaths were before hospital. In the Terai dosing trial, 3 of the 8 deaths happened in transit. At Lahan, the overall hospital case fatality was 1.66% but 36.25% among systemically envenomed patients. Bharatpur reported 21% case fatality among enrolled envenomed patients in 2007.",
+   "basis": "evidence",
+   "refs": [
+    "R12",
+    "R9",
+    "R13",
+    "R10"
+   ],
+   "confidence": "moderate",
+   "caveat": "Deaths before hospital are counted only when the person was eventually brought in. Deaths at home are invisible in all of these sources."
+  },
+  {
+   "statement": "Harmful first aid and use of traditional healers are common among people who reach hospital, and they may add to delay. At Bheri, 68% used non-recommended first aid, including 58% who applied a tourniquet, and 9% consulted traditional healers. At Lahan, 25.5% used tourniquets, which was associated with higher odds of death (odds ratio 1.9). At Bharatpur in 2007, no enrolled patient had received the recommended first aid.",
+   "basis": "evidence",
+   "refs": [
+    "R12",
+    "R13",
+    "R10"
+   ],
+   "confidence": "moderate",
+   "caveat": "These are hospital populations. Practices among people who never come to hospital are unknown and may differ."
+  },
+  {
+   "statement": "Getting antivenom in time is not the whole question; whether it works also matters. A randomised trial at three Terai centres (2011 to 2012) concluded that the Indian polyvalent antivenom used in Nepal performs poorly against neurotoxic envenoming. Krait bites did worse than cobra bites. In the same trial, 8.4% of patients who received antivenom had severe anaphylaxis. A 2025 case report notes that this antivenom does not neutralise pit viper venom and recommends a syndrome-based approach. A 2017 item argues that Nepal needs an effective, affordable polyvalent antivenom, but only its title is available here.",
+   "basis": "evidence",
+   "refs": [
+    "R11",
+    "R9",
+    "R15",
+    "R8"
+   ],
+   "confidence": "moderate",
+   "caveat": "The trial data are from 2011 to 2012 and the antivenom products in use now may differ. R15 is a single case report. For R8 only the title and subject terms are available."
+  },
+  {
+   "statement": "General background: community-based surveys in South Asia, including some in the Nepal Terai, have generally found far more bites and deaths than hospital records show. Many victims go first or only to traditional healers, and many deaths happen at home or in transit. A population-level view of 'antivenom in time' would also need to look at distance and transport, antivenom stock at peripheral facilities, staff training, and cost to the patient.",
+   "basis": "ai_hypothesis",
+   "refs": [],
+   "confidence": "low",
+   "caveat": "This is general public-health knowledge, not drawn from this repository's data. It should be checked against Nepal community survey data and Ministry of Health records before being relied on."
+  },
+  {
+   "statement": "Other repository items do not answer this question. R1 is an illustrative antenatal care example. R2 to R7 are national DHS and World Bank indicators on general barriers to care for women, HIV test knowledge, and community health worker density. For example, 35.3% of women nationally reported big problems getting money for treatment in 2022 (R2). That could be relevant to whether people can pay for snakebite care, but the indicator does not measure snakebite care.",
+   "basis": "evidence",
+   "refs": [
+    "R1",
+    "R2",
+    "R6",
+    "R7"
+   ],
+   "confidence": "moderate",
+   "caveat": "Applying general access-barrier indicators to snakebite care would be an assumption. These are national or provincial figures."
+  }
+ ],
+ "not_answerable": [
+  "national snakebite incidence rate per 100,000 population in Nepal, preferably recent and broken down by province and district",
+  "community-based (household survey) snakebite incidence and mortality in the Nepal Terai, including deaths that occur at home or before reaching a facility",
+  "proportion of all people bitten by snakes in Nepal (not only hospital attendees) who receive antivenom, and the proportion who receive it within a defined time after the bite",
+  "national Ministry of Health or HMIS data on snakebite cases, deaths and antivenom use reported by health facilities in Nepal",
+  "antivenom stock availability and stock-outs at primary health care centres and designated snakebite treatment centres in Nepal",
+  "distance and travel time from communities to the nearest facility able to give antivenom in Terai districts of Nepal",
+  "out-of-pocket costs to patients for snakebite treatment and antivenom in Nepal"
+ ],
+ "flags": [
+  "Lowered confidence of \"Other repository items do not answer this question. R1 is an illustrat…\" to moderate: none of its sources has been checked by a person."
+ ],
+ "note": "",
+ "sources": [
+  {
+   "ref": "R1",
+   "key": "investigation:example-antenatal-care",
+   "kind": "investigation",
+   "source": "Investigation in this repository (worked example)",
+   "title": "Example: low antenatal care attendance",
+   "country": "",
+   "years": [
+    null,
+    null
+   ],
+   "url": "example-antenatal-care/"
+  },
+  {
+   "ref": "R2",
+   "key": "dhs:RH_PAHC_W_MON",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Problems in accessing health care: Getting money for treatment",
+   "country": "Nepal",
+   "years": [
+    2001,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_PAHC_W_MON"
+  },
+  {
+   "ref": "R3",
+   "key": "dhs:RH_PAHC_W_PRM",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Problems in accessing health care: Getting permission to go for treatment",
+   "country": "Nepal",
+   "years": [
+    2001,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_PAHC_W_PRM"
+  },
+  {
+   "ref": "R4",
+   "key": "dhs:HA_CPHT_M_KNW",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Men who know where to get an HIV test",
+   "country": "Nepal",
+   "years": [
+    2006,
+    2016
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=HA_CPHT_M_KNW"
+  },
+  {
+   "ref": "R5",
+   "key": "dhs:HA_CPHT_W_KNW",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Women who know where to get an HIV test",
+   "country": "Nepal",
+   "years": [
+    2006,
+    2016
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=HA_CPHT_W_KNW"
+  },
+  {
+   "ref": "R6",
+   "key": "dhs:RH_PAHC_W_MON:subnational",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Problems in accessing health care: Getting money for treatment (by region / province)",
+   "country": "Nepal",
+   "years": [
+    2001,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_PAHC_W_MON"
+  },
+  {
+   "ref": "R7",
+   "key": "worldbank:SH.MED.CMHW.P3",
+   "kind": "indicator",
+   "source": "World Bank Open Data",
+   "title": "Community health workers (per 1,000 people)",
+   "country": "Nepal",
+   "years": [
+    2004,
+    2004
+   ],
+   "url": "https://data.worldbank.org/indicator/SH.MED.CMHW.P3?locations=NP"
+  },
+  {
+   "ref": "R8",
+   "key": "MED:29147044",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Effective, polyvalent, affordable antivenom needed to treat snakebite in Nepal.",
+   "country": "Nepal",
+   "years": [
+    2017,
+    2017
+   ],
+   "url": "https://europepmc.org/article/MED/29147044"
+  },
+  {
+   "ref": "R9",
+   "key": "PM:31205473",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Acute Severe Anaphylaxis in Nepali Patients with Neurotoxic Snakebite Envenoming Treated with the VINS Polyvalent Antivenom.",
+   "country": "Nepal",
+   "years": [
+    2019,
+    2019
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31205473/"
+  },
+  {
+   "ref": "R10",
+   "key": "MED:26998219",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "A season of snakebite envenomation: presentation patterns, timing of care, anti-venom use, and case fatality rates from a hospital of southcentral Nepal.",
+   "country": "Nepal",
+   "years": [
+    2016,
+    2016
+   ],
+   "url": "https://europepmc.org/article/MED/26998219"
+  },
+  {
+   "ref": "R11",
+   "key": "MED:28510574",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Dose of antivenom for the treatment of snakebite with neurotoxic envenoming: Evidence from a randomised controlled trial in Nepal.",
+   "country": "Nepal",
+   "years": [
+    2017,
+    2017
+   ],
+   "url": "https://europepmc.org/article/MED/28510574"
+  },
+  {
+   "ref": "R12",
+   "key": "MED:36611273",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "A prospective study of snakebite in a tertiary care hospital in south-western Nepal.",
+   "country": "Nepal",
+   "years": [
+    2023,
+    2023
+   ],
+   "url": "https://europepmc.org/article/MED/36611273"
+  },
+  {
+   "ref": "R13",
+   "key": "MED:42024485",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Clinico-epidemiological profile of snakebite cases in Siraha District, Nepal: a 10-year retrospective study.",
+   "country": "Nepal",
+   "years": [
+    2026,
+    2026
+   ],
+   "url": "https://europepmc.org/article/MED/42024485"
+  },
+  {
+   "ref": "R14",
+   "key": "PM:34622201",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Assessing the practicalities of joint snakebite and dog rabies control programs: Commonalities and potential pitfalls.",
+   "country": "Nepal",
+   "years": [
+    2021,
+    2021
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34622201/"
+  },
+  {
+   "ref": "R15",
+   "key": "MED:41541941",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "A Case of Suspected Pit Viper Bite in Rural Nepal: Lessons for Snakebite Care.",
+   "country": "Nepal",
+   "years": [
+    2025,
+    2025
+   ],
+   "url": "https://europepmc.org/article/MED/41541941"
+  },
+  {
+   "ref": "R16",
+   "key": "PM:36619819",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Snakebite envenoming at MSF: A decade of clinical challenges and antivenom access issues.",
+   "country": "Ethiopia",
+   "years": [
+    2022,
+    2022
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36619819/"
+  },
+  {
+   "ref": "R17",
+   "key": "PM:35296460",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Situation of snakebite, antivenom market and access to antivenoms in ASEAN countries.",
+   "country": "Thailand",
+   "years": [
+    2022,
+    2022
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35296460/"
+  },
+  {
+   "ref": "R18",
+   "key": "PM:36936749",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Availability, accessibility and use of antivenom for snakebite envenomation in Africa with proposed strategies to overcome the limitations.",
+   "country": "Ethiopia",
+   "years": [
+    2023,
+    2023
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36936749/"
+  },
+  {
+   "ref": "R19",
+   "key": "PM:39197595",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Enhancing snakebite management: The role of small molecule therapeutics in complementing antivenom strategies.",
+   "country": "Bangladesh",
+   "years": [
+    2024,
+    2024
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39197595/"
+  },
+  {
+   "ref": "R20",
+   "key": "PM:17996842",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Low incidence of early reactions to horse-derived F(ab')(2) antivenom for snakebites in Thailand.",
+   "country": "Thailand",
+   "years": [
+    2007,
+    2007
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17996842/"
+  }
+ ],
+ "data": [
+  {
+   "ref": "R2",
+   "key": "dhs:RH_PAHC_W_MON",
+   "title": "Problems in accessing health care: Getting money for treatment",
+   "source": "The DHS Program",
+   "note": "",
+   "trend": {
+    "first_year": 2001,
+    "first_value": 66.3,
+    "last_year": 2022,
+    "last_value": 35.3,
+    "direction": "decreasing",
+    "points": 5
+   },
+   "points": [
+    [
+     2001,
+     66.3
+    ],
+    [
+     2006,
+     38.8
+    ],
+    [
+     2011,
+     46.8
+    ],
+    [
+     2016,
+     54.9
+    ],
+    [
+     2022,
+     35.3
+    ]
+   ]
+  },
+  {
+   "ref": "R3",
+   "key": "dhs:RH_PAHC_W_PRM",
+   "title": "Problems in accessing health care: Getting permission to go for treatment",
+   "source": "The DHS Program",
+   "note": "",
+   "trend": {
+    "first_year": 2001,
+    "first_value": 17,
+    "last_year": 2022,
+    "last_value": 16.1,
+    "direction": "decreasing",
+    "points": 5
+   },
+   "points": [
+    [
+     2001,
+     17
+    ],
+    [
+     2006,
+     7
+    ],
+    [
+     2011,
+     12.6
+    ],
+    [
+     2016,
+     23.5
+    ],
+    [
+     2022,
+     16.1
+    ]
+   ]
+  },
+  {
+   "ref": "R4",
+   "key": "dhs:HA_CPHT_M_KNW",
+   "title": "Men who know where to get an HIV test",
+   "source": "The DHS Program",
+   "note": "",
+   "trend": {
+    "first_year": 2006,
+    "first_value": 69.8,
+    "last_year": 2016,
+    "last_value": 58.1,
+    "direction": "decreasing",
+    "points": 3
+   },
+   "points": [
+    [
+     2006,
+     69.8
+    ],
+    [
+     2011,
+     57.4
+    ],
+    [
+     2016,
+     58.1
+    ]
+   ]
+  },
+  {
+   "ref": "R5",
+   "key": "dhs:HA_CPHT_W_KNW",
+   "title": "Women who know where to get an HIV test",
+   "source": "The DHS Program",
+   "note": "",
+   "trend": {
+    "first_year": 2006,
+    "first_value": 34.8,
+    "last_year": 2016,
+    "last_value": 33.8,
+    "direction": "stable",
+    "points": 3
+   },
+   "points": [
+    [
+     2006,
+     34.8
+    ],
+    [
+     2011,
+     38.1
+    ],
+    [
+     2016,
+     33.8
+    ]
+   ]
+  }
+ ]
+}
