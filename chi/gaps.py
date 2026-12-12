@@ -178,6 +178,9 @@ def main(argv=None):
     Path("gap-result.json").write_text(json.dumps(result, indent=1, ensure_ascii=False))
     Path(os.environ.get("SUMMARY_FILE", "gap-summary.md")).write_text(summary_markdown(result))
     print("found_something=%s" % str(result["found_something"]).lower())
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+            fh.write("found=%s\n" % str(result["found_something"]).lower())
     return 0
 
 

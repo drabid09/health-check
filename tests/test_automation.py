@@ -12,7 +12,8 @@ WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
 
 
 def test_every_workflow_is_valid_and_never_interpolates_untrusted_text_into_a_shell():
-    assert {w.name for w in WORKFLOWS} == {"ask.yml", "ci.yml", "harvest-literature.yml", "investigations.yml", "refresh-reference-data.yml", "selfcheck.yml"}
+    assert {w.name for w in WORKFLOWS} == {"ask.yml", "ci.yml", "harvest-literature.yml", "investigations.yml", "refresh-reference-data.yml",
+                                           "resolve-gap.yml", "selfcheck.yml"}
     for w in WORKFLOWS:
         doc = yaml.safe_load(w.read_text())
         assert doc["jobs"], w.name
@@ -73,3 +74,52 @@ def test_self_check_reports_failures_warnings_and_passes(tmp_path, monkeypatch):
     text, failed = selfcheck.render(results + selfcheck.check_workflows(wf))
     assert failed == 2 and text.index("FAILED") < text.index("Warning") < text.index("| **OK**")
     assert selfcheck.check_site(None)[0][0] == selfcheck.WARN
+
+
+def test_follow_up_questions_carry_their_conversation(monkeypatch):
+    import base64
+    from chi.llm import provider as provider_mod
+    from conftest import FakeProvider
+    turns = [{"q": "How has antenatal care attendance changed?", "a": "It rose."}]
+    body = "and why?\n\n<!-- chi-context:%s -->" % base64.b64encode(json.dumps(turns).encode()).decode()
+    assert ask.question_from_issue("and why?", body) == "and why?" and ask.context_from_issue(body) == turns
+    assert ask.context_from_issue("no context here") == [] and ask.context_from_issue("<!-- chi-context:!!! -->") == []
+    provider_mod.set_provider(FakeProvider(refs=("R1",)))
+    rec = ask.build_answer("and why?", 4, context=turns)
+    assert rec["sources"], "a short follow-up is searched together with the question it follows"
+    prompt = provider_mod.get_provider().calls[0]["user"]
+    assert "Earlier in this conversation:" in prompt and "Asked: How has antenatal care attendance changed?" in prompt
+
+
+def test_a_question_nothing_matches_still_gets_a_labelled_general_answer():
+    from chi.llm import provider as provider_mod
+    from conftest import FakeProvider
+    provider_mod.set_provider(FakeProvider(refs=()))
+    rec = ask.build_answer("zzzz qqqq", 6)
+    assert rec["sources"] == [] and rec["model_ready"] and "general knowledge" in rec["note"]
+    assert all(f["basis"] == "ai_hypothesis" for f in rec["answer"])            # nothing to cite, so nothing is presented as sourced
+    assert "No document in the repository matched" in provider_mod.get_provider().calls[0]["user"]
+
+
+def test_gap_tasks_open_only_for_real_unanswered_parts(monkeypatch):
+    calls = []
+    monkeypatch.setattr(ask.subprocess, "run", lambda cmd, **kw: calls.append(cmd) or type("R", (), {"stdout": "https://github.com/o/r/issues/41\n"})())
+    base = {"id": 7, "question": "Q?", "mode": "answer", "model_ready": True, "not_answerable": ["district data"]}
+    assert ask.open_gap(dict(base), "o/r") == 41
+    assert calls[0][:3] == ["gh", "issue", "create"] and "data-gap" in calls[0] and calls[1][:3] == ["gh", "workflow", "run"]
+    assert "question_issue=7" in calls[1] and "gap_issue=41" in calls[1]
+    calls.clear()
+    assert ask.open_gap(dict(base, not_answerable=[]), "o/r") is None             # fully answered
+    assert ask.open_gap(dict(base, model_ready=False), "o/r") is None             # no model judged it
+    assert ask.open_gap(dict(base, mode="analysis"), "o/r") is None and calls == []
+
+
+def test_gap_search_plan_and_query_cleaning(monkeypatch):
+    from chi import gaps
+    assert gaps.clean_query('stunting[MeSH Terms] AND "Karnali"; DROP') == 'stunting AND "Karnali" DROP'
+    p = gaps.plan("Why is childhood stunting high in Humla district?", ["district-level stunting prevalence"])
+    assert p["pubmed_queries"] and "testland" not in p["pubmed_queries"][0].lower() and p["needs_people"] == []
+    result = {"plan": p, "literature_added": {"TST": 3, "WLD": 2}, "indicators_added": [{"code": "X", "name": "Stunting prevalence"}],
+              "found_something": True, "needs_people": ["Measure children in Humla"]}
+    text = gaps.summary_markdown(result)
+    assert "Added 3 new research record(s) for Testland" in text and "worldwide evidence reviews" in text and "Measure children in Humla" in text

@@ -6,7 +6,9 @@
   var REPO = document.body.dataset.repo;
   var API = "https://api.github.com/repos/" + REPO;
   var S = { site: null, docs: null, idf: {}, token: localStorage.getItem("chi.token") || "", speak: localStorage.getItem("chi.speak") === "1",
-            filter: { kind: "all", source: "", country: "" }, shards: {}, compare: null, mode: "answer" };
+            filter: { kind: "all", source: "", country: "" }, shards: {}, compare: null, mode: "answer", history: [], vocab: null, vocabSet: {} };
+  var MODES = [["answer", "Quick answer"], ["analysis", "Full analysis"]];
+  function setMode(m) { S.mode = m; $("q").placeholder = m === "analysis" ? "Describe a problem to analyse" : "Ask about the data, or just say hello"; }
 
   // ---------- small helpers
   function el(tag, attrs, kids) {
@@ -230,15 +232,22 @@
     if (!m) return null;
     try { var bin = atob(m[1]), bytes = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return JSON.parse(new TextDecoder().decode(bytes)); } catch (e) { return null; }
   }
-  function waitForAnswer(number, onTick) {
+  function latestAnswer(comments) {
+    var best = null;
+    comments.forEach(function (c) { var a = decodeAnswer(c.body); if (a && (!best || (a.revision || 1) >= (best.revision || 1))) best = a; });
+    return best;
+  }
+  function waitForAnswer(number, onTick, afterRevision, limitSecs) {
     var started = Date.now();
     return new Promise(function (resolve, reject) {
       (function poll() {
         gh("/issues/" + number + "/comments").then(function (comments) {
-          for (var i = 0; i < comments.length; i++) { var a = decodeAnswer(comments[i].body); if (a) return resolve(a); }
+          var a = latestAnswer(comments);
+          if (a && (a.revision || 1) > (afterRevision || 0)) return resolve(a);
           var secs = Math.round((Date.now() - started) / 1000);
-          if (secs > 600) return reject(new Error("No answer after ten minutes. Check the Actions tab of the repository."));
-          onTick(secs); setTimeout(poll, S.token ? 5000 : 15000);
+          if (secs > (limitSecs || 600)) return reject(new Error("No answer after ten minutes. Check the Actions tab of the repository."));
+          if (onTick) onTick(secs);
+          setTimeout(poll, S.token ? 5000 : 15000);
         }).catch(reject);
       })();
     });
@@ -329,38 +338,145 @@
     u.onstart = function () { setState("speaking"); }; u.onend = function () { setState("idle"); };
     window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
   }
+  function b64(obj) { return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))); }
+  function gist(a) { return a.analysis ? a.analysis.headline : ((a.answer || [])[0] || {}).statement || a.note || ""; }
+  function say(text, chips) {
+    var bubble = el("div", { class: "bubble me" }, [el("p", { text: text })]);
+    if (chips && chips.length) bubble.appendChild(el("div", { class: "chips inline" }, chips.map(function (c) {
+      return el("button", { type: "button", class: "chip", text: c[0], onclick: function () { c[1](); } });
+    })));
+    $("thread").appendChild(bubble); bubble.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return bubble;
+  }
+  function followUps(q, a, host) {
+    var topic = q.replace(/[?.!]+$/, "");
+    var chips = [];
+    if (!a.analysis) chips.push(["What should we do about it?", function () { S.mode = "analysis"; segmented($("mode"), MODES, "analysis", setMode); ask("What should be done about this: " + topic); }]);
+    chips.push(["Who is most affected?", function () { ask("Who is most affected?"); }]);
+    chips.push(["What has been tried elsewhere?", function () { ask("What have other countries done about this?"); }]);
+    chips.push(["See the data", function () { location.hash = "#/explore?q=" + encodeURIComponent(topic); }]);
+    host.appendChild(el("div", { class: "chips inline" }, chips.map(function (c) { return el("button", { type: "button", class: "chip", text: c[0], onclick: c[1] }); })));
+  }
   function askClaude(q, turn) {
     var status = el("div", { class: "pending", role: "status" }, [el("span", { class: "mini-orb" }), el("span", { text: "Sending the question to GitHub…" })]);
     turn.appendChild(status); setState("thinking");
     function fail(err) { status.className = "notice n-warn"; status.textContent = err.message; setState("idle"); }
-    var deep = S.mode === "analysis";
-    gh("/issues", { method: "POST", body: { title: q.length > 90 ? q.slice(0, 87) + "…" : q, body: q, labels: deep ? ["question", "analysis"] : ["question"] } }).then(function (issue) {
+    var deep = S.mode === "analysis", number = 0;
+    var body = q + (S.history.length ? "\n\n<!-- chi-context:" + b64(S.history.slice(-3)) + " -->" : "");
+    gh("/issues", { method: "POST", body: { title: q.length > 90 ? q.slice(0, 87) + "…" : q, body: body, labels: deep ? ["question", "analysis"] : ["question"] } }).then(function (issue) {
+      number = issue.number;
       status.lastChild.textContent = deep ? "Claude is analysing this from several perspectives on GitHub. This takes a few minutes." : "Claude is reading the sources on GitHub. This usually takes about a minute.";
       return waitForAnswer(issue.number, function (secs) { status.lastChild.textContent = (deep ? "Claude is working through the analysis on GitHub… " : "Claude is writing the answer on GitHub… ") + secs + " s"; });
-    }).then(function (a) { status.remove(); turn.appendChild(renderAnswer(a)); setState("idle"); speak(a); }).catch(fail);
+    }).then(function (a) {
+      status.remove(); setState("idle");
+      var box = renderAnswer(a); turn.appendChild(box);
+      S.history.push({ q: q, a: gist(a).slice(0, 400) });
+      speak(a);
+      if (a.gap_issue) {
+        var note = el("div", { class: "pending gap", role: "status" }, [el("span", { class: "mini-orb" }), el("span", { text: "Part of this could not be answered from the data. I have opened task #" + a.gap_issue + " and am searching the sources for it. This answer updates itself if something is found." })]);
+        turn.appendChild(note);
+        waitForAnswer(number, null, a.revision || 1, 900).then(function (b) {
+          note.remove(); var fresh = renderAnswer(b); box.replaceWith(fresh); box = fresh;
+          turn.insertBefore(el("div", { class: "notice n-info" }, [el("span", { class: "n-icon", text: "i" }), el("span", { text: "Updated: new data was found and added to the repository, and the answer above was written again with it." })]), fresh);
+          S.history[S.history.length - 1].a = gist(b).slice(0, 400);
+        }).catch(function () { note.className = "notice n-info"; note.textContent = "The search for the missing part is still running or found nothing new. Task #" + a.gap_issue + " records the outcome; anything only people can supply stays listed there."; });
+      }
+      followUps(q, a, turn);
+    }).catch(fail);
   }
-  function ask(q) {
+
+  // Everyday conversation is answered in the page; it never needs the data or Claude.
+  var EXAMPLES = "Try: “maternal mortality”, “why is stunting high in Karnali?”, or switch to Full analysis and describe a problem.";
+  var SMALL = [
+    [/^(hi+|hello+|hey+|namaste|namaskar|good (morning|afternoon|evening|day))\b/i, "Namaste. I look things up in the public health data held in this repository and help you think a problem through. What would you like to look at?"],
+    [/\b(how are you|how r u|what'?s up|sup\b|how('?s| is) it going|how do you do)/i, "All good here, and ready to work. Tell me a health problem or an indicator and I will show what the data says. " + EXAMPLES],
+    [/\b(who are you|what are you|your name|what can you do|what do you do|how do you work|help me|^help)\b/i, "I am the assistant for this repository’s public health data. I can chart an indicator over time, find research, compare Nepal with five other countries, answer questions with sources, and run a full analysis of a problem with options for what to do. When I cannot answer from the data, I say so and open a task that goes looking for it."],
+    [/\b(thank(s| you)|dhanyabad|appreciate)/i, "You are welcome. Anything else you want to look into?"],
+    [/^(bye|goodbye|see you|good night)\b/i, "Goodbye. Your questions and answers are kept under History."],
+    [/^(ok(ay)?|cool|nice|great|good|alright|got it|i see|hmm+)[.! ]*$/i, "Good. What shall we look at next?"],
+    [/^(yes|yeah|yep|no|nope|maybe)[.! ]*$/i, "Tell me a little more about what you want to look at, and I will take it from there."]
+  ];
+  var FOLLOW = /^(and|but|so|also|what about|how about|why|who|where|when|which|is it|does it|what should|what has)\b|\b(it|this|that|these|those|they|them|there)\b/i;
+  function smallTalk(q) { for (var i = 0; i < SMALL.length; i++) if (SMALL[i][0].test(q.trim())) return SMALL[i][1]; return null; }
+  function distance(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i]; var low = i;
+      for (j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (cur[j] < low) low = cur[j]; }
+      if (low > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  function vocabulary() {
+    if (S.vocab) return S.vocab;
+    var count = {};
+    (S.docs || []).forEach(function (d) { (d._t.match(/[a-z]{4,}/g) || []).forEach(function (w) { count[w] = (count[w] || 0) + 1; }); });
+    S.vocab = Object.keys(count).filter(function (w) { return count[w] >= 3; }).map(function (w) { return [w, count[w]]; });
+    S.vocabSet = count;
+    return S.vocab;
+  }
+  function correct(q) {
+    var vocab = vocabulary(), changes = [], fixed = q;
+    (q.toLowerCase().match(/[a-z]{4,}/g) || []).forEach(function (w) {
+      if (STOP[w] || S.vocabSet[w]) return;
+      var max = w.length <= 5 ? 1 : 2, best = null;
+      vocab.forEach(function (v) { if (v[1] < 12 || v[0][0] !== w[0] || (w.length <= 5 && v[0][1] !== w[1])) return; var d = distance(w, v[0], max); if (d <= max && (!best || d < best[1] || (d === best[1] && v[1] > best[2]))) best = [v[0], d, v[1]]; });
+      if (best) { changes.push([w, best[0]]); fixed = fixed.replace(new RegExp(w, "i"), best[0]); }
+    });
+    return { q: fixed, changes: changes };
+  }
+  function ask(q, exact) {
     q = q.trim(); if (!q) return;
     document.body.classList.add("talking");
-    var thread = $("thread"), turn = el("section", { class: "turn" });
-    thread.appendChild(el("div", { class: "bubble you", text: q })); thread.appendChild(turn);
+    var thread = $("thread");
+    thread.appendChild(el("div", { class: "bubble you", text: q }));
+    var talk = smallTalk(q);
+    if (talk) { say(talk, ["Maternal mortality", "Child stunting", "Antenatal care coverage"].map(function (c) { return [c, function () { ask(c); }]; })); return; }
+    var turn = el("section", { class: "turn" }); thread.appendChild(turn);
     setState("thinking");
     loadDocs().then(function () {
-      var inds = search(q, { kind: "indicator", limit: 3 }), papers = search(q, { kind: "literature", limit: 5 });
-      var qt = terms(q), invs = (S.site.investigations || []).filter(function (c) { var hay = (c.title + " " + (c.concern || "")).toLowerCase(); return qt.some(function (t) { return hay.indexOf(t) >= 0; }); });
-      if (!inds.length && !papers.length && !invs.length) turn.appendChild(el("p", { class: "none", text: "Nothing in the repository matches those words. Try other terms; the search is by keyword." }));
+      var searched = q;
+      if (!exact) {
+        var fix = correct(q);
+        if (fix.changes.length) {
+          searched = fix.q;
+          turn.appendChild(el("p", { class: "sub" }, ["Showing results for ", el("strong", { text: searched }), ". ", el("a", { href: "#", text: "Search for exactly “" + q + "” instead", onclick: function (e) { e.preventDefault(); ask(q, true); } })]));
+        }
+      }
+      // A follow-up ("and in Karnali?", "why is that?") leans on the previous question; a new topic does not.
+      var follow = S.history.length && (terms(searched).length === 0 || FOLLOW.test(searched));
+      var probe = follow ? S.history[S.history.length - 1].q + " " + searched : searched;
+      var inds = search(probe, { kind: "indicator", limit: 3 }), papers = search(probe, { kind: "literature", limit: 5 });
+      var qt = terms(probe), invs = (S.site.investigations || []).filter(function (c) { var hay = (c.title + " " + (c.concern || "")).toLowerCase(); return qt.some(function (t) { return hay.indexOf(t) >= 0; }); });
+      var nothing = !inds.length && !papers.length && !invs.length;
+      if (nothing) {
+        var near = vocabulary().filter(function (v) { return qt.some(function (t) { return v[0].indexOf(t.slice(0, 4)) === 0; }); }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 5);
+        turn.appendChild(el("p", { text: "I could not find “" + searched + "” in the data here." + (S.token ? " I am asking Claude anyway: you will get a general answer, clearly marked as such, and a task will be opened to look for data on it." : " The search is by keyword, so other words may work.") }));
+        var options = (near.length ? near.map(function (v) { return v[0]; }) : ["maternal mortality", "stunting", "immunization", "tuberculosis", "sanitation"]);
+        turn.appendChild(el("p", { class: "sub", text: "Did you mean one of these?" }));
+        turn.appendChild(el("div", { class: "chips inline" }, options.map(function (o) { return el("button", { type: "button", class: "chip", text: o, onclick: function () { ask(o); } }); })));
+      }
       if (inds.length) { turn.appendChild(el("h4", {}, ["From the data ", el("span", { class: "origin", text: "From the record" })])); turn.appendChild(el("div", { class: "cards" }, inds.map(function (d) { return seriesCard(d, true); }))); }
+      if (qt.length <= 1 && inds.length >= 3) {
+        // One broad word matches many things: ask which is meant instead of guessing.
+        var others = search(probe, { kind: "indicator", limit: 9 }).slice(3, 8);
+        if (others.length) { turn.appendChild(el("p", { class: "sub", text: "That is a broad word. Did you mean something more specific?" })); turn.appendChild(el("div", { class: "chips inline" }, others.map(function (d) { return el("button", { type: "button", class: "chip", text: d.t.length > 60 ? d.t.slice(0, 57) + "…" : d.t, onclick: function () { ask(d.t, true); } }); }))); }
+      }
       if (papers.length) { turn.appendChild(el("h4", { text: "Research in the corpus" })); turn.appendChild(el("ul", { class: "papers" }, papers.map(paperItem))); }
       if (invs.length) { turn.appendChild(el("h4", { text: "Investigations" })); turn.appendChild(el("ul", { class: "papers" }, invs.map(function (c) { return el("li", { class: "paper" }, [el("a", { href: c.slug + "/index.html", text: c.title }), el("span", { class: "sub", text: " " + (c.place || "") })]); }))); }
-      turn.appendChild(el("p", { class: "sub" }, [el("a", { href: "#/explore?q=" + encodeURIComponent(q), text: "See all matches in Explore" })]));
-      if (S.token) askClaude(q, turn);
+      if (!nothing) turn.appendChild(el("p", { class: "sub" }, [el("a", { href: "#/explore?q=" + encodeURIComponent(searched), text: "See all matches in Explore" })]));
+      if (S.token) askClaude(searched, turn);
       else {
         setState("idle");
+        S.history.push({ q: searched, a: "" });
         turn.appendChild(el("div", { class: "notice n-info" }, [el("span", { class: "n-icon", text: "i" }), el("span", {}, [
           "For a written answer from Claude, connect GitHub once in ", el("a", { href: "#", text: "Settings", onclick: function (e) { e.preventDefault(); openSettings(); } }), ". Charts and sources above need no sign-in."])]));
       }
       turn.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    }).catch(function (e) { setState("idle"); turn.appendChild(el("p", { class: "warn-text", text: "The data could not be loaded: " + e.message })); });
   }
 
   // ---------- voice
@@ -456,7 +572,7 @@
         var d = el("details", { class: "past" }, [el("summary", {}, [el("strong", { text: i.title }), el("span", { class: "sub", text: " " + i.created_at.slice(0, 10) + (i.state === "open" ? " · waiting" : "") })])]);
         d.addEventListener("toggle", function () {
           if (!d.open || d.dataset.loaded) return; d.dataset.loaded = "1";
-          gh("/issues/" + i.number + "/comments").then(function (cs) { var a = null; cs.forEach(function (c) { a = a || decodeAnswer(c.body); }); d.appendChild(a ? renderAnswer(a) : el("p", { class: "none", text: "No answer has been posted yet." })); }).catch(function (e) { d.appendChild(el("p", { class: "warn-text", text: e.message })); });
+          gh("/issues/" + i.number + "/comments").then(function (cs) { var a = latestAnswer(cs); d.appendChild(a ? renderAnswer(a) : el("p", { class: "none", text: "No answer has been posted yet." })); }).catch(function (e) { d.appendChild(el("p", { class: "warn-text", text: e.message })); });
         });
         host.appendChild(d);
       });
@@ -495,7 +611,7 @@
     $("lede").textContent = "Answers come from the data stored in this repository: " + site.corpus.total.toLocaleString() + " documents, " + site.corpus.year_min + "–" + site.corpus.year_max + ". " +
       site.corpus.primary_total.toLocaleString() + " on " + (site.corpus.country || "the country") + (others.length ? ", the rest on " + others.map(function (c) { return c.name; }).join(", ") + " for comparison" : "") +
       ". Charts and sources appear at once. Claude’s written answer follows.";
-    segmented($("mode"), [["answer", "Quick answer"], ["analysis", "Full analysis"]], "answer", function (m) { S.mode = m; $("q").placeholder = m === "analysis" ? "Describe a problem to analyse" : "Ask about the data"; });
+    segmented($("mode"), MODES, "answer", setMode);
     ["Maternal mortality", "Antenatal care coverage", "Child stunting", "Diarrhoea in children under five", "Tuberculosis incidence", "Out-of-pocket health spending"].forEach(function (c) { $("chips").appendChild(el("button", { type: "button", class: "chip", text: c, onclick: function () { ask(c); } })); });
     $("ask-form").addEventListener("submit", function (e) { e.preventDefault(); var q = $("q").value; $("q").value = ""; ask(q); });
     $("q").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("ask-form").requestSubmit(); } });

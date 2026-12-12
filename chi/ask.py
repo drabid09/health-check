@@ -12,6 +12,7 @@ import base64
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -71,14 +72,24 @@ def retrieve(question, indicators=6, literature=8, elsewhere=5):
     return investigation_docs(question) + hits
 
 
-def answer_from_sources(question, hits, task=None, schema=ReferenceAnswer):
+def answer_from_sources(question, hits, task=None, schema=ReferenceAnswer, context=None):
     """Cited answer over retrieved documents. Returns (analysis, flags, meta); raises ProviderError."""
     names = ref_index.country_names()
     # Records without a stored abstract: read the abstract from PubMed now. It goes to the model only, never to disk.
     need = [d["meta"].get("pmid") for d in hits if d["kind"] == "literature" and d["meta"].get("pmid")
             and (d["meta"].get("abstract_withheld") or not d["body"] or d["body"].startswith(("MeSH:", "Topic:", "Keywords:")))]
     live = pubmed.abstracts(need)
-    lines = [task or prompts.REFERENCE_QA, "", "Question: %s" % question, ""]
+    lines = [task or prompts.REFERENCE_QA, ""]
+    if context:
+        lines.append("Earlier in this conversation:")
+        for turn in context[-3:]:
+            lines.append("Asked: %s" % str(turn.get("q", ""))[:300])
+            if turn.get("a"):
+                lines.append("Answered: %s" % str(turn["a"])[:500])
+        lines.append("")
+    lines += ["Question: %s" % question, ""]
+    if not hits:
+        lines.append("(No document in the repository matched this question.)")
     evidence = {}
     for i, doc in enumerate(hits, 1):
         ref = "R%d" % i
@@ -112,16 +123,21 @@ def data_points(hits):
     return out
 
 
-def build_answer(question, number=0, asked_by="", mode="answer"):
+def build_answer(question, number=0, asked_by="", mode="answer", context=None):
     """mode "answer": a short cited answer. mode "analysis": the multi-perspective analysis with options for action."""
     from .pipeline import engine
     from .pipeline.schemas import ProblemAnalysis
     question = question.strip()
     names = ref_index.country_names()
-    hits = retrieve(question, indicators=8, literature=12, elsewhere=10) if mode == "analysis" else retrieve(question)
+    context = [t for t in (context or []) if isinstance(t, dict) and t.get("q")][-3:]
+    # A short follow-up ("and in Karnali?") is searched together with the question it follows.
+    follow_up = bool(context) and (not ref_index.tokenize(question) or FOLLOW_UP.search(question))
+    search_for = "%s %s" % (context[-1]["q"], question) if follow_up else question
+    hits = retrieve(search_for, indicators=8, literature=12, elsewhere=10) if mode == "analysis" else retrieve(search_for)
     provider = get_provider()
     record = {
         "schema": 1, "id": int(number), "mode": mode, "question": question, "asked_by": asked_by, "analysis": None,
+        "context": context, "revision": 1, "gap_issue": None,
         "generated": engine.now().strftime("%Y-%m-%d %H:%M UTC"), "model_ready": False, "model": "",
         "answer": [], "not_answerable": [], "flags": [], "note": "",
         "sources": [{"ref": "R%d" % i, "key": d["key"], "kind": d["kind"], "source": d["source_label"], "title": d["title"],
@@ -129,15 +145,17 @@ def build_answer(question, number=0, asked_by="", mode="answer"):
                      "years": [d.get("year_start"), d.get("year_end")], "url": d.get("url", "")} for i, d in enumerate(hits, 1)],
         "data": data_points(hits),
     }
-    if not hits:
+    if not hits and not provider.available():
         record["note"] = "Nothing in the repository matches this question."
     elif provider.available():
         try:
-            if mode == "analysis":
-                analysis, flags, meta = answer_from_sources(question, hits, prompts.ANALYSIS, ProblemAnalysis)
+            if mode == "analysis" and hits:
+                analysis, flags, meta = answer_from_sources(question, hits, prompts.ANALYSIS, ProblemAnalysis, context)
                 record.update({"analysis": analysis, "flags": flags})
             else:
-                analysis, flags, meta = answer_from_sources(question, hits)
+                analysis, flags, meta = answer_from_sources(question, hits, context=context)
+                if not hits:
+                    record["note"] = "Nothing in the repository matched, so this is general knowledge, not drawn from the data here."
                 record.update({"answer": analysis["answer"], "not_answerable": analysis["not_answerable_from_sources"], "flags": flags})
             record.update({"model_ready": True, "model": "%s:%s" % (meta.get("provider"), meta.get("model"))})
         except ProviderError as exc:
@@ -150,6 +168,10 @@ def build_answer(question, number=0, asked_by="", mode="answer"):
 def to_markdown(record, site_url=""):
     """The issue comment: readable on GitHub, with the full record embedded for the website to read."""
     lines = []
+    if (record.get("revision") or 1) > 1:
+        lines.append("_Updated answer: an automatic search added data to the repository%s._\n" % ((" (task #%s)" % record["gap_issue"]) if record.get("gap_issue") else ""))
+    elif record.get("gap_issue"):
+        lines.append("_Part of this could not be answered from the data. Task #%s was opened automatically to look for it; this answer is updated if something is found._\n" % record["gap_issue"])
     a = record.get("analysis")
     if a:
         lines.append("### %s" % a["headline"])
@@ -196,7 +218,45 @@ def _num(v):
     return ("%.2f" % v).rstrip("0").rstrip(".") if isinstance(v, float) and abs(v) < 1000 else "{:,.0f}".format(v) if isinstance(v, (int, float)) else str(v)
 
 
+FOLLOW_UP = re.compile(r"^(and|but|so|also|what about|how about|why|who|where|when|which|is it|does it|what should|what has)\b|"
+                       r"\b(it|this|that|these|those|they|them|there)\b", re.I)
+CONTEXT = re.compile(r"<!--\s*chi-context:([A-Za-z0-9+/=]+)\s*-->")
+
+
+def context_from_issue(body):
+    """Earlier turns of the conversation, sent by the page with a follow-up question."""
+    m = CONTEXT.search(body or "")
+    if not m:
+        return []
+    try:
+        turns = json.loads(base64.b64decode(m.group(1)).decode("utf-8"))
+        return [{"q": str(t.get("q", ""))[:300], "a": str(t.get("a", ""))[:500]} for t in turns if isinstance(t, dict)][-3:]
+    except Exception:
+        return []
+
+
+def open_gap(record, repo):
+    """Open a task for what could not be answered and start the workflow that looks for it. Returns the task number or None."""
+    if not (record.get("model_ready") and record.get("mode") == "answer" and record.get("not_answerable")):
+        return None
+    body = ("Opened automatically for question #%d.\n\n**Question**\n\n> %s\n\n**Missing from the data**\n\n%s\n\n"
+            "The `resolve gap` workflow is searching the sources for this now. It closes this task when it has added data and "
+            "updated the answer, or labels it `needs-human` if the sources it can reach have nothing." % (
+                record["id"], record["question"].replace("\n", " "), "\n".join("- %s" % m for m in record["not_answerable"])))
+    try:
+        made = subprocess.run(["gh", "issue", "create", "--repo", repo, "--title", "Find data: %s" % record["question"][:70].replace("\n", " "),
+                               "--label", "data-gap", "--body", body], capture_output=True, text=True, timeout=60)
+        number = int(made.stdout.strip().rsplit("/", 1)[-1])
+        subprocess.run(["gh", "workflow", "run", "resolve-gap.yml", "--repo", repo, "-f", "question_issue=%d" % record["id"],
+                        "-f", "gap_issue=%d" % number], capture_output=True, text=True, timeout=60)
+        return number
+    except Exception as exc:
+        print("could not open a gap task: %s" % exc, file=sys.stderr)
+        return None
+
+
 def question_from_issue(title, body):
+    body = CONTEXT.sub("", body or "")
     body = (body or "").replace("\r\n", "\n")
     m = re.search(r"^###\s+Question\s*\n(.*?)(?=\n###\s|\Z)", body, re.S | re.M | re.I)
     text = (m.group(1) if m else body).strip()
@@ -222,8 +282,20 @@ def main(argv=None):
         record = failure_record(os.environ["ISSUE_NUMBER"], question, "answer", os.environ.get("RUN_URL", ""))
         Path(os.environ.get("COMMENT_FILE", "failed.md")).write_text(to_markdown(record))
         return 0
+    if argv[:1] == ["reanswer"]:
+        number = int(os.environ["ISSUE_NUMBER"])
+        old = json.loads((ANSWERS / ("%d.json" % number)).read_text())
+        record = build_answer(old["question"], number, old.get("asked_by", ""), old.get("mode", "answer"), old.get("context"))
+        record.update({"revision": (old.get("revision") or 1) + 1, "gap_issue": old.get("gap_issue")})
+        if Path("gap-result.json").exists():
+            result = json.loads(Path("gap-result.json").read_text())
+            record["gap_result"] = {k: result.get(k) for k in ("literature_added", "indicators_added", "needs_people", "found_something")}
+        (ANSWERS / ("%d.json" % number)).write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
+        Path(os.environ.get("COMMENT_FILE", "answer.md")).write_text(to_markdown(record, os.environ.get("SITE_URL", "")))
+        print("re-answered #%d (revision %d) with %d source(s)" % (number, record["revision"], len(record["sources"])))
+        return 0
     if argv[:1] != ["from-issue"]:
-        print("usage: python -m chi.ask from-issue | failed", file=sys.stderr)
+        print("usage: python -m chi.ask from-issue | reanswer | failed", file=sys.stderr)
         return 2
     number = int(os.environ["ISSUE_NUMBER"])
     question = question_from_issue(os.environ.get("ISSUE_TITLE", ""), os.environ.get("ISSUE_BODY", ""))
@@ -231,7 +303,9 @@ def main(argv=None):
         print("error: the issue contains no question", file=sys.stderr)
         return 2
     mode = "analysis" if "analysis" in os.environ.get("ISSUE_LABELS", "").lower().split(",") else "answer"
-    record = build_answer(question, number, os.environ.get("ISSUE_AUTHOR", ""), mode)
+    record = build_answer(question, number, os.environ.get("ISSUE_AUTHOR", ""), mode, context_from_issue(os.environ.get("ISSUE_BODY", "")))
+    if os.environ.get("CHI_OPEN_GAPS") == "1" and os.environ.get("GITHUB_REPOSITORY"):
+        record["gap_issue"] = open_gap(record, os.environ["GITHUB_REPOSITORY"])
     ANSWERS.mkdir(exist_ok=True)
     (ANSWERS / ("%d.json" % number)).write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
     Path(os.environ.get("COMMENT_FILE", "answer.md")).write_text(to_markdown(record, os.environ.get("SITE_URL", "")))

@@ -105,6 +105,10 @@ answer from Claude about a minute later. GitHub is the only backend:
 - **Site:** https://drabid09.github.io/health-check/
 - **Start an investigation:** fill in the [investigation form](https://github.com/drabid09/health-check/issues/new?template=investigation.yml).
   GitHub creates the investigation file, runs the seven stages, commits the results and updates the site.
+- **It converses and does not dead-end:** it answers greetings, corrects misspellings and says so, asks which
+  meaning you intend when a word is broad, and remembers the conversation for follow-ups.
+- **Gaps resolve themselves:** when the data cannot answer something, a task is opened automatically, the
+  sources are searched, what is found is added to the repository, and the answer is rewritten.
 - **Full analysis:** describe a problem and get it worked through from eight perspectives, with what was
   done about it in five comparison countries, concrete options and steps, and what to find out first.
 - **Explore:** every indicator series and paper for six countries, searchable and chartable in the page,

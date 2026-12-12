@@ -20,6 +20,8 @@ https://drabid09.github.io/health-check/ is an assistant, not a document viewer:
 | **Ask** (type or speak) | The page searches the published index and shows the matching indicator series as interactive charts, the matching papers and investigations | instant, no sign-in |
 | **Claude's written answer** | The page opens a `question` issue; the `ask` workflow retrieves sources from the repository, Claude writes a cited answer, citations are verified, and the answer is posted on the issue and committed to `answers/`. The page shows it when it arrives | about a minute |
 | **Full analysis** | The same route with an `analysis` label. Claude works through the problem from eight perspectives, what was seen and done in the comparison countries, concrete options with steps, and what to find out first | two to three minutes |
+| **Conversation** | Greetings and small talk are answered in the page. A misspelt word is corrected and the page says what it searched instead; a broad word gets "did you mean" choices; a follow-up ("and why?") is read together with the question before it | instant |
+| **Gaps resolve themselves** | When Claude cannot answer part of a question from the data, it still gives a general answer marked as general knowledge, and the automation opens a `data-gap` task, searches PubMed and the WHO observatory for the missing part, adds what it finds to the repository, answers again, and closes the task. The page updates the answer in place | a few minutes, unattended |
 | **Explore** | Every indicator series and paper, per country: search, filter by source, chart, table, papers per year, and the same indicator compared across countries | instant |
 | **Investigations** | Reports, and a form that creates a new investigation | the pipeline takes a few minutes |
 | **History** | Every past question and answer, read from the repository's issues | instant |
@@ -181,9 +183,14 @@ python -m chi.site build --out _site
 | `tests` | every push | runs the test suite, including checks on the workflow files themselves | the push shows a red mark |
 | `investigations` | a change to an investigation, the pipeline or a manifest; the investigation form; on demand | runs the pipeline, commits results, deploys the site | structured checks are still published; a warning appears on the run if Claude could not be reached |
 | `ask` | a `question` issue from someone with repository access | retrieves, answers, comments, records the answer | the issue gets a comment saying it failed, so the page stops waiting |
+| `resolve gap` | started by `ask` when part of an answer was missing | plans a search, adds PubMed records (for the primary country and worldwide reviews) and matching WHO indicators, re-answers, closes the task | the task stays open with a `needs-human` label and says what was tried |
 | `harvest literature` | daily | continues unfinished literature harvests, commits, rebuilds the site | one source failing does not lose the other's progress |
 | `refresh reference data` | quarterly | re-harvests indicator series for all six countries to a review branch | a source outage keeps the previous copy of each series |
 | `self-check` | weekly, and on demand | tests the Claude token, the site, every workflow's last run, the investigations and the harvests | opens an "Automation check failed" issue with the report |
+
+Open issues labelled `needs-human` are the automation's to-do list for people: things it looked for
+and could not find at any source it can reach, usually because they need local measurement, local
+records or asking the community.
 
 Things that need a person, about once a year or when the self-check says so:
 

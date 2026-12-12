@@ -21,6 +21,7 @@ jobs:
     permissions:
       contents: write
       issues: write
+      actions: write          # to start the gap-resolving workflow
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,6 +52,8 @@ jobs:
           ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           COMMENT_FILE: ${{ runner.temp }}/answer.md
+          CHI_OPEN_GAPS: "1"      # open a task for anything that could not be answered, and go looking for it
+          GH_TOKEN: ${{ github.token }}
         run: python -m chi.ask from-issue
       - name: Post the answer on the issue
         env:

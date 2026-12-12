@@ -374,6 +374,10 @@ dialog form { display: grid; gap: 12px; } .row-end { display: flex; justify-cont
 .chart .series.c7, .chart .marker.c7 { stroke: var(--series-7); } .chart .marker.c7 { fill: var(--series-7); stroke: var(--panel-2); } .key.c7 { background: var(--series-7); }
 .chart .series.c8, .chart .marker.c8 { stroke: var(--series-8); } .chart .marker.c8 { fill: var(--series-8); stroke: var(--panel-2); } .key.c8 { background: var(--series-8); }
 
+.bubble.me { justify-self: start; max-width: 86%; background: var(--panel); border: 1px solid var(--line-soft); padding: 12px 16px; border-radius: 20px 20px 20px 6px; box-shadow: var(--shadow); animation: rise .35s ease-out; }
+.bubble.me p { margin: 0; }
+.chips.inline { justify-content: flex-start; margin: 8px 0 0; display: flex !important; }
+.pending.gap { font-weight: 500; font-size: .93rem; }
 .modebar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: center; margin: 4px 0 12px; }
 body.talking .modebar .sub { display: none; }
 .tabs { margin: 4px 0 6px; } .tab-body { display: grid; gap: 12px; min-width: 0; }
