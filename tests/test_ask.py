@@ -54,7 +54,8 @@ def test_site_exports_search_index_series_and_app_shell(tmp_path):
     assert info["primary"] == "TST" and info["countries"][0]["name"] == "Testland" and json.loads((out / "data" / "compare.json").read_text()) == {}
     anc = next(d for d in docs if d["k"] == "worldbank:TEST.ANC")
     assert anc["v"] == [1996, 20.0, 2016, 80.0, "increasing"] and anc["n"] == 3
-    series = json.loads((out / "data" / "series" / ("%d.json" % anc["id"])).read_text())
+    assert isinstance(anc["id"], str) and len(anc["id"]) == 14                     # a permanent id derived from the indicator key
+    series = json.loads((out / "data" / "series" / ("%s.json" % anc["id"])).read_text())
     assert series["points"] == [[1996, 20.0], [2006, 40.0], [2016, 80.0]] and series["url"].startswith("https://")
     withheld = next(d for d in docs if d["k"] == "MED:2")
     assert withheld["a"] == 0 and withheld["x"].startswith("Tuberculosis")

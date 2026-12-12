@@ -30,7 +30,11 @@
     return String(parseFloat(v.toFixed(2)));
   }
   function setState(state) { document.body.dataset.state = state; }
-  function getJSON(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }); }
+  function getJSON(url) {
+    // Data files carry the build stamp, so a new build is never mixed with files cached from the previous one.
+    if (S.site && url.indexOf("data/") === 0) url += "?v=" + encodeURIComponent(S.site.built || "");
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); });
+  }
   var SOURCE = { worldbank: "World Bank", who_gho: "WHO", dhs: "DHS Program", lit: "Research" };
 
   // ---------- search over the published index
@@ -507,5 +511,5 @@
     paintConnection(); window.addEventListener("hashchange", route); route();
     loadDocs();
   }
-  getJSON("data/site.json").then(start).catch(function (e) { $("lede").textContent = "The site data could not be loaded: " + e.message; });
+  fetch("data/site.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("site.json " + r.status); return r.json(); }).then(start).catch(function (e) { $("lede").textContent = "The site data could not be loaded: " + e.message; });
 })();

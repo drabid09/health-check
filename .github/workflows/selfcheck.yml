@@ -32,7 +32,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           : > workflow-status.txt
-          for wf in tests.yml investigations.yml ask.yml harvest-literature.yml; do
+          for wf in ci.yml investigations.yml ask.yml harvest-literature.yml; do
             line="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$wf" --status completed --limit 10 --json conclusion,createdAt,url --jq '[.[] | select(.conclusion != "skipped" and .conclusion != "cancelled")][0] | "\(.conclusion) \(.createdAt) \(.url)"' 2>/dev/null || true)"
             echo "$wf ${line:-never-run}" >> workflow-status.txt
           done

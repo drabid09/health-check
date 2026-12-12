@@ -7,6 +7,7 @@ its pipeline status and the full 21-section report. Nothing is computed here tha
 in investigations/<slug>/output/run.json, apart from drawing charts from the reference corpus.
 """
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -87,13 +88,16 @@ def export_data(out):
         cur = con.execute("SELECT * FROM docs ORDER BY id")
         n_series = 0
         for raw in cur:
+            # A series file is named from the indicator's own key, so it never changes between builds: a browser
+            # holding an older search index can never be pointed at a different series.
+            sid = hashlib.sha1(raw["key"].encode("utf-8")).hexdigest()[:14]
             doc = ref_index._row(raw)
             meta, country = doc["meta"], doc["country"]
             if doc["kind"] == "indicator":
                 ind = dict(meta, source=doc["source"], geo_level=doc["geo_level"])
                 pts, note = ref_index.plain_series(ind)
                 entry = {"k": doc["key"], "t": doc["title"], "s": doc["source"], "y": [doc["year_start"], doc["year_end"]], "g": doc["geo_level"],
-                         "x": (meta.get("topic") or "")[:120], "id": n_series}
+                         "x": (meta.get("topic") or "")[:120], "id": sid}
                 series = {"key": doc["key"], "title": doc["title"], "source": doc["source_label"], "source_org": meta.get("source_org") or "",
                           "definition": meta.get("definition") or "", "url": doc["url"], "licence": doc["licence"], "geo_level": doc["geo_level"],
                           "country": country, "retrieved": meta.get("retrieved") or "", "note": note if pts else "", "points": pts or [], "groups": []}
@@ -103,7 +107,7 @@ def export_data(out):
                         entry["v"] = [trend["first_year"], trend["first_value"], trend["last_year"], trend["last_value"], trend["direction"]]
                     entry["n"] = len(pts)
                     if doc["source"] in ("worldbank", "who_gho") and doc["geo_level"] == "national":
-                        compare.setdefault("%s:%s" % (doc["source"], meta.get("code")), {})[country] = n_series
+                        compare.setdefault("%s:%s" % (doc["source"], meta.get("code")), {})[country] = sid
                 else:
                     groups = {}
                     for o in meta.get("observations") or []:
@@ -115,7 +119,7 @@ def export_data(out):
                     series["groups"] = [{"label": label, "points": sorted(vals.items())} for label, vals in ranked[:8]]
                     series["groups_omitted"] = max(0, len(ranked) - 8)
                     entry["n"] = max((len(g["points"]) for g in series["groups"]), default=0)
-                (data / "series" / ("%d.json" % n_series)).write_text(json.dumps(series, ensure_ascii=False, separators=(",", ":")))
+                (data / "series" / ("%s.json" % sid)).write_text(json.dumps(series, ensure_ascii=False, separators=(",", ":")))
                 n_series += 1
             else:
                 stored = not (meta.get("abstract_withheld") or len(doc["body"]) < 200 or doc["body"].startswith(("MeSH:", "Topic:", "Keywords:")))

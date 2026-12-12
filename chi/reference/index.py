@@ -206,8 +206,8 @@ def _lines(path):
 
 
 def iter_corpus(country_dir, primary=True, seen=None):
-    """Documents for one country. `seen` carries DOIs and PMIDs already indexed, so a paper held by two
-    sources, or mentioning two countries, is indexed once."""
+    """Documents for one country. `seen` carries DOIs and PMIDs already yielded for this country, so a paper
+    held by two sources is indexed once. (A paper that concerns two countries is listed under both.)"""
     seen = seen if seen is not None else set()
     iso3 = country_dir.name
     ind_dir = country_dir / "indicators"
@@ -247,24 +247,36 @@ def build(reference_dir=None, index_path=None):
         tmp.unlink()
     con = sqlite3.connect(str(tmp))
     con.executescript("""
-        CREATE TABLE docs (id INTEGER PRIMARY KEY, key TEXT UNIQUE, kind TEXT, source TEXT, country TEXT, title TEXT, body TEXT,
+        CREATE TABLE docs (id INTEGER PRIMARY KEY, key TEXT UNIQUE, base TEXT, kind TEXT, source TEXT, country TEXT, title TEXT, body TEXT,
                            year_start INTEGER, year_end INTEGER, geo_level TEXT, url TEXT, licence TEXT, meta TEXT);
         CREATE INDEX docs_country ON docs (country, kind);
+        CREATE INDEX docs_base ON docs (base);
         CREATE VIRTUAL TABLE docs_fts USING fts5(title, body, tokenize='porter unicode61');
         CREATE TABLE info (k TEXT PRIMARY KEY, v TEXT);
     """)
-    n, seen, manifests = 0, set(), {}
+    n, manifests, keys = 0, {}, set()
     for country_dir in country_dirs(root):
         primary = country_dir.name == settings.country
+        seen = set()
         try:
             manifests[country_dir.name] = json.loads((country_dir / "manifest.json").read_text())
         except ValueError:
             manifests[country_dir.name] = {}
         for d in iter_corpus(country_dir, primary, seen):
+            base = d["key"]
+            if d["kind"] == "literature":
+                # One identity per paper whichever source or country it came through, so totals count it once.
+                meta = d["meta"]
+                base = ("pmid:%s" % meta["pmid"]) if meta.get("pmid") else (("doi:" + meta["doi"].lower()) if meta.get("doi") else d["key"])
+                if d["key"] in keys:                            # the same record already listed under another country
+                    d["key"] = "%s@%s" % (d["key"], d["country"])
+            if d["key"] in keys:
+                continue
+            keys.add(d["key"])
             cur = con.execute(
-                "INSERT OR IGNORE INTO docs (key, kind, source, country, title, body, year_start, year_end, geo_level, url, licence, meta) "
-                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
-                (d["key"], d["kind"], d["source"], d["country"], d["title"], d["body"], d["year_start"], d["year_end"], d["geo_level"],
+                "INSERT OR IGNORE INTO docs (key, base, kind, source, country, title, body, year_start, year_end, geo_level, url, licence, meta) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (d["key"], base, d["kind"], d["source"], d["country"], d["title"], d["body"], d["year_start"], d["year_end"], d["geo_level"],
                  d["url"], d["licence"], json.dumps(d["meta"], ensure_ascii=False)))
             if cur.rowcount:
                 con.execute("INSERT INTO docs_fts (rowid, title, body) VALUES (?,?,?)", (cur.lastrowid, d["title"], d["body"]))
@@ -327,10 +339,18 @@ def search(query, kind=None, limit=10, source=None, country=None, exclude_countr
         sql += " AND d.country != ?"
         args.append(exclude_country)
     sql += " ORDER BY score LIMIT ?"
-    args.append(limit)
+    args.append(limit * 2)
     con = connect()
     try:
-        return [_row(r) for r in con.execute(sql, args)]
+        out, bases = [], set()
+        for r in con.execute(sql, args):           # one paper listed under two countries is returned once
+            if r["base"] in bases:
+                continue
+            bases.add(r["base"])
+            out.append(_row(r))
+            if len(out) >= limit:
+                break
+        return out
     finally:
         con.close()
 
@@ -388,6 +408,7 @@ def stats():
         rows = con.execute("SELECT country, kind, source, COUNT(*) n, MIN(NULLIF(year_start, 0)) y0, MAX(year_end) y1 FROM docs "
                            "GROUP BY country, kind, source ORDER BY country, kind, source").fetchall()
         manifests = json.loads(con.execute("SELECT v FROM info WHERE k='manifests'").fetchone()[0])
+        unique = con.execute("SELECT COUNT(DISTINCT base) FROM docs").fetchone()[0]
     finally:
         con.close()
     names = {iso: (m.get("country_name") or iso) for iso, m in manifests.items()}
@@ -399,7 +420,7 @@ def stats():
                   "updated": manifests[c].get("updated", "")} for c in order]
     groups = [g for g in every if g["country"] == settings.country]        # the primary country's breakdown
     years = [g["y0"] for g in every if g["y0"]] + [g["y1"] for g in every if g["y1"]]
-    return {"groups": groups, "all_groups": every, "countries": countries, "total": sum(g["n"] for g in every),
+    return {"groups": groups, "all_groups": every, "countries": countries, "total": unique, "listed": sum(g["n"] for g in every),
             "primary_total": sum(g["n"] for g in groups), "manifest": manifests.get(settings.country, {}), "manifests": manifests,
             "year_min": min(years) if years else None, "year_max": max(years) if years else None}
 

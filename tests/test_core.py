@@ -144,7 +144,10 @@ def test_index_spans_countries_and_deduplicates_across_sources(tmp_path, monkeyp
     monkeypatch.setattr(settings, "index_path", tmp_path / "idx.sqlite")
     st = index.stats()
     assert [c["iso3"] for c in st["countries"]] == ["TST", "OTH"] and st["countries"][1]["name"] == "Otherland"
-    assert st["total"] == 4 + 2 + 1 and st["primary_total"] == 4                  # PM:1 is skipped: same PMID as MED:1
+    # PM:1 has the same PMID as MED:1, which the primary country already holds: it is listed under both
+    # countries and counted once in the total.
+    assert st["total"] == 4 + 2 + 1 and st["listed"] == 4 + 2 + 2 and st["primary_total"] == 4
+    assert index.get("PM:1")["country"] == "OTH" and index.get("MED:1")["country"] == "TST"
     assert index.get("worldbank:TEST.ANC@OTH")["country"] == "OTH" and index.get("worldbank:TEST.ANC")["country"] == "TST"
     assert [h["key"] for h in index.search_literature("antenatal care")] == ["MED:1"]                       # primary country by default
     assert [h["key"] for h in index.search_literature("antenatal care", exclude_country="TST")] == ["PM:900"]
