@@ -41,6 +41,41 @@
       ],
       "years_that_failed_this_run": []
     },
+    "openalex": {
+      "api": "https://api.openalex.org/",
+      "complete": false,
+      "licence": "OpenAlex metadata is CC0. Abstract text is stored only where the work has a Creative Commons or public-domain licence, recorded per record.",
+      "records": 11836,
+      "retrieved": "2026-12-12",
+      "sets": {
+        "health": {
+          "available_at_source": 33040,
+          "complete": false,
+          "query": "title_and_abstract.search:\"Nepal\",primary_topic.domain.id:4, 1990-2026, year by year, most cited first within each year",
+          "records": 11836,
+          "years": [
+            2022,
+            2026
+          ]
+        }
+      }
+    },
+    "pubmed": {
+      "api": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+      "available_at_source": 33268,
+      "cap": null,
+      "complete": true,
+      "licence": "Bibliographic records from PubMed (NLM). Abstract text is not stored; it is read from PubMed when needed.",
+      "public_health_subset": false,
+      "query": "(\"Nepal\"[Title/Abstract] OR \"Nepal\"[MeSH Terms] OR \"Nepal\"[Affiliation]) AND (\"1990\"[PDAT] : \"2026\"[PDAT])",
+      "records": 35677,
+      "retrieved": "2026-12-12",
+      "selection": "Every matching record.",
+      "years": [
+        1990,
+        2026
+      ]
+    },
     "who_gho": {
       "api": "https://ghoapi.azureedge.net/api/",
       "licence": "WHO Global Health Observatory, CC BY-NC-SA 3.0 IGO unless a dataset states otherwise (https://www.who.int/about/policies/publishing/copyright)",
