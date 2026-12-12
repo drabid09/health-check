@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Evidence library · {{ inv.title }}{% endblock %}
+{% block main %}
+<header class="page-head">
+  <p class="eyebrow">Evidence library · {{ inv.title }}</p>
+  <h1>Evidence library</h1>
+  <p class="lede">Every source this investigation may cite. Analysis can only reference what is here, and a source counts as checked only after a person has compared it with the original.</p>
+</header>
+
+<section class="panel">
+  <h2>Sources <span class="count">{{ items | length }}</span></h2>
+  {% for e in items %}
+  <article class="evidence" id="{{ e.ref }}">
+    <header><span class="ref">{{ e.ref }}</span><h3>{{ e.title }}</h3></header>
+    <p class="sub">{{ EVIDENCE_KINDS.get(e.kind, e.kind) }}{% if e.author_org %} · {{ e.author_org }}{% endif %}{% if e.published %} · {{ e.published }}{% endif %}
+      · {{ {"user": "added by a person", "upload": "uploaded file", "reference_corpus": "retrieved from the reference corpus"}[e.origin] }}</p>
+    {% if e.methodology %}<p class="sub">Method: {{ e.methodology }}</p>{% endif %}
+    {% if e.excerpt %}<details><summary>Content</summary><p class="excerpt">{{ e.excerpt[:4000] }}{% if e.excerpt | length > 4000 %} […]{% endif %}</p></details>{% endif %}
+    {% if e.limitations %}<p class="caveat">{{ e.limitations }}</p>{% endif %}
+    {% if e.url %}<p><a href="{{ e.url }}" rel="noopener noreferrer">{{ e.url }}</a></p>{% endif %}
+    <form class="inline" method="post" action="/investigations/{{ inv.id }}/evidence/{{ e.id }}/update">
+      <label>Geographic scope <select name="geo_scope">{% for s in GEO_SCOPES %}<option value="{{ s }}" {% if s == e.geo_scope %}selected{% endif %}>{{ s.replace("_", " ") }}</option>{% endfor %}</select></label>
+      <label class="check"><input type="checkbox" name="verified" {% if e.verified %}checked{% endif %}> Checked against the original source</label>
+      <label>Checked by <input name="checked_by" size="14"></label>
+      <button class="btn" type="submit">Save</button>
+      <button class="link" type="submit" name="action" value="delete">Remove</button>
+      {% if e.verified %}<span class="status st-complete">Checked {{ e.last_verified }}</span>{% else %}<span class="status st-none">Not yet checked</span>{% endif %}
+    </form>
+  </article>
+  {% else %}
+  <p class="none">Nothing here yet. Add local data, reports and testimony below. Running the Evidence Review stage also adds matching records from the reference corpus.</p>
+  {% endfor %}
+</section>
+
+<section class="panel">
+  <h2>Add a source</h2>
+  <form class="add" method="post" action="/investigations/{{ inv.id }}/evidence" enctype="multipart/form-data">
+    <label class="wide">Title <input name="title" placeholder="Required unless a file is uploaded"></label>
+    <label>Type <select name="kind">{% for k, v in EVIDENCE_KINDS.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+    <label>Geographic scope <select name="geo_scope">{% for s in GEO_SCOPES %}<option value="{{ s }}" {% if s == "unknown" %}selected{% endif %}>{{ s.replace("_", " ") }}</option>{% endfor %}</select></label>
+    <label>Author or organisation <input name="author_org"></label>
+    <label>Publication date <input name="published" placeholder="Year or date"></label>
+    <label>Population studied <input name="population"></label>
+    <label>Methodology <input name="methodology"></label>
+    <label class="wide">URL <input name="url" type="url"></label>
+    <label class="wide">Key content: figures, findings, quotations <textarea name="excerpt" rows="4"></textarea></label>
+    <label class="wide">Limitations <textarea name="limitations" rows="2"></textarea></label>
+    <label class="wide">Or upload a plain-text file (.txt, .md, .csv, .tsv) <input type="file" name="file" accept=".txt,.md,.csv,.tsv"></label>
+    <p class="hint wide">Remove names and other personal identifiers before adding anything. When model analysis is on, this content is sent to the configured model provider.</p>
+    <button class="btn primary" type="submit">Add to library</button>
+  </form>
+</section>
+{% endblock %}

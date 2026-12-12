@@ -1,1 +1,170 @@
-# health-check
+# Community Health Intelligence
+
+Community-centred public health intelligence and decision support. It helps public health
+practitioners investigate a reported concern in a specific community, establish whether it is a
+real need, and only then curate interventions that fit that community.
+
+> Understand the community. Validate the need. Investigate the system. Respect the culture.
+> Evaluate the evidence. Curate the intervention. Measure the impact.
+
+This is not a healthcare chatbot, not a diagnostic tool, and not a system that turns a problem
+statement into a recommendation. It works at population level and every output is decision support
+for qualified people, not a decision.
+
+## Why it exists
+
+Communities are regularly given interventions for problems they do not have. A municipality reports
+low use of maternal health services, an awareness campaign follows, and the actual barrier, which
+might be distance, cost, who decides in the household, or how women were treated last time, is left
+untouched. The reported problem was accepted as the need, and the intervention was chosen before
+the community was understood.
+
+The platform is built to slow that down in the right places:
+
+- the concern as reported is treated as a claim to investigate
+- a problem is marked as supported only by measured local evidence, never by national figures
+- the kinds of need (observed, expressed, felt, normative, comparative, underlying) are separated,
+  and the disagreements between them are the finding
+- statements about culture are hypotheses until the community confirms them
+- intervention alternatives are locked until the earlier analysis exists and previous attempts have
+  been examined
+- nothing generated can cite a source that is not on file, and unsupported claims are labelled as
+  hypotheses
+
+## What it does today
+
+One pipeline, working end to end:
+
+| # | Stage | Question it answers |
+|---|---|---|
+| 1 | Community Profile | Who is this community, and what is actually known about it? |
+| 2 | Problem Validation | Is the reported concern a genuine public health problem here? |
+| 3 | Needs Assessment | What is the actual unmet need, and whose need is it? |
+| 4 | Contextual Analysis | What sustains the problem, and what has already been tried? |
+| 5 | Evidence Review | What does the evidence say, and does it apply here? |
+| 6 | Intervention Curation | Which interventions fit this community, and why? |
+| 7 | Evaluation | How will we know whether it worked, and for whom? |
+
+Around the pipeline:
+
+- **Evidence library** per investigation, with source metadata, geographic scope and a record of
+  whether a person has checked each source against the original.
+- **Reference corpus**: three decades of public data and literature for the configured country,
+  version-controlled in this repository (see below), with keyword retrieval over it.
+- **Retrieval-augmented generation**: the Evidence Review stage and the Reference Library answer
+  from retrieved documents and cite them.
+- **Investigation report** in 21 sections, printable to PDF, that states what has not been produced.
+- **Audit trail** of every input, run, verification change and review.
+- **JSON API** with interactive documentation at `/docs`.
+
+### Two modes
+
+| Mode | When | What a stage run produces |
+|---|---|---|
+| Structured checks only | no model credentials | coverage and gaps, evidence inventory, verdict ceiling, corpus retrieval, readiness flags |
+| With generated analysis | Claude credentials configured | the above, plus cited findings, hypotheses, alternatives and frameworks, passed through evidence verification |
+
+The current mode is shown in the sidebar and on every run. Nothing is presented as analysis when
+no model produced it.
+
+## Reference corpus
+
+`data/reference/NPL/` holds the Nepal corpus, harvested from public APIs. Nothing in it is
+generated or estimated by this project; each record carries its source, URL and retrieval date.
+
+| Source | Content | Years |
+|---|---|---|
+| World Bank Open Data | national indicator series: demography, mortality, service coverage, nutrition, disease, financing, workforce, WASH, education, poverty | 1990 onward |
+| WHO Global Health Observatory | national indicator series, with sex and age breakdowns where published | 1990 onward |
+| The DHS Program | Demographic and Health Survey estimates, all national indicators, and regional / provincial breakdowns for key indicators | surveys from 1996 onward |
+| Europe PMC (MEDLINE) | literature records with "Nepal" in the title; abstract text only for openly licensed articles | 1995 onward |
+
+Exact counts, coverage, the literature query, and every requested series the sources did not return
+are in `data/reference/NPL/manifest.json`. Terms of use are in `docs/REFERENCE_DATA.md`.
+
+The corpus is national and regional. It provides context and benchmarks; it does not measure any
+particular community, and the platform labels it accordingly everywhere it appears.
+
+Refresh or build another country:
+
+```bash
+python -m chi.reference.harvest --iso3 NPL --dhs NP --name Nepal
+```
+
+The `refresh reference data` GitHub Actions workflow runs the same command quarterly and pushes the
+result to a review branch.
+
+## Quick start
+
+```bash
+git clone https://github.com/drabid09/health-check.git
+cd health-check
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/python -m chi
+```
+
+Open http://127.0.0.1:8000. The search index is built from the corpus on first use.
+
+To enable generated analysis, sign in with the Anthropic CLI or set a key, then restart:
+
+```bash
+ant auth login
+```
+
+```bash
+export ANTHROPIC_API_KEY=...
+```
+
+Configuration is by environment variable or a local `.env` file. `.env.example` documents every
+setting. Run the tests with:
+
+```bash
+.venv/bin/python -m pytest
+```
+
+## Technology
+
+| Layer | Choice |
+|---|---|
+| Application | Python 3.9+, FastAPI, Jinja2 server-rendered dashboard, no front-end build step |
+| Storage | SQLAlchemy; SQLite by default, PostgreSQL by connection string |
+| Retrieval | SQLite FTS5 (BM25, Porter stemming) over the version-controlled corpus |
+| Analysis | Claude API via the Anthropic SDK, structured outputs, pluggable provider interface |
+| Charts | server-rendered SVG from source series |
+| CI | GitHub Actions: tests on Python 3.9 and 3.12; scheduled corpus refresh |
+
+The brief preferred Next.js, PostgreSQL with PostGIS and pgvector, and a multi-agent design. The
+first version uses simpler equivalents so that the whole pipeline works with one process and no
+services. `docs/ARCHITECTURE.md` explains each trade-off and what moving to the fuller stack involves.
+
+## Known limitations
+
+- **The Claude integration is untested against the live API.** It is covered by tests with a
+  stand-in provider only. Verify one stage with real credentials before relying on it.
+- The corpus is national and regional. Local data must be added by the people running an investigation.
+- Retrieval is keyword-based and misses synonyms.
+- Previous interventions, policies and recent developments are entered by hand. There is no web
+  research, news monitoring or DHIS2 connection yet.
+- No maps or geographic analysis.
+- Uploads are plain text only. The report exports to PDF through the browser's print dialog.
+- Access control is one optional shared token. There are no accounts or roles. Do not expose the
+  app to a network without `CHI_ACCESS_TOKEN` and TLS, and do not enter identifiable individuals.
+- The app is a Python server. GitHub hosts the code, the corpus and the automation, but GitHub
+  Pages cannot run it; see `docs/DEPLOYMENT.md`.
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| `docs/ARCHITECTURE.md` | repository assessment, components, data model, safeguards, agent design, API, trade-offs |
+| `docs/REFERENCE_DATA.md` | corpus sources, structure, terms of use, how to refresh |
+| `docs/SECURITY_AND_PRIVACY.md` | what leaves the machine, personal data, prompt injection, access control, gaps |
+| `docs/DEPLOYMENT.md` | running locally, with Docker, and on a server |
+| `docs/ROADMAP.md` | phase status, what is not verified, next work |
+| `CONTRIBUTING.md` | setup, ground rules, adding a country or a model provider |
+
+## Licence
+
+The source code licence has not been chosen yet; see `LICENSE`. The reference data keeps the terms
+of each source.

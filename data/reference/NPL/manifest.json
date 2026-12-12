@@ -1,0 +1,104 @@
+{
+  "country": "NPL",
+  "country_name": "Nepal",
+  "sources": {
+    "dhs": {
+      "api": "https://api.dhsprogram.com/rest/dhs/",
+      "licence": "The DHS Program indicator data via api.dhsprogram.com; attribution required (https://api.dhsprogram.com/)",
+      "requested_but_unavailable": [
+        {
+          "code": "FE_TNPG_W_TPG",
+          "reason": "indicator id not present for this country"
+        }
+      ],
+      "retrieved": "2026-12-12",
+      "series": 3529,
+      "subnational_series": 38,
+      "surveys": [
+        "NP1996DHS",
+        "NP2001DHS",
+        "NP2006DHS",
+        "NP2011DHS",
+        "NP2016DHS",
+        "NP2022DHS"
+      ],
+      "years": [
+        1996,
+        2022
+      ]
+    },
+    "who_gho": {
+      "api": "https://ghoapi.azureedge.net/api/",
+      "licence": "WHO Global Health Observatory, CC BY-NC-SA 3.0 IGO unless a dataset states otherwise (https://www.who.int/about/policies/publishing/copyright)",
+      "requested_but_unavailable": [
+        {
+          "code": "FINPROTECTION_IMP_NP_310_POP",
+          "reason": "HTTP Error 404: Not Found"
+        },
+        {
+          "code": "TB_e_mort_exc_tbhiv_100k",
+          "reason": "HTTP Error 404: Not Found"
+        },
+        {
+          "code": "NTD_1",
+          "reason": "no rows for this country"
+        },
+        {
+          "code": "PRISON_F9_PREV_TOTAL",
+          "reason": "HTTP Error 404: Not Found"
+        },
+        {
+          "code": "nmr",
+          "reason": "no rows for this country"
+        },
+        {
+          "code": "u5mr",
+          "reason": "no rows for this country"
+        },
+        {
+          "code": "imr",
+          "reason": "no rows for this country"
+        },
+        {
+          "code": "WHS3_40",
+          "reason": "no rows for this country"
+        },
+        {
+          "code": "WHS2_163",
+          "reason": "HTTP Error 404: Not Found"
+        },
+        {
+          "code": "WHS2_3070_all",
+          "reason": "HTTP Error 404: Not Found"
+        }
+      ],
+      "retrieved": "2026-12-12",
+      "series": 86,
+      "years": [
+        1990,
+        2030
+      ]
+    },
+    "worldbank": {
+      "api": "https://api.worldbank.org/v2/",
+      "licence": "World Bank Open Data, CC BY 4.0 (https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets)",
+      "requested_but_unavailable": [
+        {
+          "code": "SH.UHC.SRVS.CV.XD",
+          "reason": "no data returned"
+        },
+        {
+          "code": "SH.UHC.OOPC.10.ZS",
+          "reason": "no data returned"
+        }
+      ],
+      "retrieved": "2026-12-12",
+      "series": 85,
+      "years": [
+        1990,
+        2025
+      ]
+    }
+  },
+  "updated": "2026-12-12"
+}

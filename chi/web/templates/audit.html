@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Audit trail · {{ inv.title }}{% endblock %}
+{% block main %}
+<header class="page-head">
+  <p class="eyebrow">Audit trail · {{ inv.title }}</p>
+  <h1>Audit trail</h1>
+  <p class="lede">Every recorded fact, source, stage run, verification change and review, newest first. Entries are appended and never edited.</p>
+</header>
+<section class="panel">
+  <div class="scroll"><table class="grid">
+    <thead><tr><th>When (UTC)</th><th>Actor</th><th>Action</th><th>Detail</th></tr></thead>
+    <tbody>{% for e in events %}<tr><td class="nowrap">{{ e.at.strftime("%Y-%m-%d %H:%M:%S") }}</td><td>{{ e.actor }}</td><td>{{ e.action.replace("_", " ") }}</td>
+      <td>{% for k, v in e.detail.items() %}<span class="kvp"><span>{{ k.replace("_", " ") }}</span> {{ v if v is string else v | tojson }}</span>{% endfor %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}

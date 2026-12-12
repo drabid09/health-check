@@ -1,0 +1,180 @@
+{# Display blocks. Imported "with context" so macros can see inv, fact_map and ref_prefix. #}
+
+{% macro reflink(ref) -%}
+  {%- if ref.startswith("E") and inv is defined and inv -%}
+    <a class="ref" href="/investigations/{{ inv.id }}/evidence#{{ ref }}">{{ ref }}</a>
+  {%- elif ref.startswith("F") and fact_map is defined and fact_map.get(ref) -%}
+    <abbr class="ref" title="{{ fact_map[ref].statement }}">{{ ref }}</abbr>
+  {%- elif ref.startswith("R") -%}
+    <a class="ref" href="#{{ ref }}">{{ ref }}</a>
+  {%- else -%}<span class="ref">{{ ref }}</span>{%- endif -%}
+{%- endmacro %}
+
+{% macro basis(f) -%}
+  {%- if f.basis == "evidence" -%}<span class="basis b-evidence">Evidence-backed</span>
+  {%- elif f.basis == "recorded_input" -%}<span class="basis b-recorded">From the record</span>
+  {%- else -%}<span class="basis b-hypothesis">Hypothesis, not validated</span>{%- endif -%}
+{%- endmacro %}
+
+{% macro finding(f, tag="li") %}
+<{{ tag }} class="finding f-{{ f.basis }}">
+  <p>{{ f.statement }}</p>
+  <div class="meta">
+    {{ basis(f) }}
+    {% if f.refs %}<span class="refs">{% for r in f.refs %}{{ reflink(r) }}{% endfor %}</span>{% endif %}
+    <span class="conf">Confidence: {{ f.confidence }}</span>
+  </div>
+  {% if f.caveat %}<p class="caveat">{{ f.caveat }}</p>{% endif %}
+</{{ tag }}>
+{% endmacro %}
+
+{% macro gaplist(items) %}
+  {% if items %}
+  <table class="grid">
+    <thead><tr><th>What is not known</th><th>Why it matters</th><th>How to find out</th></tr></thead>
+    <tbody>{% for g in items %}<tr><td>{{ g.gap }}</td><td>{{ g.why_it_matters }}</td><td>{{ g.suggested_method }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% else %}<p class="none">None listed.</p>{% endif %}
+{% endmacro %}
+
+{% macro block(b) %}
+{% if b.type == "notice" %}
+  <div class="notice n-{{ b.level }}" role="note"><span class="n-icon" aria-hidden="true">{{ "!" if b.level == "warn" else "i" }}</span><span>{{ b.text }}</span></div>
+{% else %}
+<section class="block o-{{ b.origin }}" id="b-{{ b.id }}">
+  {% if b.title %}<h3>{{ b.title }} <span class="origin">{{ "Generated analysis" if b.origin == "model" else "From the record" }}</span></h3>{% endif %}
+
+  {% if b.type == "text" %}
+    <p class="prose">{{ b.text }}</p>
+
+  {% elif b.type == "findings" %}
+    {% if b["items"] %}<ul class="findings">{% for f in b["items"] %}{{ finding(f) }}{% endfor %}</ul>
+    {% else %}<p class="none">{{ b.empty }}</p>{% endif %}
+
+  {% elif b.type == "list" %}
+    {% if b["items"] %}<ul class="plain">{% for i in b["items"] %}<li>{{ i }}</li>{% endfor %}</ul>
+    {% else %}<p class="none">None listed.</p>{% endif %}
+
+  {% elif b.type == "gaps" %}
+    {{ gaplist(b["items"]) }}
+
+  {% elif b.type == "table" %}
+    <div class="scroll"><table class="grid">
+      {% if b.columns and b.columns[0] %}<thead><tr>{% for c in b.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>{% endif %}
+      <tbody>{% for row in b.rows %}<tr>{% for cell in row %}{% if loop.first and not (b.columns and b.columns[0]) %}<th scope="row">{{ cell }}</th>{% else %}<td>{{ cell }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+
+  {% elif b.type == "verdict" %}
+    <div class="verdict v-{{ b.verdict or 'none' }}">
+      <div class="v-label">{{ b.label }}</div>
+      {% if b.rationale %}<p>{{ b.rationale }}</p>{% endif %}
+      <p class="v-ceiling"><strong>Strongest verdict the evidence on file permits:</strong> {{ b.ceiling }}. {{ b.reason }}</p>
+    </div>
+
+  {% elif b.type == "qa" %}
+    <dl class="qa">{% for q in b["items"] %}<dt>{{ q.question }}</dt><dd>{{ finding(q.answer, "div") }}</dd>{% endfor %}</dl>
+
+  {% elif b.type == "trend_assessment" %}
+    <p class="kv"><span>Direction</span><strong>{{ b.direction }}</strong><span>Level the trend evidence refers to</span><strong>{{ b.level }}</strong></p>
+    {{ finding(b.finding, "div") }}
+
+  {% elif b.type == "national_context" %}
+    <p class="note">{{ b.note }}</p>
+    <div class="cards">
+    {% for i in b["items"] %}
+      <article class="card">
+        <h4><a href="/reference/doc/{{ i.key }}">{{ i.title }}</a></h4>
+        <p class="sub">{{ i.source }}{% if i.note %} · {{ i.note }}{% endif %} · national</p>
+        {% if i.svg %}{{ i.svg }}{% endif %}
+        <p class="sub">{{ fmt(i.trend.first_value) }} ({{ i.trend.first_year }}) to {{ fmt(i.trend.last_value) }} ({{ i.trend.last_year }}): {{ i.trend.direction }} over {{ i.trend.points }} data points.</p>
+      </article>
+    {% endfor %}
+    </div>
+
+  {% elif b.type == "needs_matrix" %}
+    <div class="matrix">
+    {% for key, label in [("observed","Observed"),("expressed","Expressed"),("felt","Felt"),("normative","Normative"),("comparative","Comparative"),("underlying","Underlying / unmet")] %}
+      <div class="cell"><h4>{{ label }}</h4>
+        {% if b.groups.get(key) %}<ul class="findings">{% for f in b.groups[key] %}{{ finding(f) }}{% endfor %}</ul>
+        {% else %}<p class="none">Nothing identified.</p>{% endif %}</div>
+    {% endfor %}
+    </div>
+
+  {% elif b.type == "barriers" %}
+    {% if b["items"] %}
+    <div class="scroll"><table class="grid"><thead><tr><th>Barrier</th><th>Category</th><th>Reasoning</th><th>How to validate</th></tr></thead><tbody>
+    {% for x in b["items"] %}<tr><td>{{ x.barrier }}</td><td>{{ x.category }}</td><td>{{ finding(x.reasoning, "div") }}</td><td>{{ x.how_to_validate }}</td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<p class="none">None offered.</p>{% endif %}
+
+  {% elif b.type == "history_review" %}
+    {% if b["items"] %}{% for h in b["items"] %}
+      <div class="sub-block"><h4>{{ h.project }}</h4>{{ finding(h.assessment, "div") }}<p class="lesson"><strong>Lesson here:</strong> {{ h.lesson_for_this_investigation }}</p></div>
+    {% endfor %}{% else %}<p class="none">No previous interventions were available to review.</p>{% endif %}
+
+  {% elif b.type == "root_causes" %}
+    <ol class="causes">
+    {% for label, items in b.levels %}
+      <li><h4>{{ label }}</h4>
+        {% if items %}<ul class="findings">{% for f in items %}{{ finding(f) }}{% endfor %}</ul>{% else %}<p class="none">None identified.</p>{% endif %}</li>
+    {% endfor %}
+    </ol>
+
+  {% elif b.type == "appraisals" %}
+    {% if b["items"] %}
+    <div class="scroll"><table class="grid"><thead><tr><th>Source</th><th>Design</th><th>Applies here?</th><th>Key finding</th></tr></thead><tbody>
+    {% for x in b["items"] %}<tr><td>{{ reflink(x.ref) }}</td><td>{{ x.study_design }}</td><td><span class="rating r-{{ x.applicability }}">{{ x.applicability }}</span><br>{{ x.applicability_note }}</td><td>{{ finding(x.key_finding, "div") }}</td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<p class="none">No items appraised.</p>{% endif %}
+
+  {% elif b.type == "retrieved" %}
+    <p class="note">{{ b.note }}</p>
+    {% if b["items"] %}
+    <div class="scroll"><table class="grid"><thead><tr><th>Ref</th><th>Record</th><th>Source</th><th>Years</th></tr></thead><tbody>
+    {% for x in b["items"] %}<tr><td>{{ reflink(x.ref) }}</td><td><a href="/reference/doc/{{ x.key }}">{{ x.title }}</a></td><td>{{ x.source }}</td><td>{{ x.year }}{% if x.year_end and x.year_end != x.year %}–{{ x.year_end }}{% endif %}</td></tr>{% endfor %}
+    </tbody></table></div>{% endif %}
+
+  {% elif b.type == "interventions" %}
+    {% for x in b["items"] %}
+    <article class="intervention">
+      <header><h4>{{ x.name }}</h4><span class="tag">{{ x.approach.replace("_", " ") }}</span></header>
+      <dl class="fields">
+        <dt>Problem addressed</dt><dd>{{ x.problem_addressed }}</dd>
+        <dt>Underlying cause targeted</dt><dd>{{ finding(x.cause_targeted, "div") }}</dd>
+        <dt>Supporting evidence</dt><dd>{% if x.supporting_evidence %}<ul class="findings">{% for f in x.supporting_evidence %}{{ finding(f) }}{% endfor %}</ul>{% else %}<span class="none">None cited.</span>{% endif %}</dd>
+        <dt>Expected benefit</dt><dd>{{ x.expected_benefit }}</dd>
+        <dt>Target population</dt><dd>{{ x.target_population }}</dd>
+        <dt>Adaptation for this community</dt><dd>{{ x.adaptation_for_this_community }}</dd>
+        <dt>Why it may work here</dt><dd>{{ x.why_it_may_work_here }}</dd>
+        <dt>Why it may not</dt><dd>{{ x.why_it_may_not_work_here }}</dd>
+        <dt>Cultural considerations</dt><dd>{{ x.cultural_considerations }}</dd>
+        <dt>Sociological considerations</dt><dd>{{ x.sociological_considerations }}</dd>
+        <dt>Economic implications</dt><dd>{{ x.economic_implications }}</dd>
+        <dt>Implementation requirements</dt><dd>{{ x.implementation_requirements }}</dd>
+        <dt>Partners and resources</dt><dd>{{ x.partners_and_resources }}</dd>
+        <dt>Unintended consequences</dt><dd>{{ x.unintended_consequences }}</dd>
+        <dt>Risks and limitations</dt><dd>{{ x.risks_and_limitations }}</dd>
+        <dt>Sustainability</dt><dd>{{ x.sustainability }}</dd>
+        <dt>Monitoring indicators</dt><dd><ul class="plain">{% for m in x.monitoring_indicators %}<li>{{ m }}</li>{% endfor %}</ul></dd>
+        <dt>Evaluation approach</dt><dd>{{ x.evaluation_approach }}</dd>
+      </dl>
+    </article>
+    {% else %}<p class="none">No alternatives were generated.</p>{% endfor %}
+
+  {% elif b.type == "ratings" %}
+    <p class="note">{{ b.note }}</p>
+    <div class="scroll"><table class="grid ratings"><thead><tr><th>Criterion</th>{% for x in b["items"] %}<th>{{ x.name }}</th>{% endfor %}</tr></thead><tbody>
+    {% for c in b.criteria %}<tr><th scope="row">{{ c }}</th>
+      {% for x in b["items"] %}{% set ns = namespace(r=None) %}{% for r in x.ratings %}{% if r.criterion|lower == c|lower %}{% set ns.r = r %}{% endif %}{% endfor %}
+      <td>{% if ns.r %}<span class="rating r-{{ ns.r.rating }}">{{ ns.r.rating }}</span><br><span class="rationale">{{ ns.r.rationale }}</span>{% else %}<span class="rating r-unknown">not rated</span>{% endif %}</td>{% endfor %}
+    </tr>{% endfor %}
+    </tbody></table></div>
+
+  {% elif b.type == "references" %}
+    {% if b["items"] %}<ol class="references">{% for e in b["items"] %}
+      <li id="ref-{{ e.ref }}"><span class="ref">{{ e.ref }}</span> {{ e.title }}{% if e.author_org %}. {{ e.author_org }}{% endif %}{% if e.published %}. {{ e.published }}{% endif %}.
+        <span class="sub">{{ EVIDENCE_KINDS.get(e.kind, e.kind) }}; scope: {{ e.geo_scope }}; {{ "checked against source" if e.verified else "not yet checked by a person" }}.</span>
+        {% if e.url %}<a href="{{ e.url }}" rel="noopener noreferrer">{{ e.url }}</a>{% endif %}</li>
+    {% endfor %}</ol>{% else %}<p class="none">The evidence library is empty.</p>{% endif %}
+  {% endif %}
+</section>
+{% endif %}
+{% endmacro %}

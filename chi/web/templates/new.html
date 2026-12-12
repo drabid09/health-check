@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}New investigation{% endblock %}
+{% block main %}
+<header class="page-head">
+  <p class="eyebrow">New investigation</p>
+  <h1>What was reported, where, and by whom?</h1>
+  <p class="lede">Start with only this. Record the concern in the reporter's own terms; the platform treats it as a claim to investigate, not as an established need. Everything else is added stage by stage.</p>
+</header>
+<form class="panel form" method="post" action="/investigations">
+  <fieldset><legend>The concern</legend>
+    <label>Reported public health concern <span class="req">required</span>
+      <textarea name="reported_concern" rows="3" required placeholder="e.g. Few women in the ward attend antenatal check-ups at the health post"></textarea></label>
+    <label>Who reported or identified it?
+      <input name="reported_by" placeholder="e.g. Municipal health section, from HMIS returns"></label>
+    <label>Target population
+      <input name="target_population" placeholder="e.g. Pregnant women and mothers of children under two"></label>
+    <label>Short title
+      <input name="title" placeholder="Optional. Defaults to the start of the concern"></label>
+  </fieldset>
+  <fieldset><legend>The place</legend>
+    <div class="row">
+      <label>Country <input name="country" value="Nepal"></label>
+      <label>Province / state <input name="province"></label>
+      <label>District <input name="district"></label>
+    </div>
+    <div class="row">
+      <label>Municipality <input name="municipality"></label>
+      <label>Ward or community <input name="community"></label>
+    </div>
+  </fieldset>
+  <fieldset><legend>Purpose</legend>
+    <label>Research objectives
+      <textarea name="objectives" rows="2" placeholder="What decision will this investigation inform?"></textarea></label>
+  </fieldset>
+  <p class="hint">Do not enter names or other details that identify individual people. This platform works at population level.</p>
+  <button class="btn primary" type="submit">Create investigation</button>
+</form>
+{% endblock %}

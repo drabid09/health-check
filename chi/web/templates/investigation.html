@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ inv.title }}{% endblock %}
+{% block main %}
+<header class="page-head">
+  <p class="eyebrow">Investigation · {{ inv.place }}</p>
+  <h1>{{ inv.title }}</h1>
+  <dl class="facts-head">
+    <dt>Reported concern</dt><dd>{{ inv.reported_concern }}</dd>
+    <dt>Reported by</dt><dd>{{ inv.reported_by or "Not recorded" }}</dd>
+    <dt>Target population</dt><dd>{{ inv.target_population or "Not recorded" }}</dd>
+    {% if inv.objectives %}<dt>Objectives</dt><dd>{{ inv.objectives }}</dd>{% endif %}
+  </dl>
+</header>
+
+<section class="panel">
+  <h2>Pipeline</h2>
+  <ol class="pipeline">
+    {% for key in ORDER %}{% set r = runs[key] %}{% set st = STAGES[key] %}
+    <li class="step s-{{ r.status if r else 'none' }} {{ 'next' if key == next_stage else '' }}">
+      <div class="step-n">{{ loop.index }}</div>
+      <div class="step-body">
+        <h3><a href="/investigations/{{ inv.id }}/stage/{{ key }}">{{ st.title }}</a></h3>
+        <p>{{ st.question }}</p>
+        <p class="sub"><span class="status st-{{ r.status if r else 'none' }}">{{ STATUS_LABELS[r.status if r else None] }}</span>
+          · {{ fact_counts[key] }} recorded fact{{ "" if fact_counts[key] == 1 else "s" }}
+          {% if gates[key] and not r %} · locked: {{ gates[key][0] }}{% endif %}</p>
+      </div>
+      {% if key == next_stage %}<a class="btn" href="/investigations/{{ inv.id }}/stage/{{ key }}">Continue</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+<section class="panel">
+  <h2>Outputs</h2>
+  <p><a href="/investigations/{{ inv.id }}/report">Investigation report</a> assembles all 21 sections from the stage outputs and marks what has not been produced.
+     <a href="/investigations/{{ inv.id }}/audit">Audit trail</a> records every input, run and review.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_blocks.html" import finding with context %}
+{% block title %}Reference library{% endblock %}
+{% block main %}
+<header class="page-head">
+  <p class="eyebrow">Reference library</p>
+  <h1>{{ stats.manifest.get("country_name", "Country") }} reference corpus{% if stats.year_min %}, {{ stats.year_min }}–{{ stats.year_max }}{% endif %}</h1>
+  <p class="lede">{{ "{:,}".format(stats.total) }} documents harvested from public sources and kept under version control: indicator series from the World Bank, WHO and the DHS Program, and MEDLINE literature records. National and regional context, not local measurement.</p>
+</header>
+
+<section class="panel">
+  <form class="search" method="get" action="/reference">
+    <label class="wide">Search or ask <input name="q" value="{{ q }}" placeholder="e.g. antenatal care facility delivery barriers" autofocus></label>
+    <label>Type <select name="kind"><option value="">Everything</option><option value="indicator" {% if kind == "indicator" %}selected{% endif %}>Indicator series</option><option value="literature" {% if kind == "literature" %}selected{% endif %}>Literature</option></select></label>
+    <button class="btn" type="submit">Search</button>
+    <button class="btn primary" type="submit" name="ask" value="1" {% if not model_ready %}disabled title="Needs an analytical model"{% endif %}>Answer from sources</button>
+  </form>
+  {% if not model_ready %}<p class="hint">“Answer from sources” generates a cited answer from the retrieved documents and needs Claude credentials. Search works without them.</p>{% endif %}
+</section>
+
+{% if error %}<div class="notice n-warn"><span class="n-icon" aria-hidden="true">!</span><span>{{ error }}</span></div>{% endif %}
+
+{% if answer %}
+<section class="panel">
+  <h2>Answer from retrieved sources <span class="origin">Generated analysis</span></h2>
+  {% if answer.answer %}<ul class="findings">{% for f in answer.answer %}{{ finding(f) }}{% endfor %}</ul>{% else %}<p class="none">The retrieved documents do not answer this.</p>{% endif %}
+  {% if answer.not_answerable_from_sources %}<h3>Not answerable from these sources</h3><ul class="plain">{% for x in answer.not_answerable_from_sources %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+  {% if flags %}<h3>Evidence verification</h3><ul class="plain">{% for x in flags %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+</section>
+{% endif %}
+
+{% if q %}
+<section class="panel">
+  <h2>Results <span class="count">{{ hits | length }}</span></h2>
+  {% for h in hits %}
+  <article class="hit" id="R{{ loop.index }}">
+    <header><span class="ref">R{{ loop.index }}</span><h3><a href="/reference/doc/{{ h.key }}">{{ h.title }}</a></h3></header>
+    <p class="sub">{{ h.source_label }} · {{ "Indicator series" if h.kind == "indicator" else "Literature" }} · {{ h.year_start }}{% if h.year_end != h.year_start %}–{{ h.year_end }}{% endif %}{% if h.kind == "literature" and h.meta.journal %} · {{ h.meta.journal }}{% endif %}</p>
+    {% if h.snippet %}<p class="snippet">{{ h.snippet }}</p>{% endif %}
+  </article>
+  {% else %}<p class="none">Nothing in the corpus matches those terms.</p>{% endfor %}
+</section>
+{% else %}
+<section class="panel">
+  <h2>What is in the corpus</h2>
+  <div class="scroll"><table class="grid">
+    <thead><tr><th>Source</th><th>Type</th><th class="num">Documents</th><th>Years</th><th>Retrieved</th><th>Terms of use</th></tr></thead>
+    <tbody>{% for g in stats.groups %}{% set src = stats.manifest.get("sources", {}).get(g.source, {}) %}
+      <tr><td>{{ g.label }}</td><td>{{ "Indicator series" if g.kind == "indicator" else "Published literature" }}</td><td class="num">{{ "{:,}".format(g.n) }}</td><td>{{ g.y0 }}–{{ g.y1 }}</td><td>{{ src.get("retrieved", "") }}</td><td class="sub">{{ src.get("licence", "") }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% set pmc = stats.manifest.get("sources", {}).get("europepmc", {}) %}
+  {% if pmc %}<p class="hint">Literature: {{ "{:,}".format(pmc.get("records", 0)) }} records matching <code>{{ pmc.get("query") }}</code>. Abstract text is stored for {{ "{:,}".format(pmc.get("with_abstract_text", 0)) }} openly licensed articles; for {{ "{:,}".format(pmc.get("abstract_withheld_not_openly_licensed", 0)) }} others only the title, journal and index terms are kept, with a link to the source.</p>{% endif %}
+  <p class="hint">Retrieval is keyword-based (BM25 with stemming), so it finds documents that share terms with the query. It does not understand synonyms; try alternative wording.</p>
+</section>
+{% endif %}
+{% endblock %}

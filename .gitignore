@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+# local runtime state: application database, derived search index, logs
+var/
+# secrets and local settings
+.env
+.claude/
+.DS_Store

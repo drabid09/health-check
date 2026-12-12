@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% from "_blocks.html" import block with context %}
+{% block title %}{{ stage.title }} · {{ inv.title }}{% endblock %}
+{% block head %}{% if run and run.status == "running" %}<meta http-equiv="refresh" content="4">{% endif %}{% endblock %}
+{% block main %}
+{% set section = {"community_profile":"profile","problem_validation":"validation","needs_assessment":"needs","contextual_analysis":"context","evidence_review":"evidence_review","intervention_curation":"interventions","evaluation":"evaluation"}[stage.key] %}
+<header class="page-head">
+  <p class="eyebrow">Stage {{ ORDER.index(stage.key) + 1 }} of 7 · {{ inv.title }}</p>
+  <h1>{{ stage.title }}</h1>
+  <p class="lede">{{ stage.question }}</p>
+  <p>{{ stage.intro }}</p>
+</header>
+
+<section class="panel" id="record">
+  <h2>Record what is known</h2>
+  <p class="hint">One statement at a time, with how it is known. Attach a source from the <a href="/investigations/{{ inv.id }}/evidence">evidence library</a> where there is one. Anything left empty is reported as a gap.</p>
+  {% for key, label, hint in stage.slots %}
+  {% set items = facts | selectattr("key", "equalto", key) | list %}
+  <details class="slot" id="slot-{{ key }}" {% if items or loop.first %}open{% endif %}>
+    <summary><span>{{ label }}</span><span class="count">{{ items | length }}</span></summary>
+    <p class="hint">{{ hint }}</p>
+    {% if items %}
+    <ul class="facts">
+      {% for f in items %}
+      <li>
+        <span class="ref">{{ f.ref }}</span>
+        <div><p>{{ f.statement }}</p>
+          {% if f.details %}<p class="sub">{% for k, v in f.details.items() %}{{ k | capitalize }}: {{ v }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+          <p class="sub"><span class="prov p-{{ f.provenance }}">{{ PROVENANCE[f.provenance] }}</span>{% if f.as_of %} · as of {{ f.as_of }}{% endif %}{% if f.evidence_id %} · source <a class="ref" href="/investigations/{{ inv.id }}/evidence#E{{ f.evidence_id }}">E{{ f.evidence_id }}</a>{% elif f.provenance == "verified" %} · <span class="warn-text">no source attached, so treated as unverified</span>{% endif %}</p></div>
+        <form method="post" action="/investigations/{{ inv.id }}/facts/{{ f.id }}/delete"><button class="link" type="submit" aria-label="Remove {{ f.ref }}">Remove</button></form>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <form class="add" method="post" action="/investigations/{{ inv.id }}/facts">
+      <input type="hidden" name="section" value="{{ section }}"><input type="hidden" name="key" value="{{ key }}">
+      <label class="wide">Statement <textarea name="statement" rows="2" required></textarea></label>
+      {% if key == "history" %}
+      <label>Implementing organisation <input name="organisation"></label>
+      <label>Period <input name="period" placeholder="e.g. 2017–2020"></label>
+      <label class="wide">Reported outcomes <input name="outcomes"></label>
+      <label class="wide">Evaluation finding, if any <input name="evaluation" placeholder="Leave empty if it was never evaluated"></label>
+      {% endif %}
+      <label>How is this known?
+        <select name="provenance">{% for k, v in PROVENANCE.items() %}<option value="{{ k }}" {% if k == "community_reported" %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+      <label>As of <input name="as_of" placeholder="Year or date"></label>
+      <label>Source <select name="evidence_id"><option value="">None attached</option>{% for e in evidence %}<option value="{{ e.id }}">{{ e.ref }} · {{ e.title[:60] }}</option>{% endfor %}</select></label>
+      <button class="btn" type="submit">Record</button>
+    </form>
+  </details>
+  {% endfor %}
+</section>
+
+<section class="panel" id="output">
+  <div class="panel-head">
+    <h2>Analysis</h2>
+    <form method="post" action="/investigations/{{ inv.id }}/stage/{{ stage.key }}/run">
+      <button class="btn primary" type="submit" {% if gates[stage.key] or (run and run.status == "running") %}disabled{% endif %}>{{ "Re-run stage" if run else "Run stage" }}</button>
+    </form>
+  </div>
+  {% if gates[stage.key] %}
+    <div class="notice n-warn" role="note"><span class="n-icon" aria-hidden="true">!</span><div><strong>This stage is locked.</strong><ul class="plain">{% for g in gates[stage.key] %}<li>{{ g }}</li>{% endfor %}</ul></div></div>
+  {% endif %}
+  {% if not run %}
+    <p class="none">Not run yet. {% if not model_ready %}With no analytical model configured, a run produces structured checks only.{% endif %}</p>
+  {% elif run.status == "running" %}
+    <p class="running" role="status">Running. This page refreshes on its own; model analysis can take a few minutes.</p>
+  {% elif run.status == "failed" %}
+    <div class="notice n-warn"><span class="n-icon" aria-hidden="true">!</span><span>{{ run.note }}</span></div>
+  {% elif run.status == "unavailable" %}
+    <div class="notice n-info"><span class="n-icon" aria-hidden="true">i</span><span><strong>Marked unavailable.</strong> {{ run.note }} Later stages proceed with this stated.</span></div>
+  {% else %}
+    <p class="runline"><span class="status st-{{ run.status }}">{{ STATUS_LABELS[run.status] }}</span>
+      · {{ run.mode }} · {{ run.finished_at.strftime("%Y-%m-%d %H:%M") if run.finished_at else "" }} UTC
+      {% if run.status == "complete" %} · {{ tally.evidence }} evidence-backed, {{ tally.recorded_input }} from the record, {{ tally.ai_hypothesis }} hypotheses{% endif %}</p>
+    {% if run.note %}<div class="notice n-info"><span class="n-icon" aria-hidden="true">i</span><span>{{ run.note }}</span></div>{% endif %}
+    {% for b in blocks %}{{ block(b) }}{% endfor %}
+  {% endif %}
+</section>
+
+{% if stage.key == "intervention_curation" and run and run.status in ("complete", "partial") %}
+<section class="panel" id="review">
+  <h2>Qualified human review</h2>
+  {% if reviews %}
+    <ul class="facts">{% for r in reviews %}<li><span class="ref">#{{ r.run_id }}</span><div><p><strong>{{ r.decision.replace("_", " ") | capitalize }}</strong> by {{ r.reviewer }}{% if r.role %}, {{ r.role }}{% endif %}</p>{% if r.notes %}<p>{{ r.notes }}</p>{% endif %}<p class="sub">{{ r.created_at.strftime("%Y-%m-%d %H:%M") }} UTC</p></div></li>{% endfor %}</ul>
+  {% else %}<p class="none">Not yet reviewed. The report marks these alternatives as unreviewed until a review is recorded.</p>{% endif %}
+  <form class="add" method="post" action="/investigations/{{ inv.id }}/stage/{{ stage.key }}/review">
+    <label>Reviewer <input name="reviewer" required></label>
+    <label>Role or qualification <input name="role"></label>
+    <label>Decision <select name="decision"><option value="accepted">Accepted</option><option value="accepted_with_changes">Accepted with changes</option><option value="rejected">Rejected</option></select></label>
+    <label class="wide">Notes <textarea name="notes" rows="2"></textarea></label>
+    <button class="btn" type="submit">Record review</button>
+  </form>
+</section>
+{% endif %}
+
+<details class="panel quiet">
+  <summary>This stage cannot be done</summary>
+  <p class="hint">If a stage is genuinely not possible, say why. It is recorded as unavailable, later stages may proceed, and the report states the limitation.</p>
+  <form class="add" method="post" action="/investigations/{{ inv.id }}/stage/{{ stage.key }}/unavailable">
+    <label class="wide">Reason <textarea name="reason" rows="2" required></textarea></label>
+    <button class="btn" type="submit">Mark unavailable</button>
+  </form>
+</details>
+{% endblock %}

@@ -1,0 +1,13 @@
+LICENCE NOT YET CHOSEN
+
+The repository owner has not yet selected a licence for this project's source
+code. Until this file is replaced with a licence, no permission to copy,
+modify or distribute the code is granted beyond what GitHub's Terms of Service
+allow for public repositories.
+
+Owner: replace this file with the licence you choose (for example MIT,
+Apache-2.0 or AGPL-3.0) and update the "Licence" section of README.md.
+
+The reference data under data/reference/ is NOT covered by the code licence.
+Each source keeps its own terms, recorded in data/reference/<ISO3>/manifest.json
+and described in docs/REFERENCE_DATA.md.

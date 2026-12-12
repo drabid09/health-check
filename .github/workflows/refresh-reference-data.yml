@@ -1,0 +1,39 @@
+name: refresh reference data
+# Re-harvests the public reference corpus and proposes the result on a branch.
+# The data is never pushed straight to main: a person reviews the diff and merges.
+on:
+  workflow_dispatch:
+    inputs:
+      iso3: { description: "ISO3 country code", default: "NPL" }
+      dhs: { description: "DHS country code", default: "NP" }
+      name: { description: "Country name for the literature query", default: "Nepal" }
+  schedule:
+    - cron: "0 3 1 */3 *"   # quarterly
+permissions:
+  contents: write
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Harvest
+        env:
+          ISO3: ${{ inputs.iso3 || 'NPL' }}
+          DHS: ${{ inputs.dhs || 'NP' }}
+          COUNTRY_NAME: ${{ inputs.name || 'Nepal' }}
+        run: python -m chi.reference.harvest --iso3 "$ISO3" --dhs "$DHS" --name "$COUNTRY_NAME"
+      - name: Push to a review branch
+        run: |
+          if [ -z "$(git status --porcelain data/reference)" ]; then echo "No changes"; exit 0; fi
+          branch="data-refresh/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data/reference
+          git commit -m "Refresh reference corpus $(date -u +%Y-%m-%d)"
+          git push origin "$branch"
+          echo "Pushed $branch. Open a pull request to review and merge it." >> "$GITHUB_STEP_SUMMARY"

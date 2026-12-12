@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Community Health Intelligence{% endblock %}</title>
+<link rel="stylesheet" href="/static/app.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Community Health<br>Intelligence</span>
+    </a>
+    <ul class="nav">
+      <li><a href="/" {% if request.url.path == "/" %}aria-current="page"{% endif %}>Dashboard</a></li>
+      <li><a href="/investigations/new" {% if request.url.path == "/investigations/new" %}aria-current="page"{% endif %}>New investigation</a></li>
+      <li><a href="/reference" {% if request.url.path.startswith("/reference") %}aria-current="page"{% endif %}>Reference library</a></li>
+    </ul>
+    {% if inv is defined and inv %}
+    <div class="nav-head">{{ inv.title }}</div>
+    <ul class="nav">
+      <li><a href="/investigations/{{ inv.id }}" {% if active == "overview" %}aria-current="page"{% endif %}>Overview</a></li>
+    </ul>
+    <ol class="nav stages">
+      {% for key in ORDER %}{% set r = runs[key] %}
+      <li><a href="/investigations/{{ inv.id }}/stage/{{ key }}" {% if active == key %}aria-current="page"{% endif %}>
+        <span class="dot s-{{ r.status if r else 'none' }}" title="{{ STATUS_LABELS[r.status if r else None] }}"></span>
+        <span>{{ STAGES[key].title }}</span></a></li>
+      {% endfor %}
+    </ol>
+    <ul class="nav">
+      <li><a href="/investigations/{{ inv.id }}/evidence" {% if active == "evidence" %}aria-current="page"{% endif %}>Evidence library <span class="count">{{ evidence_count }}</span></a></li>
+      <li><a href="/investigations/{{ inv.id }}/report" {% if active == "report" %}aria-current="page"{% endif %}>Investigation report</a></li>
+      <li><a href="/investigations/{{ inv.id }}/audit" {% if active == "audit" %}aria-current="page"{% endif %}>Audit trail</a></li>
+    </ul>
+    {% endif %}
+    <div class="side-foot">
+      <div class="mode {{ 'on' if model_ready else 'off' }}">
+        <strong>{{ "Model analysis on" if model_ready else "Model analysis off" }}</strong>
+        <span>{{ model_label if model_ready else "Structured checks and retrieval only. Add Claude credentials to enable analysis." }}</span>
+      </div>
+      <p>Population-level decision support. Not medical advice for individuals.</p>
+    </div>
+  </nav>
+  <main id="main">{% block main %}{% endblock %}</main>
+</div>
+</body>
+</html>

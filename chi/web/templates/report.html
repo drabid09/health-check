@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_blocks.html" import block with context %}
+{% block title %}Report · {{ inv.title }}{% endblock %}
+{% block main %}
+<article class="report">
+  <header class="page-head">
+    <p class="eyebrow">Investigation report</p>
+    <h1>{{ inv.title }}</h1>
+    <p class="lede">{{ inv.place }}</p>
+    <p class="sub">Generated {{ generated.strftime("%Y-%m-%d %H:%M") }} UTC · Population-level decision support, not medical advice for individuals · Sections marked “Generated analysis” were produced by a language model from the recorded facts and evidence library and need professional review.</p>
+    <p class="no-print"><button class="btn primary" onclick="window.print()">Print or save as PDF</button></p>
+  </header>
+  <nav class="toc no-print" aria-label="Report sections"><ol>{% for s in sections %}<li><a href="#s{{ s.number }}">{{ s.title }}</a></li>{% endfor %}</ol></nav>
+  {% for s in sections %}
+  <section class="panel report-section" id="s{{ s.number }}">
+    <h2><span class="num-badge">{{ s.number }}</span> {{ s.title }}</h2>
+    {% for b in s.blocks %}{{ block(b) }}{% endfor %}
+    {% if s.empty_reason %}<p class="none">{{ s.empty_reason }}</p>{% endif %}
+  </section>
+  {% endfor %}
+</article>
+{% endblock %}

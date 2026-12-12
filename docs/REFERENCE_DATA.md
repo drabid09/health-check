@@ -1,0 +1,114 @@
+# Reference data
+
+The reference corpus is the platform's long-run memory for a country: three decades of public
+indicator series and published literature, harvested from source APIs and kept under version
+control so that every change to it is reviewable.
+
+It is **national and regional** data. It supplies context, benchmarks and prior research. It does
+not measure any particular community and is never treated as local evidence: corpus items enter an
+investigation with scope `national` or `province`, a limitation note, and "not yet checked".
+
+## Layout
+
+```
+data/reference/<ISO3>/
+  manifest.json                 what was harvested, when, from where, and what the sources did not return
+  indicators/
+    worldbank.jsonl             one line per indicator series
+    who_gho.jsonl
+    dhs_national.jsonl
+    dhs_subnational.jsonl       regional / provincial breakdowns for key indicators
+  literature/
+    <year>.jsonl                one line per article, by publication year
+```
+
+`manifest.json` is the authoritative summary: counts, year coverage, the literature query, survey
+ids, and under `requested_but_unavailable` every series that was asked for and not returned.
+
+## Sources
+
+| Source | What is harvested | API |
+|---|---|---|
+| World Bank Open Data | annual national series from 1990 for a fixed list of health, demographic, WASH, education and poverty indicators | `api.worldbank.org/v2` |
+| WHO Global Health Observatory | national series from 1990 for a fixed list of indicator codes, including sex / age / residence breakdowns as published | `ghoapi.azureedge.net/api` |
+| The DHS Program | every national indicator from every Demographic and Health Survey for the country, plus subnational breakdowns for about 40 key indicators | `api.dhsprogram.com/rest/dhs` |
+| Europe PMC | MEDLINE records with the country name in the title, from 1995 | `ebi.ac.uk/europepmc/webservices/rest` |
+
+The indicator lists are at the top of `chi/reference/harvest.py`. Extend them there and re-run.
+
+## Record formats
+
+Indicator series:
+
+```json
+{"source": "worldbank", "code": "SH.STA.MMRT", "country": "NPL", "geo_level": "national",
+ "name": "...", "definition": "...", "source_org": "...", "url": "...", "retrieved": "YYYY-MM-DD",
+ "licence": "...", "observations": [{"year": 1990, "value": 0.0}]}
+```
+
+WHO observations add `display`, `low`, `high` and `dims`. DHS observations add `survey`, `by`
+(the reference period or sub-question), confidence bounds where published, and for subnational
+series `group` and `label`.
+
+Literature:
+
+```json
+{"id": "MED:12345", "pmid": "...", "pmcid": "...", "doi": "...", "title": "...", "authors": "...",
+ "journal": "...", "year": 2015, "pub_types": [], "mesh": [], "keywords": [], "open_access": true,
+ "licence": "cc by", "abstract": "... or null", "abstract_withheld": false, "cited_by": 0,
+ "url": "https://europepmc.org/article/MED/12345", "retrieved": "YYYY-MM-DD"}
+```
+
+## What is deliberately not stored
+
+- **Abstracts of articles without an open licence.** Abstract text is kept only when Europe PMC
+  reports a Creative Commons licence for the article. Otherwise `abstract` is null,
+  `abstract_withheld` is true, and retrieval works from the title, journal and index terms. The
+  platform tells the reader to consult the source.
+- **Full text.** Not harvested.
+- **Projections.** Some WHO series include projected values for future years. They stay in the
+  JSONL as published but are excluded from the search index and from charts.
+
+## Known limits of the corpus
+
+- The literature query is "country name in the title". Studies set in the country that do not name
+  it in the title are missed, and titles naming it for another reason are included.
+- Study location within the country is not classified.
+- Indicator definitions and methods change between survey rounds and estimate revisions. A series is
+  what the source currently publishes, not a guarantee of comparability across years.
+- Modelled estimates (for example maternal mortality) are estimates and are revised by the source.
+- There is no district or municipal data here. HMIS / DHIS2, census and municipal sources are on the
+  roadmap.
+
+## Terms of use
+
+Each source keeps its own terms. They are recorded per record (`licence`) and per source in the
+manifest. As understood at the time of writing:
+
+| Source | Terms |
+|---|---|
+| World Bank Open Data | Creative Commons Attribution 4.0 |
+| WHO Global Health Observatory | CC BY-NC-SA 3.0 IGO unless a dataset states otherwise |
+| The DHS Program | indicator data from the public API; attribution to The DHS Program required |
+| Europe PMC | bibliographic metadata is freely reusable; abstracts stored only under the article's own Creative Commons licence, recorded per record |
+
+**Owner action:** confirm these terms against the sources' current pages before relying on this
+repository being public, and before any commercial use. WHO's licence is non-commercial.
+
+Suggested attribution: *World Bank Open Data; WHO Global Health Observatory; The DHS Program
+(ICF); Europe PMC. Harvested by the Community Health Intelligence project on the date in the manifest.*
+
+## Refreshing
+
+```bash
+python -m chi.reference.harvest --iso3 NPL --dhs NP --name Nepal
+```
+
+Add `--only worldbank who_gho dhs europepmc` to refresh a subset. A literature year that fails to
+download keeps its existing file and is listed under `years_that_failed_this_run`.
+
+The `refresh reference data` workflow runs this quarterly and on demand, and pushes the result to a
+`data-refresh/<date>` branch for review. It never commits to `main`.
+
+The search index (`var/reference_index.sqlite`) is derived from these files and rebuilt
+automatically when they change.

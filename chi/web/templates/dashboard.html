@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head">
+  <p class="eyebrow">Dashboard</p>
+  <h1>Understand the community. Validate the need. Then curate the intervention.</h1>
+  <p class="lede">Each investigation moves through seven stages. Intervention alternatives are only generated after the earlier stages are complete or explicitly marked unavailable.</p>
+  <a class="btn primary" href="/investigations/new">Start an investigation</a>
+</header>
+
+<section class="panel">
+  <h2>Investigations</h2>
+  {% if rows %}
+  <div class="scroll"><table class="grid">
+    <thead><tr><th>Investigation</th><th>Place</th><th>Pipeline</th><th>Validation verdict</th><th>Evidence</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td><a href="/investigations/{{ r.inv.id }}"><strong>{{ r.inv.title }}</strong></a><br><span class="sub">{{ r.inv.reported_concern[:140] }}</span></td>
+        <td>{{ r.inv.place }}</td>
+        <td><span class="pips" aria-label="Stage status">{% for key in ORDER %}{% set run = r.runs[key] %}<a class="dot s-{{ run.status if run else 'none' }}" href="/investigations/{{ r.inv.id }}/stage/{{ key }}" title="{{ STAGES[key].title }}: {{ STATUS_LABELS[run.status if run else None] }}"></a>{% endfor %}</span></td>
+        <td>{{ VERDICTS.get(r.verdict, "Not assessed") }}</td>
+        <td>{{ r.evidence }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <p class="none">No investigations yet. Start one with the place, the concern as it was reported, and who reported it.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>Reference corpus</h2>
+  {% if corpus.total %}
+  <p>{{ "{:,}".format(corpus.total) }} documents for {{ corpus.manifest.get("country_name", "the configured country") }}, covering {{ corpus.year_min }}–{{ corpus.year_max }}. Last harvested {{ corpus.manifest.get("updated", "unknown") }}. National and regional sources: they give context and benchmarks, and never stand in for local data.</p>
+  <div class="scroll"><table class="grid">
+    <thead><tr><th>Source</th><th>Type</th><th class="num">Documents</th><th>Years</th></tr></thead>
+    <tbody>{% for g in corpus.groups %}<tr><td>{{ g.label }}</td><td>{{ "Indicator series" if g.kind == "indicator" else "Published literature" }}</td><td class="num">{{ "{:,}".format(g.n) }}</td><td>{{ g.y0 }}–{{ g.y1 }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p><a href="/reference">Search the reference library</a></p>
+  {% else %}
+  <p class="none">The reference corpus is empty. Run <code>python -m chi.reference.harvest</code> to build it.</p>
+  {% endif %}
+</section>
+{% endblock %}

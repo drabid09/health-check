@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.title }}{% endblock %}
+{% block main %}
+<header class="page-head">
+  <p class="eyebrow"><a href="/reference">Reference library</a> · {{ doc.source_label }}</p>
+  <h1>{{ doc.title }}</h1>
+  <p class="sub">{{ "Indicator series" if doc.kind == "indicator" else "Literature record" }} · {{ doc.year_start }}{% if doc.year_end != doc.year_start %}–{{ doc.year_end }}{% endif %} · {{ doc.geo_level }} · retrieved {{ doc.meta.get("retrieved", "") }}</p>
+</header>
+{% if doc.kind == "indicator" %}
+<section class="panel">
+  {% if doc.meta.get("definition") %}<p>{{ doc.meta.definition }}</p>{% endif %}
+  {% if doc.meta.get("projections_omitted") %}<p class="hint">The source also publishes projected values for {{ doc.meta.projections_omitted }}. They are not observations and are not shown or indexed.</p>{% endif %}
+  {% if svg %}
+    <figure class="figure">{{ svg }}<figcaption>{{ doc.title }}{% if note %} ({{ note }}){% endif %}. Source: {{ doc.meta.get("source_org") or doc.source_label }}. Hover a point for its value.</figcaption></figure>
+    {% if trend %}<p class="sub">{{ fmt(trend.first_value) }} in {{ trend.first_year }} to {{ fmt(trend.last_value) }} in {{ trend.last_year }} ({{ trend.direction }}, {{ trend.points }} data points). A description of the series, not a tested trend.</p>{% endif %}
+    <details><summary>Data table</summary>
+      <table class="grid narrow"><thead><tr><th>Year</th><th class="num">Value</th></tr></thead><tbody>{% for y, v in points %}<tr><td>{{ y }}</td><td class="num">{{ fmt(v) }}</td></tr>{% endfor %}</tbody></table>
+    </details>
+  {% else %}
+    <p class="hint">No single national series to chart ({{ note }}). All published values are listed below.</p>
+    <div class="scroll"><table class="grid"><thead><tr><th>Year</th><th>Group</th><th class="num">Value</th><th>Range</th></tr></thead><tbody>
+    {% for o in doc.meta.observations %}<tr><td>{{ o.year }}</td><td>{{ o.label or (o.dims.values() | join(", ") if o.dims else "") or o.by or "" }}{% if o.label and o.by %} · {{ o.by }}{% endif %}</td><td class="num">{{ fmt(o.value) if o.value is number else (o.display or "n/a") }}</td><td>{% if o.low is number %}{{ fmt(o.low) }}–{{ fmt(o.high) }}{% endif %}</td></tr>{% endfor %}
+    </tbody></table></div>
+  {% endif %}
+</section>
+{% else %}
+<section class="panel">
+  <p class="sub">{{ doc.meta.get("authors") }}{% if doc.meta.get("journal") %} · <em>{{ doc.meta.journal }}</em>{% endif %}{% if doc.meta.get("pmid") %} · PMID {{ doc.meta.pmid }}{% endif %}{% if doc.meta.get("doi") %} · doi:{{ doc.meta.doi }}{% endif %}</p>
+  {% if doc.meta.get("abstract_withheld") %}<div class="notice n-info"><span class="n-icon" aria-hidden="true">i</span><span>The abstract is not stored because this article is not openly licensed. Read it at the source.</span></div>{% endif %}
+  <p class="excerpt">{{ doc.body or "No abstract or index terms available." }}</p>
+</section>
+{% endif %}
+<section class="panel">
+  <h2>Source</h2>
+  <p><a href="{{ doc.url }}" rel="noopener noreferrer">{{ doc.url }}</a></p>
+  <p class="sub">{{ doc.licence }}</p>
+  <p class="sub">Corpus key: <code>{{ doc.key }}</code></p>
+</section>
+{% endblock %}
