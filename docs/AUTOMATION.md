@@ -43,23 +43,20 @@ Without this step the automation still works and publishes structured checks: co
 the evidence inventory, the verdict ceiling, national context charts and retrieved research.
 
 Generated analysis uses a Claude subscription through the Claude Code tool, not an API key. GitHub
-needs a token for that sign-in. In a terminal on your own computer:
+needs a token for that sign-in. One command creates it, checks it and stores it:
 
 ```bash
-claude setup-token
+python3 scripts/setup_claude_token.py
 ```
 
-It opens the browser, you approve, and it prints a long-lived token starting with `sk-ant-oat`.
-Copy the whole token (it may wrap onto a second line), then store it as a repository secret:
+Your browser opens; approve there and return to the terminal. The script reads the token from the
+sign-in command, hides it on screen, confirms it works with one tiny request, and stores it as the
+`CLAUDE_CODE_OAUTH_TOKEN` repository secret. There is nothing to copy or paste. If something goes
+wrong it stores nothing and prints what happened with any token hidden.
 
-```bash
-sh scripts/store-claude-token.sh
-```
-
-The script reads the token from the clipboard, removes the line break the terminal's wrapping
-adds, checks it looks like a token, stores it with `gh secret set`, and clears the clipboard. It
-never displays the token. Pasting into the `gh secret set` prompt by hand is unreliable: a wrapped
-token contains a line break, and the prompt stops at it, storing an empty or truncated secret.
+(Doing it by hand with `claude setup-token` and `gh secret set` is unreliable: the terminal wraps the
+token over two lines, and the paste prompt stops at the line break, storing an empty secret.
+`scripts/store-claude-token.sh` stores a token you have already copied, if you need that.)
 
 Then re-run everything once: Actions → investigations → Run workflow → tick "Re-run every investigation".
 
