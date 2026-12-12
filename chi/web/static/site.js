@@ -221,7 +221,7 @@
     if (S.token) headers.Authorization = "Bearer " + S.token;
     if (opts.body) headers["Content-Type"] = "application/json";
     return fetch(API + path, { method: opts.method || "GET", headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined }).then(function (r) {
-      if (r.status === 401) throw new Error("GitHub rejected the access token. Open Settings and connect again.");
+      if (r.status === 401) throw new Error("GitHub did not accept this token. It may have expired, been deleted, or been copied incompletely. Create a new one and connect again.");
       if (r.status === 403 || r.status === 429) throw new Error("GitHub is limiting requests from this browser. Connect a GitHub token in Settings, or wait a few minutes.");
       if (!r.ok) throw new Error("GitHub returned " + r.status + ".");
       return r.json();
@@ -594,6 +594,12 @@
     e.preventDefault();
     var t = $("token").value.trim(); S.speak = $("speak").checked; localStorage.setItem("chi.speak", S.speak ? "1" : "0");
     if (!t) { S.token = ""; localStorage.removeItem("chi.token"); $("settings").close(); paintConnection(); return; }
+    // Catch a wrong paste here, with a message that says what is wrong, instead of sending it to GitHub.
+    if (!/^(github_pat_|gh[pousr]_)[A-Za-z0-9_]{20,}$/.test(t)) {
+      $("token").value = "";
+      $("settings-status").textContent = "That is not a GitHub token" + (/\s/.test(t) ? " (it is " + t.length + " characters of text, so something else was on the clipboard)" : "") + ". A token is one unbroken string starting with github_pat_. On GitHub, press the copy button beside the new token, then paste here.";
+      return;
+    }
     var prev = S.token; S.token = t; $("settings-status").textContent = "Checking with GitHub…";
     gh("").then(function (repo) {
       if (!repo.permissions || !(repo.permissions.push || repo.permissions.triage || repo.permissions.admin)) throw new Error("That account cannot open labelled issues on this repository. Ask the owner to add it as a collaborator.");
