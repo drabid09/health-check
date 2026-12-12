@@ -12,7 +12,9 @@ import datetime as dt
 import json
 import os
 import re
+import subprocess
 import sys
+import time
 from pathlib import Path
 
 from .config import ROOT, settings
@@ -157,9 +159,28 @@ def find_indicators(terms, root=None, log=print, limit=4, unreachable=None):
     return added
 
 
-def resolve(question_issue, root=None, log=print):
-    answer_path = ROOT / "answers" / ("%s.json" % question_issue)
-    record = json.loads(answer_path.read_text())
+class NotRecordedYet(Exception):
+    """The answer this search belongs to is not in the repository (yet)."""
+
+
+def recorded_answer(question_issue, waits=6, pause=20, log=print):
+    """The recorded answer, waiting for it to arrive on main if the search was started a moment too early."""
+    path = ROOT / "answers" / ("%s.json" % question_issue)
+    for attempt in range(waits + 1):
+        if path.exists():
+            try:
+                return json.loads(path.read_text())
+            except ValueError:
+                pass
+        if attempt < waits:
+            log("answers/%s.json is not on main yet; waiting" % question_issue)
+            time.sleep(pause)
+            subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=str(ROOT), capture_output=True, text=True, timeout=120)
+    raise NotRecordedYet("answers/%s.json" % question_issue)
+
+
+def resolve(question_issue, root=None, log=print, record=None):
+    record = record or recorded_answer(question_issue, log=log)
     missing = record.get("not_answerable") or []
     p = plan(record["question"], missing)
     log("plan: %s" % json.dumps(p))
@@ -196,7 +217,17 @@ def main(argv=None):
     if argv[:1] != ["resolve"]:
         print("usage: python -m chi.gaps resolve", file=sys.stderr)
         return 2
-    result = resolve(os.environ["QUESTION_ISSUE"])
+    try:
+        result = resolve(os.environ["QUESTION_ISSUE"])
+    except NotRecordedYet as exc:
+        # Deferred, not failed: the task is labelled search-pending and the watchdog runs the search again.
+        print("The answer is not in the repository yet (%s); this search is run again automatically." % exc)
+        Path(os.environ.get("SUMMARY_FILE", "gap-summary.md")).write_text(
+            "The search started before the answer was recorded, so it has been put back in the queue. It is run again automatically.")
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+                fh.write("found=false\nneeds_people=false\nunreachable=true\n")
+        return 0
     Path("gap-result.json").write_text(json.dumps(result, indent=1, ensure_ascii=False))
     Path(os.environ.get("SUMMARY_FILE", "gap-summary.md")).write_text(summary_markdown(result))
     print("found_something=%s" % str(result["found_something"]).lower())

@@ -362,3 +362,42 @@ def test_watchdog_reports_what_it_could_not_start(monkeypatch):
     assert ["gh", "run", "rerun", "5", "--repo", "o/r"] in calls                          # a cancelled run has no failed jobs: all of it runs again
     assert ["gh", "workflow", "run", "ask.yml", "--repo", "o/r", "-f", "issue=7"] in calls
     assert ["gh", "workflow", "run", "resolve-gap.yml", "--repo", "o/r", "-f", "question_issue=7", "-f", "gap_issue=8"] in calls
+
+
+# --------------------------------------------------------------------------- the search never outruns the answer
+def test_in_a_workflow_the_search_is_started_only_after_the_answer_is_committed(monkeypatch, tmp_path):
+    """Regression: the search was started while the answer was still being written, checked out main before the
+    answer's commit landed, and stopped on a missing file."""
+    import yaml
+    calls = []
+    out = tmp_path / "out.txt"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    monkeypatch.setattr(ask.subprocess, "run", lambda cmd, **kw: calls.append(cmd) or type("R", (), {"stdout": "https://github.com/o/r/issues/41\n"})())
+    record = {"id": 7, "question": "Q?", "mode": "answer", "model_ready": True, "not_answerable": ["district data"]}
+    assert ask.open_gap(record, "o/r") == 41
+    assert [c[:3] for c in calls] == [["gh", "issue", "create"]] and out.read_text() == "gap=41\n"       # opened, not yet started
+    steps = yaml.safe_load((ROOT / ".github" / "workflows" / "ask.yml").read_text())["jobs"]["answer"]["steps"]
+    names = [s.get("name") for s in steps]
+    assert names.index("Start the search for what was missing") > names.index("Keep the answer in the repository")
+
+
+def test_a_search_that_arrives_before_its_answer_waits_then_defers(monkeypatch, tmp_path):
+    monkeypatch.setattr(gaps, "ROOT", tmp_path)
+    monkeypatch.setattr(gaps.time, "sleep", lambda s: None)
+    pulls = []
+
+    def pull(cmd, **kw):
+        pulls.append(cmd)
+        if len(pulls) == 2:                                   # the answer's commit lands on the second pull
+            (tmp_path / "answers").mkdir()
+            (tmp_path / "answers" / "9.json").write_text(json.dumps({"question": "Q?", "not_answerable": []}))
+        return type("P", (), {"returncode": 0, "stdout": "", "stderr": ""})()
+    monkeypatch.setattr(gaps.subprocess, "run", pull)
+    assert gaps.recorded_answer(9, log=lambda m: None)["question"] == "Q?" and len(pulls) == 2
+    out, summary = tmp_path / "out.txt", tmp_path / "s.md"
+    monkeypatch.setenv("QUESTION_ISSUE", "10")                # this one never arrives
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    monkeypatch.setenv("SUMMARY_FILE", str(summary))
+    monkeypatch.chdir(tmp_path)
+    assert gaps.main(["resolve"]) == 0                        # deferred, not failed
+    assert "unreachable=true" in out.read_text() and "run again automatically" in summary.read_text()

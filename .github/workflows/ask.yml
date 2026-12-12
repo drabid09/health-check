@@ -92,3 +92,12 @@ jobs:
       - name: Keep the answer in the repository
         run: |
           scripts/ci/push.sh "Record the answer to question #$NUMBER" answers
+      - name: Start the search for what was missing
+        # After the commit above, because the search reads the recorded answer from main.
+        if: steps.answer.outputs.gap != ''
+        env:
+          GAP: ${{ steps.answer.outputs.gap }}
+        run: |
+          source scripts/ci/lib.sh
+          retry 4 gh workflow run resolve-gap.yml --repo "$GITHUB_REPOSITORY" -f "question_issue=$NUMBER" -f "gap_issue=$GAP" \
+            || echo "::warning::The search could not be started now; the watchdog starts it."

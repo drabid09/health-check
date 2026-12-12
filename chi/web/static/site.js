@@ -220,7 +220,7 @@
     var headers = { Accept: "application/vnd.github+json" };
     if (S.token) headers.Authorization = "Bearer " + S.token;
     if (opts.body) headers["Content-Type"] = "application/json";
-    return fetch(API + path, { method: opts.method || "GET", headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined }).then(function (r) {
+    return fetch(API + path, { method: opts.method || "GET", headers: headers, cache: "no-store", body: opts.body ? JSON.stringify(opts.body) : undefined }).then(function (r) {
       if (r.status === 401) throw new Error("GitHub did not accept this token. It may have expired, been deleted, or been copied incompletely. Create a new one and connect again.");
       if (r.status === 403 || r.status === 429) throw new Error("GitHub is limiting requests from this browser. Connect a GitHub token in Settings, or wait a few minutes.");
       if (!r.ok) throw new Error("GitHub returned " + r.status + ".");

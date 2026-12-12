@@ -140,6 +140,7 @@ def test_gap_tasks_open_only_for_real_unanswered_parts(monkeypatch):
     calls = []
     monkeypatch.setattr(ask.subprocess, "run", lambda cmd, **kw: calls.append(cmd) or type("R", (), {"stdout": "https://github.com/o/r/issues/41\n"})())
     base = {"id": 7, "question": "Q?", "mode": "answer", "model_ready": True, "not_answerable": ["district data"]}
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
     assert ask.open_gap(dict(base), "o/r") == 41
     assert calls[0][:3] == ["gh", "issue", "create"] and "data-gap" in calls[0] and calls[1][:3] == ["gh", "workflow", "run"]
     assert "question_issue=7" in calls[1] and "gap_issue=41" in calls[1]

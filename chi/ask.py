@@ -285,7 +285,7 @@ def context_from_issue(body):
 
 
 def open_gap(record, repo):
-    """Open a task for what could not be answered and start the workflow that looks for it. Returns the task number or None."""
+    """Open a task for what could not be answered, and have the search for it started. Returns the task number or None."""
     if not (record.get("model_ready") and record.get("mode") == "answer" and record.get("not_answerable")):
         return None
     body = ("Opened automatically for question #%d.\n\n**Question**\n\n> %s\n\n**Missing from the data**\n\n%s\n\n"
@@ -296,8 +296,14 @@ def open_gap(record, repo):
         made = subprocess.run(["gh", "issue", "create", "--repo", repo, "--title", "Find data: %s" % record["question"][:70].replace("\n", " "),
                                "--label", "data-gap", "--body", body], capture_output=True, text=True, timeout=60)
         number = int(made.stdout.strip().rsplit("/", 1)[-1])
-        subprocess.run(["gh", "workflow", "run", "resolve-gap.yml", "--repo", repo, "-f", "question_issue=%d" % record["id"],
-                        "-f", "gap_issue=%d" % number], capture_output=True, text=True, timeout=60)
+        # The search reads answers/<n>.json from main, so it must not start before that file is committed.
+        # In the workflow, a later step starts it (it reads `gap=` below). Elsewhere it is started here.
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+                fh.write("gap=%d\n" % number)
+        else:
+            subprocess.run(["gh", "workflow", "run", "resolve-gap.yml", "--repo", repo, "-f", "question_issue=%d" % record["id"],
+                            "-f", "gap_issue=%d" % number], capture_output=True, text=True, timeout=60)
         return number
     except Exception as exc:
         print("could not open a gap task: %s" % exc, file=sys.stderr)
