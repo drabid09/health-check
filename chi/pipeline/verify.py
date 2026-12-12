@@ -14,7 +14,7 @@ Every change is returned as a flag and shown beside the output.
 """
 import re
 
-REF = re.compile(r"^[EFR]\d+$")
+REF = re.compile(r"^(?:[EFR]\d+|INV)$")       # evidence, fact, retrieved document, or the investigation's own header
 EVIDENCE_PREFIXES = ("E", "R")
 
 
@@ -27,7 +27,7 @@ def _check(finding, evidence, fact_refs, flags):
     cleaned, dropped = [], []
     for raw in finding.get("refs") or []:
         ref = str(raw).strip().strip("[]").upper()
-        if REF.match(ref) and (ref in evidence or ref in fact_refs):
+        if REF.match(ref) and (ref in evidence or ref in fact_refs or ref == "INV"):
             if ref not in cleaned:
                 cleaned.append(ref)
         else:

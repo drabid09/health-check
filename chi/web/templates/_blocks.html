@@ -7,6 +7,8 @@
     <a class="ref" href="/investigations/{{ inv.id }}/evidence#{{ ref }}">{{ ref }}</a>
   {%- elif ref.startswith("F") and fact_map is defined and fact_map.get(ref) -%}
     <abbr class="ref" title="{{ fact_map[ref].statement }}">{{ ref }}</abbr>
+  {%- elif ref == "INV" -%}
+    <abbr class="ref" title="The investigation's own header: place, reported concern, who reported it, target population, objectives">INV</abbr>
   {%- elif ref.startswith("R") -%}
     <a class="ref" href="#{{ ref }}">{{ ref }}</a>
   {%- else -%}<span class="ref">{{ ref }}</span>{%- endif -%}
@@ -86,7 +88,7 @@
     {% for i in b["items"] %}
       <article class="card">
         <h4><a href="{{ i.url if (static is defined and static) else '/reference/doc/' ~ i.key }}">{{ i.title }}</a></h4>
-        <p class="sub">{{ i.source }}{% if i.note %} · {{ i.note }}{% endif %} · national</p>
+        <p class="sub">{% if i.ref %}{{ reflink(i.ref) }} {% endif %}{{ i.source }}{% if i.note %} · {{ i.note }}{% endif %} · national</p>
         {% if i.svg %}{{ i.svg }}{% endif %}
         <p class="sub">{{ fmt(i.trend.first_value) }} ({{ i.trend.first_year }}) to {{ fmt(i.trend.last_value) }} ({{ i.trend.last_year }}): {{ i.trend.direction }} over {{ i.trend.points }} data points.</p>
       </article>

@@ -177,9 +177,21 @@ def structured_checks(db, inv, stage_key):
             checks["flags"].append("Historical statements that may no longer hold: %s." % ", ".join(hist))
 
     elif stage_key == "problem_validation":
+        # National series that match the concern go into the library so the analysis can cite them. They are
+        # scoped "national", so they can make a concern plausible but can never confirm or contradict it locally.
+        context = national_context(inv)
+        for item in context:
+            try:
+                doc = ref_index.get(item["key"])
+            except Exception:
+                doc = None
+            if doc:
+                ev, _new = _corpus_evidence(db, inv, doc)
+                item["ref"] = ev.ref
+        evidence = db.query(Evidence).filter_by(investigation_id=inv.id).order_by(Evidence.id).all()
         ceiling, reason = verdict_ceiling(evidence, facts)
         checks.update({"inventory": _evidence_inventory(evidence), "verdict_ceiling": ceiling, "ceiling_reason": reason,
-                       "national_context": national_context(inv)})
+                       "national_context": context})
         unanswered = [r["label"] for r in checks["slots"] if r["count"] == 0]
         if unanswered:
             checks["flags"].append("%d of 10 validation questions have nothing recorded." % len(unanswered))
@@ -268,7 +280,7 @@ def build_prompt(db, inv, stage_key, checks):
     facts = facts_for(db, inv.id)
     evidence = db.query(Evidence).filter_by(investigation_id=inv.id).order_by(Evidence.id).all()
     lines = [prompts.STAGE_TASKS[stage_key], "",
-             "<investigation>",
+             '<investigation ref="INV">',
              "Place: %s" % inv.place, "Reported concern: %s" % inv.reported_concern,
              "Reported by: %s" % (inv.reported_by or "not recorded"),
              "Target population: %s" % (inv.target_population or "not recorded"),
@@ -332,10 +344,13 @@ def _finalise_verdict(output):
         return
     proposed = analysis["proposed_verdict"]
     if proposed == "contradicted":
-        backed = any(f.get("basis") == "evidence" for f in analysis.get("contradicting_evidence", []))
-        final = "contradicted" if backed else "insufficient_evidence"
+        local = set(checks["inventory"]["measured_local"])
+        backed = any(f.get("basis") == "evidence" and local & set(f.get("refs") or [])
+                     for f in analysis.get("contradicting_evidence", []))
+        final = "contradicted" if backed else ("plausible_unconfirmed" if ceiling != "insufficient_evidence" else "insufficient_evidence")
         if not backed:
-            output["verification"].append("The model proposed 'contradicted' without evidence-backed contradicting findings; recorded as insufficient evidence.")
+            output["verification"].append("The model proposed 'contradicted', but no contradicting finding cites measured evidence at community, "
+                                          "municipality or district level. Wider-area data cannot contradict a local concern; recorded as '%s'." % final)
     else:
         final = proposed if VERDICT_RANK[proposed] <= VERDICT_RANK[ceiling] else ceiling
         if final != proposed:

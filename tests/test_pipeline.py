@@ -55,7 +55,7 @@ def test_structured_only_pipeline_end_to_end(db, inv):
     assert any("no source attached" in f for f in profile["flags"])          # 'verified' without a source is not trusted
     assert "Geography and boundaries" in profile["gaps"]
     assert runs["problem_validation"].output["verdict"] is None              # no model, so no verdict is asserted
-    assert runs["problem_validation"].output["checks"]["verdict_ceiling"] == "insufficient_evidence"   # nothing bearing on the problem was recorded
+    assert runs["problem_validation"].output["checks"]["verdict_ceiling"] == "plausible_unconfirmed"   # a national series matches the concern: plausible, never confirmed
     assert any("No community voice" in f for f in runs["needs_assessment"].output["checks"]["flags"])
     assert any("not evidence of having worked" in f for f in runs["contextual_analysis"].output["checks"]["flags"])
     retrieved = runs["evidence_review"].output["checks"]["retrieved"]
@@ -77,7 +77,7 @@ def test_model_output_is_verified_and_verdict_is_capped(db, inv):
     run(db, inv, "community_profile")
     r, _ = run(db, inv, "problem_validation")
     assert r.status == "complete" and r.mode == "fake:fake-model"
-    assert r.output["verdict"] == "insufficient_evidence"                    # nothing on file: the model's 'supported' is refused
+    assert r.output["verdict"] == "plausible_unconfirmed"                    # only national data on file: the model's 'supported' is refused
     assert any("capped" in f for f in r.output["verification"])
     assert any("do not exist" in f for f in r.output["verification"])        # E999 was invented
     assert all(f["basis"] == "ai_hypothesis" for f in r.output["analysis"]["supporting_evidence"])
@@ -120,3 +120,26 @@ def test_failed_model_call_degrades_to_structured_checks(db, inv):
     provider_mod.set_provider(Broken())
     r, _ = run(db, inv, "community_profile")
     assert r.status == "partial" and "credentials were rejected" in r.note and r.output["analysis"] is None
+
+
+def test_national_context_is_citable_but_cannot_confirm_or_contradict_locally(db, inv):
+    fake = FakeProvider(refs=("E1",), overrides={"ProblemValidationAnalysis": {"proposed_verdict": "contradicted"}})
+    provider_mod.set_provider(fake)
+    run(db, inv, "community_profile")
+    r, _ = run(db, inv, "problem_validation")
+    context = r.output["checks"]["national_context"]
+    assert context and all(c["ref"].startswith("E") for c in context)
+    cited = db.query(Evidence).filter_by(investigation_id=inv.id).all()
+    assert {e.geo_scope for e in cited} == {"national"} and all(e.origin == "reference_corpus" for e in cited)
+    assert r.output["checks"]["verdict_ceiling"] == "plausible_unconfirmed"      # national data: plausible at most
+    assert r.output["verdict"] == "plausible_unconfirmed"                        # and it cannot contradict a local concern
+    assert any("cannot contradict a local concern" in f for f in r.output["verification"])
+    assert r.output["analysis"]["supporting_evidence"][0]["basis"] == "evidence"   # the national series is a real citation now
+
+
+def test_the_investigation_header_is_citable_as_inv(db, inv):
+    provider_mod.set_provider(FakeProvider(refs=("INV", "E999")))
+    r, _ = run(db, inv, "community_profile")
+    f = r.output["analysis"]["key_characteristics"][0]
+    assert f["refs"] == ["INV"] and f["basis"] == "recorded_input"
+    assert '<investigation ref="INV">' in provider_mod.get_provider().calls[0]["user"]

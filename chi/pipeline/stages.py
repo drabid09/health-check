@@ -112,7 +112,7 @@ STAGES = OrderedDict((s.key, s) for s in [
 
 ORDER = list(STAGES)
 # Bump when a change to the pipeline should make file-based investigations re-run.
-PIPELINE_VERSION = "1"
+PIPELINE_VERSION = "2"
 SECTION_OF = {"community_profile": "profile", "problem_validation": "validation", "needs_assessment": "needs",
               "contextual_analysis": "context", "evidence_review": "evidence_review",
               "intervention_curation": "interventions", "evaluation": "evaluation"}
