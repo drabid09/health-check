@@ -87,3 +87,16 @@ def test_harvest_helpers():
         {"X": {"definition": "d"}}, "TST", "TS", "subnational", "2000-01-01")
     assert rows[0]["definition"] == "d" and [o["year"] for o in rows[0]["observations"]] == [2011, 2016]
     assert rows[0]["observations"][0]["low"] == 0.5 and rows[0]["observations"][1]["label"] == "Hill"
+
+
+def test_query_expansion_bridges_spelling_and_standard_equivalents():
+    assert "diarrhea" in index.expand(["diarrhoea"]) and "diarrhoea" in index.expand(["diarrhea"])
+    assert "utilization" in index.expand(["utilisation"]) and "prenatal" in index.expand(["antenatal"])
+    assert [h["key"] for h in index.search("diarrhea", kind="indicator")] == ["worldbank:TEST.FLAT"]   # fixture says "Diarrhoea"
+    assert "MED:1" in [h["key"] for h in index.search("prenatal", kind="literature")]                   # fixture says "antenatal"
+
+
+def test_place_name_boosts_but_never_matches_alone():
+    assert index.search_literature("", place="Testland") == []
+    hits = index.search_literature("antenatal care", place="Testland")
+    assert hits[0]["key"] == "MED:1" and hits[0]["place_match"] == ["testland"]

@@ -33,6 +33,33 @@ SOURCE_LABELS = {
     "europepmc": "Europe PMC (MEDLINE)",
 }
 
+# Lexical retrieval cannot see that two spellings are one word, so queries are expanded with the other
+# spelling (sources mix British and American English) and with a few standard public-health equivalents.
+SPELLING = [("isation", "ization"), ("ising", "izing"), ("ised", "ized"), ("aemi", "emi"), ("paed", "ped"),
+            ("haem", "hem"), ("rrhoea", "rrhea"), ("oedema", "edema"), ("foet", "fet"), ("gynaec", "gynec"),
+            ("programme", "program")]
+EQUIVALENTS = {
+    "antenatal": ["prenatal"], "prenatal": ["antenatal"], "anc": ["antenatal", "prenatal"],
+    "immunisation": ["vaccination"], "immunization": ["vaccination"], "vaccination": ["immunization", "immunisation"],
+    "tb": ["tuberculosis"], "tuberculosis": ["tb"], "childbirth": ["delivery"], "malnutrition": ["undernutrition"],
+    "undernutrition": ["malnutrition"], "labour": ["labor"], "labor": ["labour"], "behaviour": ["behavior"],
+    "behavior": ["behaviour"], "diarrhoeal": ["diarrheal", "diarrhoea", "diarrhea"], "diarrheal": ["diarrhoeal", "diarrhoea", "diarrhea"],
+}
+
+
+def expand(terms):
+    out = list(terms)
+    for t in terms:
+        for a, b in SPELLING:
+            if a in t:
+                out.append(t.replace(a, b))
+            elif b in t:
+                out.append(t.replace(b, a))
+        out.extend(EQUIVALENTS.get(t, []))
+    seen = set()
+    return [t for t in out if not (t in seen or seen.add(t))]
+
+
 _lock = threading.Lock()
 
 
@@ -229,7 +256,7 @@ def _row(r):
 
 
 def search(query, kind=None, limit=10, source=None):
-    terms = tokenize(query)
+    terms = expand(tokenize(query))
     if not terms:
         return []
     match = " OR ".join('"%s"' % t for t in terms)
@@ -263,10 +290,28 @@ def search_indicators(query, limit=6, national_only=False):
         years = {o["year"] for o in h["meta"].get("observations") or [] if o.get("year")}
         h["n_years"] = len(years)
         h["rank"] = h["score"] * (1 + 0.15 * min(len(years), 10))   # bm25 scores are negative; lower is better
+        title = h["title"].lower()
+        if title.startswith("number of") or "unweighted" in title or " ci lower bound" in title or " ci upper bound" in title:
+            h["rank"] *= 0.3                                         # survey denominators and bounds, not the indicator itself
     hits.sort(key=lambda h: h["rank"])
     other = [h for h in hits if h["source"] != "dhs"][:max(1, limit // 3)]
     rest = [h for h in hits if h not in other][:limit - len(other)]
     return sorted(other + rest, key=lambda h: h["rank"])
+
+
+def search_literature(query, place="", limit=10):
+    """Literature search on the subject terms only; a place name lifts a matching record but cannot match on its own.
+
+    Searching on place names directly retrieves anything set there, whatever the topic.
+    """
+    hits = search(query, kind="literature", limit=max(40, limit * 4))
+    places = [t for t in tokenize(place) if len(t) > 3]
+    for h in hits:
+        text = (h["title"] + " " + h["body"]).lower()
+        h["place_match"] = [t for t in places if t in text]
+        h["rank"] = h["score"] * (1.4 if h["place_match"] else 1.0)
+    hits.sort(key=lambda h: h["rank"])
+    return hits[:limit]
 
 
 def get(key):

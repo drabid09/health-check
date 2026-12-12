@@ -140,7 +140,11 @@ evidence library with their provenance), the national-context charts in Problem 
 Reference Library's "Answer from sources", which generates a cited answer from retrieved documents
 and reports what they do not cover.
 
-Retrieval is lexical. It matches shared terms, not meaning, so synonyms are missed. It was chosen
+Retrieval is lexical. It matches shared terms, not meaning. Queries are expanded with British and
+American spelling variants and a short list of standard equivalents (antenatal / prenatal,
+immunisation / vaccination), literature is matched on subject terms with a boost for records that
+name the district or province, and survey denominators are ranked below the indicators they
+belong to. Other synonyms are still missed. It was chosen
 because it needs no embedding model or vector service, runs offline, and its ranking can be
 inspected. An embedding index (pgvector) alongside it is a roadmap item.
 

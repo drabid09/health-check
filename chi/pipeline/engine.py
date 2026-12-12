@@ -100,11 +100,12 @@ def verdict_ceiling(evidence, validation_facts):
     return "insufficient_evidence", "Nothing has been recorded that bears on whether the problem exists here."
 
 
-def _query(inv, extra="", place=False):
-    parts = [inv.reported_concern, inv.target_population, extra]
-    if place:
-        parts += [inv.district, inv.municipality, inv.province]
-    return " ".join(p for p in parts if p)
+def _query(inv, extra=""):
+    return " ".join(p for p in [inv.reported_concern, inv.target_population, extra] if p)
+
+
+def _place(inv):
+    return " ".join(p for p in [inv.district, inv.municipality, inv.province] if p)
 
 
 def national_context(inv, limit=6):
@@ -209,7 +210,7 @@ def structured_checks(db, inv, stage_key):
         focus = " ".join(f.statement for f in facts if f.key == "search_focus")
         retrieved = []
         try:
-            lit = ref_index.search(_query(inv, focus, place=True), kind="literature", limit=10)
+            lit = ref_index.search_literature(_query(inv, focus), place=_place(inv), limit=10)
             ind = ref_index.search_indicators(_query(inv, focus), limit=6)
             corpus = ref_index.stats()
         except Exception as exc:  # corpus missing or unreadable: say so, do not fail the stage
@@ -221,7 +222,7 @@ def structured_checks(db, inv, stage_key):
                               "source": doc["source_label"], "year": doc["year_start"], "year_end": doc["year_end"],
                               "url": doc["url"], "new": new})
         evidence = db.query(Evidence).filter_by(investigation_id=inv.id).order_by(Evidence.id).all()
-        checks.update({"query_terms": ref_index.tokenize(_query(inv, focus, place=True)), "retrieved": retrieved,
+        checks.update({"query_terms": ref_index.expand(ref_index.tokenize(_query(inv, focus))), "retrieved": retrieved,
                        "inventory": _evidence_inventory(evidence),
                        "corpus": {"total": corpus["total"], "year_min": corpus["year_min"], "year_max": corpus["year_max"]} if corpus else None})
         if not retrieved:

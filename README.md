@@ -145,7 +145,7 @@ services. `docs/ARCHITECTURE.md` explains each trade-off and what moving to the 
 - **The Claude integration is untested against the live API.** It is covered by tests with a
   stand-in provider only. Verify one stage with real credentials before relying on it.
 - The corpus is national and regional. Local data must be added by the people running an investigation.
-- Retrieval is keyword-based and misses synonyms.
+- Retrieval is keyword-based. It handles spelling variants and a few standard equivalents, and misses other synonyms.
 - Previous interventions, policies and recent developments are entered by hand. There is no web
   research, news monitoring or DHIS2 connection yet.
 - No maps or geographic analysis.

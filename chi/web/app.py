@@ -396,9 +396,9 @@ def reference(request: Request, q: str = "", kind: str = "", ask: int = 0):
         if kind == "indicator":
             hits = ref_index.search_indicators(q, limit=14)
         elif kind == "literature":
-            hits = ref_index.search(q, kind="literature", limit=14)
+            hits = ref_index.search_literature(q, limit=14)
         else:
-            hits = ref_index.search_indicators(q, limit=6) + ref_index.search(q, kind="literature", limit=8)
+            hits = ref_index.search_indicators(q, limit=6) + ref_index.search_literature(q, limit=8)
         if ask and hits and get_provider().available():
             try:
                 answer, flags = answer_from_corpus(q, hits[:10])

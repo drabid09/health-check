@@ -127,7 +127,8 @@ def stage_blocks(stage_key, output):
         if c.get("retrieved") is not None:
             corpus = c.get("corpus") or {}
             out.append(B("retrieved", "retrieved", "Retrieved from the reference corpus", origin="records", items=c["retrieved"],
-                         note="Keyword retrieval (BM25) over %s reference documents covering %s–%s. Search terms: %s. "
+                         note="Keyword retrieval (BM25) over %s reference documents covering %s–%s. Search terms, including "
+                              "spelling variants: %s. Records naming the district or province are ranked higher. "
                               "Retrieved records are unappraised until a person checks them." % (
                                   "{:,}".format(corpus.get("total", 0)), corpus.get("year_min", "?"), corpus.get("year_max", "?"),
                                   ", ".join(c.get("query_terms") or []) or "none")))
