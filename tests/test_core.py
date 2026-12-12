@@ -100,3 +100,52 @@ def test_place_name_boosts_but_never_matches_alone():
     assert index.search_literature("", place="Testland") == []
     hits = index.search_literature("antenatal care", place="Testland")
     assert hits[0]["key"] == "MED:1" and hits[0]["place_match"] == ["testland"]
+
+
+def test_allocation_spreads_a_cap_evenly_across_years():
+    from chi.reference.openalex import abstract_text, allocate
+    assert allocate({2000: 100, 2001: 5000, 2002: 30000, 2003: 800}, 6000) == {2000: 100, 2001: 2550, 2002: 2550, 2003: 800}
+    assert allocate({2000: 100, 2001: 50}, None) == {2000: 100, 2001: 50}
+    assert allocate({2000: 20000}, None) == {2000: 10000}                         # the service's per-query ceiling
+    assert abstract_text({"care": [1], "Antenatal": [0], "matters": [2]}) == "Antenatal care matters"
+
+
+def test_pubmed_records_are_parsed_without_storing_the_abstract():
+    from chi.reference import pubmed
+    xml = b"""<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>123</PMID><Article><Journal><Title>Test J</Title></Journal>
+      <ArticleTitle>Synthetic <i>title</i> for a test</ArticleTitle><Abstract><AbstractText Label="AIM">Synthetic abstract.</AbstractText></Abstract>
+      <AuthorList><Author><LastName>A</LastName><Initials>B</Initials></Author></AuthorList><Language>eng</Language>
+      <PublicationTypeList><PublicationType>Journal Article</PublicationType></PublicationTypeList></Article>
+      <MeshHeadingList><MeshHeading><DescriptorName>Prenatal Care</DescriptorName></MeshHeading></MeshHeadingList></MedlineCitation>
+      <PubmedData><ArticleIdList><ArticleId IdType="doi">10.1/x</ArticleId></ArticleIdList></PubmedData></PubmedArticle></PubmedArticleSet>"""
+    (rec, abstract), = list(pubmed.parse(xml))
+    assert rec["id"] == "PM:123" and rec["title"] == "Synthetic title for a test" and rec["mesh"] == ["Prenatal Care"] and rec["doi"] == "10.1/x"
+    assert rec["abstract"] is None and rec["abstract_withheld"] is True and abstract == "Synthetic abstract."
+    assert "Synthetic abstract" not in __import__("json").dumps(rec)
+    assert '"Testland"[Affiliation]' in pubmed.term("Testland") and "public health" in pubmed.term("Testland", 2001, True)
+    assert pubmed.abstracts(["123"]) == {}                                        # live reading is off in tests
+
+
+def test_index_spans_countries_and_deduplicates_across_sources(tmp_path, monkeypatch):
+    import json
+    import shutil
+    from chi.config import settings
+    root = tmp_path / "reference"
+    shutil.copytree(settings.reference_dir / "TST", root / "TST")
+    other = root / "OTH"
+    (other / "indicators").mkdir(parents=True)
+    (other / "literature_pubmed").mkdir()
+    (other / "manifest.json").write_text(json.dumps({"country": "OTH", "country_name": "Otherland", "updated": "2020-01-01"}))
+    shutil.copy(root / "TST" / "indicators" / "worldbank.jsonl", other / "indicators" / "worldbank.jsonl")
+    recs = [{"id": "PM:900", "pmid": "900", "title": "Synthetic antenatal care programme in Otherland (test fixture)", "year": 2010, "mesh": ["Prenatal Care"], "url": "https://example.org/900"},
+            {"id": "PM:1", "pmid": "1", "title": "Duplicate of a record the primary country already holds (test fixture)", "year": 2001, "mesh": [], "url": "https://example.org/1"}]
+    (other / "literature_pubmed" / "2010.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
+    monkeypatch.setattr(settings, "reference_dir", root)
+    monkeypatch.setattr(settings, "index_path", tmp_path / "idx.sqlite")
+    st = index.stats()
+    assert [c["iso3"] for c in st["countries"]] == ["TST", "OTH"] and st["countries"][1]["name"] == "Otherland"
+    assert st["total"] == 4 + 2 + 1 and st["primary_total"] == 4                  # PM:1 is skipped: same PMID as MED:1
+    assert index.get("worldbank:TEST.ANC@OTH")["country"] == "OTH" and index.get("worldbank:TEST.ANC")["country"] == "TST"
+    assert [h["key"] for h in index.search_literature("antenatal care")] == ["MED:1"]                       # primary country by default
+    assert [h["key"] for h in index.search_literature("antenatal care", exclude_country="TST")] == ["PM:900"]
+    assert all(h["country"] == "TST" for h in index.search_indicators("antenatal care"))

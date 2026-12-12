@@ -31,6 +31,8 @@ SOURCE_LABELS = {
     "who_gho": "WHO Global Health Observatory",
     "dhs": "The DHS Program",
     "europepmc": "Europe PMC (MEDLINE)",
+    "openalex": "OpenAlex",
+    "pubmed": "PubMed",
 }
 
 # Lexical retrieval cannot see that two spellings are one word, so queries are expanded with the other
@@ -160,42 +162,84 @@ def _indicator_doc(ind):
 def _literature_doc(rec):
     mesh = [m for m in rec.get("mesh") or [] if m]            # sources occasionally return null entries
     keywords = [k for k in rec.get("keywords") or [] if k]
+    topic = "; ".join(x for x in (rec.get("topic"), rec.get("subfield")) if x)
     body = " ".join(filter(None, [
         rec.get("abstract") or "",
         "MeSH: " + "; ".join(mesh) if mesh else "",
+        "Topic: " + topic if topic else "",
         "Keywords: " + "; ".join(keywords) if keywords else "",
     ]))
+    rid = str(rec.get("id", ""))
+    source = "openalex" if rid.startswith("OA:") else ("pubmed" if rid.startswith("PM:") else "europepmc")
     return {
-        "key": rec["id"], "kind": "literature", "source": "europepmc", "title": rec["title"], "body": body,
+        "key": rec["id"], "kind": "literature", "source": source, "title": rec["title"], "body": body,
         "year_start": rec.get("year"), "year_end": rec.get("year"), "geo_level": "national",
         "url": rec.get("url", ""), "licence": rec.get("licence") or "",
         "meta": {k: rec.get(k) for k in ("pmid", "pmcid", "doi", "authors", "journal", "pub_types", "open_access",
-                                         "abstract_withheld", "cited_by", "retrieved", "published")},
+                                         "abstract_withheld", "cited_by", "retrieved", "published", "set", "field")},
     }
 
 
-def iter_corpus(country_dir):
+def country_dirs(reference_dir=None, primary=None):
+    """Country folders in the corpus, the primary country first."""
+    root = Path(reference_dir or settings.reference_dir)
+    primary = primary or settings.country
+    dirs = sorted((d for d in root.iterdir() if d.is_dir() and (d / "manifest.json").exists()), key=lambda d: (d.name != primary, d.name)) if root.exists() else []
+    return dirs
+
+
+def country_names(reference_dir=None):
+    out = {}
+    for d in country_dirs(reference_dir):
+        try:
+            out[d.name] = json.loads((d / "manifest.json").read_text()).get("country_name") or d.name
+        except ValueError:
+            out[d.name] = d.name
+    return out
+
+
+def _lines(path):
+    with path.open(encoding="utf-8") as fh:
+        for line in fh:
+            if line.strip():
+                yield json.loads(line)
+
+
+def iter_corpus(country_dir, primary=True, seen=None):
+    """Documents for one country. `seen` carries DOIs and PMIDs already indexed, so a paper held by two
+    sources, or mentioning two countries, is indexed once."""
+    seen = seen if seen is not None else set()
+    iso3 = country_dir.name
     ind_dir = country_dir / "indicators"
     for path in sorted(ind_dir.glob("*.jsonl")) if ind_dir.exists() else []:
-        with path.open(encoding="utf-8") as fh:
-            for line in fh:
-                if line.strip():
-                    yield _indicator_doc(json.loads(line))
-    lit_dir = country_dir / "literature"
-    for path in sorted(lit_dir.glob("*.jsonl")) if lit_dir.exists() else []:
-        with path.open(encoding="utf-8") as fh:
-            for line in fh:
-                if line.strip():
-                    yield _literature_doc(json.loads(line))
+        for ind in _lines(path):
+            doc = _indicator_doc(ind)
+            if not primary:
+                doc["key"] += "@" + iso3
+            doc["country"] = iso3
+            yield doc
+    # Richest record first: Europe PMC and OpenAlex may hold the abstract; PubMed records are metadata only.
+    for sub in ("literature", "literature_openalex", "literature_pubmed"):
+        lit_dir = country_dir / sub
+        for path in sorted(lit_dir.glob("*.jsonl")) if lit_dir.exists() else []:
+            for rec in _lines(path):
+                ids = [("doi:" + rec["doi"].lower()) if rec.get("doi") else None, ("pmid:" + str(rec["pmid"])) if rec.get("pmid") else None]
+                if any(i in seen for i in ids if i):
+                    continue
+                seen.update(i for i in ids if i)
+                doc = _literature_doc(rec)
+                doc["country"] = iso3
+                yield doc
 
 
-def _stamp(country_dir):
-    files = sorted(country_dir.rglob("*.json*")) if country_dir.exists() else []
-    return json.dumps([[str(p.relative_to(country_dir)), p.stat().st_size, int(p.stat().st_mtime)] for p in files])
+def _stamp(root):
+    files = sorted(Path(root).rglob("*.json*")) if Path(root).exists() else []
+    files = [p for p in files if p.name != "_state.json"]
+    return json.dumps([[str(p.relative_to(root)), p.stat().st_size] for p in files])
 
 
-def build(country_dir=None, index_path=None):
-    country_dir = Path(country_dir or settings.reference_dir / settings.country)
+def build(reference_dir=None, index_path=None):
+    root = Path(reference_dir or settings.reference_dir)
     index_path = Path(index_path or settings.index_path)
     index_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = index_path.with_suffix(".building")
@@ -203,24 +247,31 @@ def build(country_dir=None, index_path=None):
         tmp.unlink()
     con = sqlite3.connect(str(tmp))
     con.executescript("""
-        CREATE TABLE docs (id INTEGER PRIMARY KEY, key TEXT UNIQUE, kind TEXT, source TEXT, title TEXT, body TEXT,
+        CREATE TABLE docs (id INTEGER PRIMARY KEY, key TEXT UNIQUE, kind TEXT, source TEXT, country TEXT, title TEXT, body TEXT,
                            year_start INTEGER, year_end INTEGER, geo_level TEXT, url TEXT, licence TEXT, meta TEXT);
+        CREATE INDEX docs_country ON docs (country, kind);
         CREATE VIRTUAL TABLE docs_fts USING fts5(title, body, tokenize='porter unicode61');
         CREATE TABLE info (k TEXT PRIMARY KEY, v TEXT);
     """)
-    n = 0
-    for d in iter_corpus(country_dir):
-        cur = con.execute(
-            "INSERT OR IGNORE INTO docs (key, kind, source, title, body, year_start, year_end, geo_level, url, licence, meta) "
-            "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-            (d["key"], d["kind"], d["source"], d["title"], d["body"], d["year_start"], d["year_end"], d["geo_level"],
-             d["url"], d["licence"], json.dumps(d["meta"], ensure_ascii=False)))
-        if cur.rowcount:
-            con.execute("INSERT INTO docs_fts (rowid, title, body) VALUES (?,?,?)", (cur.lastrowid, d["title"], d["body"]))
-            n += 1
-    manifest = country_dir / "manifest.json"
-    con.execute("INSERT INTO info VALUES ('stamp', ?)", (_stamp(country_dir),))
-    con.execute("INSERT INTO info VALUES ('manifest', ?)", (manifest.read_text() if manifest.exists() else "{}",))
+    n, seen, manifests = 0, set(), {}
+    for country_dir in country_dirs(root):
+        primary = country_dir.name == settings.country
+        try:
+            manifests[country_dir.name] = json.loads((country_dir / "manifest.json").read_text())
+        except ValueError:
+            manifests[country_dir.name] = {}
+        for d in iter_corpus(country_dir, primary, seen):
+            cur = con.execute(
+                "INSERT OR IGNORE INTO docs (key, kind, source, country, title, body, year_start, year_end, geo_level, url, licence, meta) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                (d["key"], d["kind"], d["source"], d["country"], d["title"], d["body"], d["year_start"], d["year_end"], d["geo_level"],
+                 d["url"], d["licence"], json.dumps(d["meta"], ensure_ascii=False)))
+            if cur.rowcount:
+                con.execute("INSERT INTO docs_fts (rowid, title, body) VALUES (?,?,?)", (cur.lastrowid, d["title"], d["body"]))
+                n += 1
+    con.execute("INSERT INTO info VALUES ('stamp', ?)", (_stamp(root),))
+    con.execute("INSERT INTO info VALUES ('manifest', ?)", (json.dumps(manifests.get(settings.country, {})),))
+    con.execute("INSERT INTO info VALUES ('manifests', ?)", (json.dumps(manifests),))
     con.commit()
     con.close()
     tmp.replace(index_path)
@@ -229,7 +280,7 @@ def build(country_dir=None, index_path=None):
 
 def connect():
     """Open the index, (re)building it if the corpus files changed."""
-    country_dir = settings.reference_dir / settings.country
+    root = settings.reference_dir
     path = Path(settings.index_path)
     with _lock:
         fresh = False
@@ -237,12 +288,12 @@ def connect():
             con = sqlite3.connect(str(path))
             try:
                 row = con.execute("SELECT v FROM info WHERE k='stamp'").fetchone()
-                fresh = bool(row) and row[0] == _stamp(country_dir)
+                fresh = bool(row) and row[0] == _stamp(root)
             except sqlite3.Error:
                 fresh = False
             con.close()
         if not fresh:
-            build(country_dir, path)
+            build(root, path)
     con = sqlite3.connect(str(path))
     con.row_factory = sqlite3.Row
     return con
@@ -255,7 +306,7 @@ def _row(r):
     return d
 
 
-def search(query, kind=None, limit=10, source=None):
+def search(query, kind=None, limit=10, source=None, country=None, exclude_country=None):
     terms = expand(tokenize(query))
     if not terms:
         return []
@@ -269,6 +320,12 @@ def search(query, kind=None, limit=10, source=None):
     if source:
         sql += " AND d.source = ?"
         args.append(source)
+    if country:
+        sql += " AND d.country = ?"
+        args.append(country)
+    if exclude_country:
+        sql += " AND d.country != ?"
+        args.append(exclude_country)
     sql += " ORDER BY score LIMIT ?"
     args.append(limit)
     con = connect()
@@ -278,12 +335,12 @@ def search(query, kind=None, limit=10, source=None):
         con.close()
 
 
-def search_indicators(query, limit=6, national_only=False):
+def search_indicators(query, limit=6, national_only=False, country="primary"):
     """Indicator search re-ranked towards series with more years of data, keeping some source diversity.
 
     BM25 alone favours short, narrowly worded survey items that often exist for one or two surveys only.
     """
-    hits = search(query, kind="indicator", limit=80)
+    hits = search(query, kind="indicator", limit=80, country=settings.country if country == "primary" else country)
     if national_only:
         hits = [h for h in hits if h["geo_level"] == "national"]
     for h in hits:
@@ -300,12 +357,13 @@ def search_indicators(query, limit=6, national_only=False):
     return sorted(other + rest, key=lambda h: h["rank"])
 
 
-def search_literature(query, place="", limit=10):
+def search_literature(query, place="", limit=10, country="primary", exclude_country=None):
     """Literature search on the subject terms only; a place name lifts a matching record but cannot match on its own.
 
     Searching on place names directly retrieves anything set there, whatever the topic.
     """
-    hits = search(query, kind="literature", limit=max(40, limit * 4))
+    hits = search(query, kind="literature", limit=max(40, limit * 4), exclude_country=exclude_country,
+                  country=None if exclude_country else (settings.country if country == "primary" else country))
     places = [t for t in tokenize(place) if len(t) > 3]
     for h in hits:
         text = (h["title"] + " " + h["body"]).lower()
@@ -327,17 +385,23 @@ def get(key):
 def stats():
     con = connect()
     try:
-        rows = con.execute("SELECT kind, source, COUNT(*) n, MIN(year_start) y0, MAX(year_end) y1 FROM docs "
-                           "GROUP BY kind, source ORDER BY kind, source").fetchall()
-        manifest = json.loads(con.execute("SELECT v FROM info WHERE k='manifest'").fetchone()[0])
-        with_abs = con.execute("SELECT COUNT(*) FROM docs WHERE kind='literature' AND length(body) > 400").fetchone()[0]
+        rows = con.execute("SELECT country, kind, source, COUNT(*) n, MIN(NULLIF(year_start, 0)) y0, MAX(year_end) y1 FROM docs "
+                           "GROUP BY country, kind, source ORDER BY country, kind, source").fetchall()
+        manifests = json.loads(con.execute("SELECT v FROM info WHERE k='manifests'").fetchone()[0])
     finally:
         con.close()
-    groups = [dict(r, label=SOURCE_LABELS.get(r["source"], r["source"])) for r in map(dict, rows)]
-    years = [g["y0"] for g in groups if g["y0"]] + [g["y1"] for g in groups if g["y1"]]
-    return {"groups": groups, "total": sum(g["n"] for g in groups), "manifest": manifest,
-            "year_min": min(years) if years else None, "year_max": max(years) if years else None,
-            "literature_with_abstract": with_abs}
+    names = {iso: (m.get("country_name") or iso) for iso, m in manifests.items()}
+    every = [dict(r, label=SOURCE_LABELS.get(r["source"], r["source"]), country_name=names.get(r["country"], r["country"])) for r in map(dict, rows)]
+    order = sorted(names, key=lambda c: (c != settings.country, c))
+    countries = [{"iso3": c, "name": names[c], "total": sum(g["n"] for g in every if g["country"] == c),
+                  "literature": sum(g["n"] for g in every if g["country"] == c and g["kind"] == "literature"),
+                  "indicators": sum(g["n"] for g in every if g["country"] == c and g["kind"] == "indicator"),
+                  "updated": manifests[c].get("updated", "")} for c in order]
+    groups = [g for g in every if g["country"] == settings.country]        # the primary country's breakdown
+    years = [g["y0"] for g in every if g["y0"]] + [g["y1"] for g in every if g["y1"]]
+    return {"groups": groups, "all_groups": every, "countries": countries, "total": sum(g["n"] for g in every),
+            "primary_total": sum(g["n"] for g in groups), "manifest": manifests.get(settings.country, {}), "manifests": manifests,
+            "year_min": min(years) if years else None, "year_max": max(years) if years else None}
 
 
 def list_indicators(source=None, q=None, limit=400):
@@ -345,7 +409,7 @@ def list_indicators(source=None, q=None, limit=400):
         return search(q, kind="indicator", source=source, limit=limit)
     con = connect()
     try:
-        sql, args = "SELECT * FROM docs WHERE kind='indicator'", []
+        sql, args = "SELECT * FROM docs WHERE kind='indicator' AND country = ?", [settings.country]
         if source:
             sql += " AND source = ?"
             args.append(source)

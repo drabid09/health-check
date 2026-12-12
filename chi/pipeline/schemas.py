@@ -209,3 +209,40 @@ class EvaluationFramework(BaseModel):
 class ReferenceAnswer(BaseModel):
     answer: List[Finding]
     not_answerable_from_sources: List[str]
+
+
+# ---- Problem analysis (asked from the website)
+class Perspective(BaseModel):
+    perspective: Literal["epidemiological", "sociocultural", "behavioural", "economic", "governance_and_policy", "health_system",
+                         "environmental_and_geographic", "historical"]
+    findings: List[Finding]
+
+
+class Elsewhere(BaseModel):
+    country: str
+    what_was_seen: Finding
+    what_was_done: Finding
+    would_it_transfer: str                    # what differs between that setting and this one
+
+
+class Action(BaseModel):
+    action: str
+    approach: Literal["find_out_first", "primary_prevention", "secondary_prevention", "tertiary_prevention", "health_promotion",
+                      "service_delivery", "system_strengthening"]
+    why: Finding
+    how: List[str]                            # concrete steps, in order
+    who: str
+    prerequisites: str
+    risks: str
+    how_you_would_know: str                   # the first measurable sign that it is working
+
+
+class ProblemAnalysis(BaseModel):
+    headline: str
+    is_it_a_problem: List[Finding]
+    who_is_affected: List[Finding]
+    perspectives: List[Perspective]
+    seen_elsewhere: List[Elsewhere]
+    what_to_do: List[Action]
+    find_out_first: List[Gap]
+    cautions: List[str]

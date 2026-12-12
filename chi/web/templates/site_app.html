@@ -29,6 +29,8 @@
       <p class="lede" id="lede">Loading the data…</p>
     </div>
     <div class="thread" id="thread" aria-live="polite"></div>
+    <div class="modebar"><div class="segmented" id="mode" role="group" aria-label="Kind of answer"></div>
+      <span class="sub">Quick answer: a short cited reply. Full analysis: perspectives, what was done elsewhere, and what to do.</span></div>
     <form class="composer" id="ask-form">
       <label class="sr" for="q">Your question</label>
       <textarea id="q" rows="1" placeholder="Ask about the data" autocomplete="off"></textarea>
@@ -45,9 +47,10 @@
     <header class="page-head"><p class="eyebrow">Explore</p><h1>The data behind the answers</h1>
       <p class="lede">Every indicator series and paper in the repository. Pick one to chart it.</p></header>
     <section class="panel">
-      <h2>Research by publication year</h2>
+      <div class="filters"><div class="segmented" id="xcountry" role="group" aria-label="Country"></div></div>
+      <h2 id="lit-title">Research by publication year</h2>
       <div id="lit-years"></div>
-      <p class="sub">Papers with the country in the title. Select a bar to list that year's papers.</p>
+      <p class="sub">Papers that name the country. Select a bar to list that year's papers.</p>
     </section>
     <section class="panel">
       <form class="xbar" id="xform">

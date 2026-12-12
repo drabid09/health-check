@@ -53,6 +53,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install .
+      - name: Reuse the search index if the data has not changed
+        uses: actions/cache@v4
+        with:
+          path: var/reference_index.sqlite
+          key: reference-index-${{ hashFiles('data/reference/**/manifest.json', 'data/reference/**/_state.json', 'chi/reference/index.py') }}
 
       - name: Enable generated analysis if a Claude token is configured
         env:

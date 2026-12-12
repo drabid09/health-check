@@ -11,6 +11,7 @@ os.environ.update({
     "CHI_COUNTRY": "TST",
     "CHI_RUN_INLINE": "1",
     "CHI_LLM_PROVIDER": "none",
+    "CHI_LIVE_ABSTRACTS": "0",
 })
 os.environ.pop("CHI_ACCESS_TOKEN", None)
 

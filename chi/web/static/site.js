@@ -6,7 +6,7 @@
   var REPO = document.body.dataset.repo;
   var API = "https://api.github.com/repos/" + REPO;
   var S = { site: null, docs: null, idf: {}, token: localStorage.getItem("chi.token") || "", speak: localStorage.getItem("chi.speak") === "1",
-            filter: { kind: "all", source: "" } };
+            filter: { kind: "all", source: "", country: "" }, shards: {}, compare: null, mode: "answer" };
 
   // ---------- small helpers
   function el(tag, attrs, kids) {
@@ -50,17 +50,28 @@
     });
     return out;
   }
-  function loadDocs() {
-    if (S.docs) return Promise.resolve(S.docs);
-    return getJSON("data/search.json").then(function (docs) {
-      docs.forEach(function (d) { d._t = d.t.toLowerCase(); d._x = (d.x || "").toLowerCase() + " " + (d.j || "").toLowerCase(); });
-      S.docs = docs;
+  function litUrl(key) {
+    if (key.indexOf("PM:") === 0) return "https://pubmed.ncbi.nlm.nih.gov/" + key.slice(3) + "/";
+    if (key.indexOf("MED:") === 0) return "https://europepmc.org/article/MED/" + key.slice(4);
+    return "";
+  }
+  function loadDocs(country) {
+    country = country || S.site.primary;
+    if (S.shards[country]) return Promise.resolve(S.shards[country]);
+    return getJSON("data/search/" + country + ".json").then(function (docs) {
+      docs.forEach(function (d) {
+        d._t = d.t.toLowerCase(); d._x = ((d.x || "") + " " + (d.j || "")).toLowerCase();
+        if (d.s === "lit") { d.y = [d.y, d.y]; d.u = d.u || litUrl(d.k); }
+      });
+      S.shards[country] = docs;
+      if (country === S.site.primary) S.docs = docs;
       return docs;
     });
   }
+  function countryName(iso) { var c = (S.site.countries || []).filter(function (x) { return x.iso3 === iso; })[0]; return c ? c.name : iso; }
   function search(q, opts) {
     opts = opts || {};
-    var ts = terms(q), docs = S.docs || [], n = docs.length, out = [];
+    var ts = terms(q), docs = opts.docs || S.docs || [], n = docs.length, out = [];
     if (!ts.length) return [];
     var df = ts.map(function (t) { var c = 0; for (var i = 0; i < n; i++) if (docs[i]._t.indexOf(t) >= 0 || docs[i]._x.indexOf(t) >= 0) c++; return c; });
     for (var i = 0; i < n; i++) {
@@ -164,6 +175,7 @@
       lineChart(plot, list, s.title);
       if (doc.v) card.appendChild(el("p", { class: "datum", text: fmt(doc.v[1]) + " in " + doc.v[0] + " → " + fmt(doc.v[3]) + " in " + doc.v[2] + " (" + doc.v[4] + "). A description of the series, not a tested trend." }));
       if (s.groups_omitted) card.appendChild(el("p", { class: "sub", text: s.groups_omitted + " more groups are in the source and not drawn." }));
+      if (!compact && s.points.length) compareButton(card, plot, s);
       if (!compact) {
         if (s.definition) card.appendChild(el("p", { class: "sub", text: s.definition }));
         var rows = list.length === 1 ? list[0].points.map(function (p) { return [p[0], fmt(p[1])]; }) : [];
@@ -174,6 +186,22 @@
       card.appendChild(el("p", { class: "sub" }, ["Source: ", el("a", { href: s.url, rel: "noopener noreferrer", target: "_blank", text: s.source }), s.retrieved ? " · retrieved " + s.retrieved : "", (!compact && org) ? " · " + org : ""]));
     }).catch(function () { plot.textContent = "The series could not be loaded."; });
     return card;
+  }
+  function compareButton(card, plot, s) {
+    var base = s.key.split("@")[0];
+    (S.compare ? Promise.resolve(S.compare) : getJSON("data/compare.json").then(function (c) { S.compare = c; return c; })).then(function (map) {
+      var ids = map[base]; if (!ids) return;
+      var others = Object.keys(ids).filter(function (c) { return c !== s.country; });
+      var btn = el("button", { class: "btn", type: "button", text: "Compare with " + others.map(countryName).join(", "), onclick: function () {
+        btn.disabled = true;
+        Promise.all(Object.keys(ids).map(function (c) { return getJSON("data/series/" + ids[c] + ".json").then(function (x) { return { label: countryName(c), points: x.points, own: c === s.country }; }); })).then(function (list) {
+          list.sort(function (a, b) { return (b.own ? 1 : 0) - (a.own ? 1 : 0) || a.label.localeCompare(b.label); });
+          lineChart(plot, list, s.title + ", by country");
+          btn.replaceWith(el("p", { class: "sub", text: "Each line is that country's national series from the same source and indicator code. Definitions and survey methods can still differ between countries." }));
+        });
+      } });
+      plot.after(btn);
+    }).catch(function () {});
   }
   function paperItem(d) {
     return el("li", { class: "paper" }, [el("a", { href: d.u, target: "_blank", rel: "noopener noreferrer", text: d.t }),
@@ -214,30 +242,86 @@
 
   // ---------- the conversation
   var BASIS = { evidence: ["b-evidence", "Evidence-backed"], recorded_input: ["b-recorded", "From the record"], ai_hypothesis: ["b-hypothesis", "Hypothesis, not validated"] };
+  function findingNode(f, tag) {
+    var b = BASIS[f.basis] || ["", f.basis];
+    return el(tag || "li", { class: "finding f-" + f.basis }, [el("p", { text: f.statement }),
+      el("div", { class: "meta" }, [el("span", { class: "basis " + b[0], text: b[1] }), el("span", { class: "refs" }, (f.refs || []).map(function (r) { return el("span", { class: "ref", text: r }); })), el("span", { text: "Confidence: " + f.confidence })]),
+      f.caveat ? el("p", { class: "caveat", text: f.caveat }) : null]);
+  }
+  function findingList(items, empty) { return items && items.length ? el("ul", { class: "findings" }, items.map(function (f) { return findingNode(f); })) : el("p", { class: "none", text: empty || "Nothing identified from the sources." }); }
+  function dataCharts(a) {
+    var pts = (a.data || []).filter(function (d) { return d.points && d.points.length > 1; }).slice(0, 4);
+    if (!pts.length) return null;
+    return el("div", { class: "cards" }, pts.map(function (d) {
+      var plot = el("div", { class: "plot" }), t = d.trend;
+      var card = el("article", { class: "card data-card" }, [el("h4", {}, [el("span", { class: "ref", text: d.ref }), " " + d.title]), el("p", { class: "sub", text: d.source + " · national" }), plot,
+        el("p", { class: "datum", text: fmt(t.first_value) + " in " + t.first_year + " → " + fmt(t.last_value) + " in " + t.last_year + " (" + t.direction + ")" })]);
+      lineChart(plot, [{ label: d.title, points: d.points }], d.title);
+      return card;
+    }));
+  }
+  function sourcesBlock(a) {
+    var out = [];
+    if (a.sources && a.sources.length) out.push(el("ol", { class: "references" }, a.sources.map(function (s) {
+      return el("li", {}, [el("span", { class: "ref", text: s.ref }), " ", s.url ? el("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", text: s.title }) : s.title,
+        el("span", { class: "sub", text: " · " + s.source + (s.country ? " · " + s.country : "") })]);
+    })));
+    if (a.flags && a.flags.length) out.push(el("details", {}, [el("summary", { text: "Evidence verification (" + a.flags.length + ")" }), el("ul", { class: "plain" }, a.flags.map(function (x) { return el("li", { text: x }); }))]));
+    return out;
+  }
+  function tabs(sections) {
+    var bar = el("div", { class: "segmented tabs", role: "tablist" }), body = el("div", { class: "tab-body" });
+    sections.forEach(function (sec, i) {
+      var b = el("button", { type: "button", role: "tab", "aria-pressed": String(i === 0), text: sec[0], onclick: function () {
+        Array.prototype.forEach.call(bar.children, function (c) { c.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true");
+        body.textContent = ""; sec[1].forEach(function (n) { if (n) body.appendChild(n); });
+      } });
+      bar.appendChild(b);
+    });
+    sections[0][1].forEach(function (n) { if (n) body.appendChild(n); });
+    return [bar, body];
+  }
+  var PERSPECTIVE = { epidemiological: "Epidemiological", sociocultural: "Sociocultural", behavioural: "Behavioural", economic: "Economic", governance_and_policy: "Governance and policy",
+                      health_system: "Health system", environmental_and_geographic: "Environmental and geographic", historical: "Historical" };
+  function renderAnalysis(a) {
+    var x = a.analysis, box = el("div", { class: "written analysis" });
+    box.appendChild(el("h4", {}, ["Analysis ", el("span", { class: "origin ai", text: "Generated analysis" })]));
+    box.appendChild(el("p", { class: "headline", text: x.headline }));
+    var todo = x.what_to_do.map(function (t, i) {
+      return el("article", { class: "action" }, [el("header", {}, [el("span", { class: "step-n", text: String(i + 1) }), el("h4", { text: t.action }), el("span", { class: "tag", text: t.approach.replace(/_/g, " ") })]),
+        findingNode(t.why, "div"), el("h5", { text: "How" }), el("ol", { class: "plain" }, t.how.map(function (h) { return el("li", { text: h }); })),
+        el("dl", { class: "fields" }, [el("dt", { text: "Who" }), el("dd", { text: t.who }), el("dt", { text: "Needed first" }), el("dd", { text: t.prerequisites }), el("dt", { text: "Risks" }), el("dd", { text: t.risks }),
+          el("dt", { text: "How you would know" }), el("dd", { text: t.how_you_would_know })])]);
+    });
+    var gaps = x.find_out_first.length ? el("table", { class: "grid" }, [el("thead", {}, [el("tr", {}, ["What is not known", "Why it matters", "How to find out"].map(function (h) { return el("th", { text: h }); }))]),
+      el("tbody", {}, x.find_out_first.map(function (g) { return el("tr", {}, [el("td", { text: g.gap }), el("td", { text: g.why_it_matters }), el("td", { text: g.suggested_method })]); }))]) : el("p", { class: "none", text: "Nothing listed." });
+    var parts = tabs([
+      ["Overview", [el("h5", { text: "Is it a problem?" }), findingList(x.is_it_a_problem), el("h5", { text: "Who is affected" }), findingList(x.who_is_affected), dataCharts(a)]],
+      ["Perspectives", x.perspectives.length ? x.perspectives.map(function (pv) { return el("section", { class: "persp" }, [el("h5", { text: PERSPECTIVE[pv.perspective] || pv.perspective }), findingList(pv.findings)]); }) : [el("p", { class: "none", text: "No perspective could be supported from the sources." })]],
+      ["Seen elsewhere", x.seen_elsewhere.length ? x.seen_elsewhere.map(function (e) { return el("article", { class: "card" }, [el("h4", { text: e.country }), el("h5", { text: "What was seen" }), findingNode(e.what_was_seen, "div"), el("h5", { text: "What was done" }), findingNode(e.what_was_done, "div"), el("p", {}, [el("strong", { text: "Would it transfer? " }), e.would_it_transfer])]); }) : [el("p", { class: "none", text: "The comparison-country documents retrieved do not describe this problem." })]],
+      ["What to do", todo.length ? todo : [el("p", { class: "none", text: "No option could be supported from the sources." })]],
+      ["Find out first", [gaps, x.cautions.length ? el("h5", { text: "Cautions" }) : null, x.cautions.length ? el("ul", { class: "plain" }, x.cautions.map(function (c) { return el("li", { text: c }); })) : null]],
+      ["Sources", sourcesBlock(a)]]);
+    box.appendChild(parts[0]); box.appendChild(parts[1]);
+    box.appendChild(el("p", { class: "sub", text: a.model + " · " + a.generated + " · Decision support for qualified people, not an instruction. Population-level, not medical advice." }));
+    return box;
+  }
   function renderAnswer(a) {
+    if (a.analysis) return renderAnalysis(a);
     var box = el("div", { class: "written" });
     box.appendChild(el("h4", {}, ["Written answer ", el("span", { class: "origin ai", text: a.model_ready ? "Generated analysis" : "Retrieval only" })]));
-    if (a.answer && a.answer.length) {
-      box.appendChild(el("ul", { class: "findings" }, a.answer.map(function (f) {
-        var b = BASIS[f.basis] || ["", f.basis];
-        return el("li", { class: "finding f-" + f.basis }, [el("p", { text: f.statement }),
-          el("div", { class: "meta" }, [el("span", { class: "basis " + b[0], text: b[1] }), el("span", { class: "refs" }, (f.refs || []).map(function (r) { return el("span", { class: "ref", text: r }); })), el("span", { text: "Confidence: " + f.confidence })]),
-          f.caveat ? el("p", { class: "caveat", text: f.caveat }) : null]);
-      })));
-    }
+    if (a.answer && a.answer.length) box.appendChild(findingList(a.answer));
     if (a.note) box.appendChild(el("div", { class: "notice n-info" }, [el("span", { class: "n-icon", text: "i" }), el("span", { text: a.note })]));
     if (a.not_answerable && a.not_answerable.length) { box.appendChild(el("h4", { text: "Not answerable from the sources" })); box.appendChild(el("ul", { class: "plain" }, a.not_answerable.map(function (x) { return el("li", { text: x }); }))); }
-    if (a.sources && a.sources.length) box.appendChild(el("details", {}, [el("summary", { text: "Sources Claude was given (" + a.sources.length + ")" }), el("ol", { class: "references" }, a.sources.map(function (s) {
-      var href = /^https?:/.test(s.url) ? s.url : s.url;
-      return el("li", {}, [el("span", { class: "ref", text: s.ref }), " ", href ? el("a", { href: href, target: "_blank", rel: "noopener noreferrer", text: s.title }) : s.title, el("span", { class: "sub", text: " · " + s.source })]);
-    }))]));
-    if (a.flags && a.flags.length) box.appendChild(el("details", {}, [el("summary", { text: "Evidence verification (" + a.flags.length + ")" }), el("ul", { class: "plain" }, a.flags.map(function (x) { return el("li", { text: x }); }))]));
+    var charts = dataCharts(a); if (charts) box.appendChild(charts);
+    if (a.sources && a.sources.length) box.appendChild(el("details", {}, [el("summary", { text: "Sources Claude was given (" + a.sources.length + ")" })].concat(sourcesBlock(a))));
     box.appendChild(el("p", { class: "sub", text: (a.model_ready ? a.model : "No model was used") + " · " + a.generated + " · Population-level decision support, not medical advice." }));
     return box;
   }
   function speak(a) {
-    if (!S.speak || !window.speechSynthesis || !a.answer || !a.answer.length) return;
-    var u = new SpeechSynthesisUtterance(a.answer.slice(0, 3).map(function (f) { return f.statement; }).join(" "));
+    var say = a.analysis ? a.analysis.headline : (a.answer || []).slice(0, 3).map(function (f) { return f.statement; }).join(" ");
+    if (!S.speak || !window.speechSynthesis || !say) return;
+    var u = new SpeechSynthesisUtterance(say);
     u.onstart = function () { setState("speaking"); }; u.onend = function () { setState("idle"); };
     window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
   }
@@ -245,9 +329,10 @@
     var status = el("div", { class: "pending", role: "status" }, [el("span", { class: "mini-orb" }), el("span", { text: "Sending the question to GitHub…" })]);
     turn.appendChild(status); setState("thinking");
     function fail(err) { status.className = "notice n-warn"; status.textContent = err.message; setState("idle"); }
-    gh("/issues", { method: "POST", body: { title: q.length > 90 ? q.slice(0, 87) + "…" : q, body: q, labels: ["question"] } }).then(function (issue) {
-      status.lastChild.textContent = "Claude is reading the sources on GitHub. This usually takes about a minute.";
-      return waitForAnswer(issue.number, function (secs) { status.lastChild.textContent = "Claude is writing the answer on GitHub… " + secs + " s"; });
+    var deep = S.mode === "analysis";
+    gh("/issues", { method: "POST", body: { title: q.length > 90 ? q.slice(0, 87) + "…" : q, body: q, labels: deep ? ["question", "analysis"] : ["question"] } }).then(function (issue) {
+      status.lastChild.textContent = deep ? "Claude is analysing this from several perspectives on GitHub. This takes a few minutes." : "Claude is reading the sources on GitHub. This usually takes about a minute.";
+      return waitForAnswer(issue.number, function (secs) { status.lastChild.textContent = (deep ? "Claude is working through the analysis on GitHub… " : "Claude is writing the answer on GitHub… ") + secs + " s"; });
     }).then(function (a) { status.remove(); turn.appendChild(renderAnswer(a)); setState("idle"); speak(a); }).catch(fail);
   }
   function ask(q) {
@@ -294,12 +379,14 @@
     var list = $("results"), detail = $("detail");
     if (q !== undefined) $("xq").value = q;
     q = $("xq").value.trim();
-    loadDocs().then(function () {
+    var country = S.filter.country || S.site.primary;
+    $("xcount").textContent = "Loading " + countryName(country) + "…";
+    loadDocs(country).then(function (docs) {
       var kind = S.filter.kind === "all" ? undefined : S.filter.kind, hits;
-      if (q) hits = search(q, { kind: kind, source: S.filter.source || undefined, limit: 40 });
-      else hits = S.docs.filter(function (d) { return (S.filter.source ? d.s === S.filter.source : d.s !== "lit" && d.s !== "dhs") && d.v && (!kind || (kind === "indicator") === (d.s !== "lit")); }).slice(0, 40);
-      if (S.filter.year) hits = (q ? search(q, { kind: "literature", limit: 400 }) : S.docs.filter(function (d) { return d.s === "lit"; })).filter(function (d) { return d.y[0] === S.filter.year; }).slice(0, 60);
-      $("xcount").textContent = hits.length + (hits.length >= 40 ? "+" : "") + " shown" + (S.filter.year ? " · published " + S.filter.year : "");
+      if (S.filter.year) hits = (q ? search(q, { docs: docs, kind: "literature", limit: 400 }) : docs.filter(function (d) { return d.s === "lit"; })).filter(function (d) { return d.y[0] === S.filter.year; }).slice(0, 60);
+      else if (q) hits = search(q, { docs: docs, kind: kind, source: S.filter.source || undefined, limit: 40 });
+      else hits = docs.filter(function (d) { return (S.filter.source ? d.s === S.filter.source : d.s !== "lit" && d.s !== "dhs") && (d.v || d.s === "lit") && (!kind || (kind === "indicator") === (d.s !== "lit")); }).slice(0, 40);
+      $("xcount").textContent = countryName(country) + " · " + hits.length + (hits.length >= 40 ? "+" : "") + " shown" + (S.filter.year ? " · published " + S.filter.year : "");
       list.textContent = "";
       hits.forEach(function (d, i) {
         var lit = d.s === "lit";
@@ -307,7 +394,8 @@
           Array.prototype.forEach.call(list.children, function (c) { c.removeAttribute("aria-current"); }); b.setAttribute("aria-current", "true");
           detail.textContent = "";
           if (lit) detail.appendChild(el("article", { class: "card" }, [el("h4", { text: d.t }), el("p", { class: "sub", text: d.y[0] + (d.j ? " · " + d.j : "") }), d.x ? el("p", { class: "sub", text: d.x }) : null,
-            el("p", { text: d.a ? "The abstract is stored in the repository corpus." : "The abstract is not stored because the article is not openly licensed." }), el("p", {}, [el("a", { href: d.u, target: "_blank", rel: "noopener noreferrer", text: "Open the record at Europe PMC" })])]));
+            el("p", { text: d.a ? "The abstract is stored in the repository." : "The abstract is not stored in the repository. Claude reads it from the source when it answers." }),
+            d.u ? el("p", {}, [el("a", { href: d.u, target: "_blank", rel: "noopener noreferrer", text: "Open the record at its source" })]) : null]));
           else detail.appendChild(seriesCard(d, false));
           if (window.matchMedia("(max-width: 900px)").matches) detail.scrollIntoView({ behavior: "smooth" });
         } }, [el("strong", { text: d.t }), el("span", { class: "sub", text: (SOURCE[d.s] || d.s) + " · " + d.y[0] + (d.y[1] && d.y[1] !== d.y[0] ? "–" + d.y[1] : "") + (lit && d.j ? " · " + d.j : "") })]);
@@ -315,7 +403,14 @@
         if (i === 0 && !window.matchMedia("(max-width: 900px)").matches) b.click();
       });
       if (!hits.length) { list.appendChild(el("p", { class: "none", text: "No matches. The search is by keyword; try other terms." })); detail.textContent = ""; }
-    });
+    }).catch(function (e) { $("xcount").textContent = "Could not load " + countryName(country) + ": " + e.message; });
+  }
+  function paintYears() {
+    var country = S.filter.country || S.site.primary, pairs = (S.site.literature_by_year || {})[country] || [];
+    pairs = pairs.filter(function (p) { return p[0] >= 1990; });
+    $("lit-title").textContent = "Research on " + countryName(country) + " by publication year";
+    if (pairs.length) barChart($("lit-years"), pairs, "Papers in the corpus by publication year", function (year) { S.filter.year = year; renderExplore(); $("results").scrollIntoView({ behavior: "smooth" }); });
+    else $("lit-years").textContent = "";
   }
   function segmented(host, options, current, onPick) {
     host.textContent = "";
@@ -392,8 +487,11 @@
   }
   function start(site) {
     S.site = site;
-    $("lede").textContent = "Answers come from the data stored in this repository: " + site.corpus.total.toLocaleString() + " documents for " + (site.corpus.country || "the country") + ", " + site.corpus.year_min + "–" + site.corpus.year_max +
-      ". Charts and sources appear at once. Claude’s written answer follows in about a minute.";
+    var others = (site.countries || []).filter(function (c) { return c.iso3 !== site.primary && c.total; });
+    $("lede").textContent = "Answers come from the data stored in this repository: " + site.corpus.total.toLocaleString() + " documents, " + site.corpus.year_min + "–" + site.corpus.year_max + ". " +
+      site.corpus.primary_total.toLocaleString() + " on " + (site.corpus.country || "the country") + (others.length ? ", the rest on " + others.map(function (c) { return c.name; }).join(", ") + " for comparison" : "") +
+      ". Charts and sources appear at once. Claude’s written answer follows.";
+    segmented($("mode"), [["answer", "Quick answer"], ["analysis", "Full analysis"]], "answer", function (m) { S.mode = m; $("q").placeholder = m === "analysis" ? "Describe a problem to analyse" : "Ask about the data"; });
     ["Maternal mortality", "Antenatal care coverage", "Child stunting", "Diarrhoea in children under five", "Tuberculosis incidence", "Out-of-pocket health spending"].forEach(function (c) { $("chips").appendChild(el("button", { type: "button", class: "chip", text: c, onclick: function () { ask(c); } })); });
     $("ask-form").addEventListener("submit", function (e) { e.preventDefault(); var q = $("q").value; $("q").value = ""; ask(q); });
     $("q").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("ask-form").requestSubmit(); } });
@@ -403,7 +501,8 @@
     $("xform").addEventListener("submit", function (e) { e.preventDefault(); S.filter.year = null; renderExplore(); });
     segmented($("xkind"), [["all", "Everything"], ["indicator", "Indicators"], ["literature", "Research"]], "all", function (k) { S.filter.kind = k; S.filter.year = null; renderExplore(); });
     segmented($("xsource"), [["", "All sources"], ["worldbank", "World Bank"], ["who_gho", "WHO"], ["dhs", "DHS"], ["lit", "Research"]], "", function (s) { S.filter.source = s; S.filter.year = null; renderExplore(); });
-    if (site.literature_by_year.length) barChart($("lit-years"), site.literature_by_year, "Papers in the corpus by publication year", function (year) { S.filter.year = year; renderExplore(); $("results").scrollIntoView({ behavior: "smooth" }); });
+    segmented($("xcountry"), (site.countries || []).filter(function (c) { return c.total; }).map(function (c) { return [c.iso3 === site.primary ? "" : c.iso3, c.name + " " + c.total.toLocaleString()]; }), "", function (c) { S.filter.country = c; S.filter.year = null; paintYears(); renderExplore(); });
+    paintYears();
     $("inv-form").addEventListener("submit", startInvestigation);
     paintConnection(); window.addEventListener("hashchange", route); route();
     loadDocs();

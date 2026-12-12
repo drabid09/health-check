@@ -17,7 +17,7 @@ jobs:
       contains(github.event.issue.labels.*.name, 'question') &&
       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: write
       issues: write
@@ -30,6 +30,11 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install .
+      - name: Reuse the search index if the data has not changed
+        uses: actions/cache@v4
+        with:
+          path: var/reference_index.sqlite
+          key: reference-index-${{ hashFiles('data/reference/**/manifest.json', 'data/reference/**/_state.json', 'chi/reference/index.py') }}
       - name: Install the Claude tool if a token is configured
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -38,11 +43,12 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          CHI_LLM_EFFORT: medium
+          CHI_LLM_EFFORT: ${{ contains(github.event.issue.labels.*.name, 'analysis') && 'high' || 'medium' }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           COMMENT_FILE: ${{ runner.temp }}/answer.md
         run: python -m chi.ask from-issue

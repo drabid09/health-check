@@ -133,6 +133,7 @@ def _corpus_evidence(db, inv, doc):
     if existing:
         return existing, False
     meta = doc["meta"]
+    elsewhere = doc.get("country") not in (None, settings.country)
     if doc["kind"] == "literature":
         has_abstract = not meta.get("abstract_withheld") and len(doc["body"]) > 200 and not doc["body"].startswith("MeSH:")
         excerpt = doc["body"][:3000] if has_abstract else (
@@ -141,10 +142,12 @@ def _corpus_evidence(db, inv, doc):
         ev = Evidence(
             investigation_id=inv.id, kind="published_research", title=doc["title"][:600],
             author_org=("%s. %s" % (meta.get("authors") or "", meta.get("journal") or "")).strip(". ")[:600],
-            published=str(doc["year_start"] or ""), url=doc["url"], geo_scope="unknown",
+            published=str(doc["year_start"] or ""), url=doc["url"], geo_scope="other_country" if elsewhere else "unknown",
             methodology="; ".join(meta.get("pub_types") or [])[:300], excerpt=excerpt,
-            limitations="Retrieved from the reference corpus by keyword match; not yet appraised by a person. "
-                        "Study location within the country has not been classified.",
+            limitations=("Research from %s, retrieved by keyword match as a comparison; not yet appraised by a person. "
+                         "What worked there may not transfer here." % ref_index.country_names().get(doc.get("country"), doc.get("country")))
+            if elsewhere else ("Retrieved from the reference corpus by keyword match; not yet appraised by a person. "
+                               "Study location within the country has not been classified."),
             origin="reference_corpus", reference_doc=doc["key"])
     else:
         ev = Evidence(
@@ -223,6 +226,7 @@ def structured_checks(db, inv, stage_key):
         retrieved = []
         try:
             lit = ref_index.search_literature(_query(inv, focus), place=_place(inv), limit=10)
+            lit += ref_index.search_literature(_query(inv, focus), limit=5, exclude_country=settings.country)   # the same problem elsewhere
             ind = ref_index.search_indicators(_query(inv, focus), limit=6)
             corpus = ref_index.stats()
         except Exception as exc:  # corpus missing or unreadable: say so, do not fail the stage
@@ -230,7 +234,7 @@ def structured_checks(db, inv, stage_key):
             checks["flags"].append("The reference corpus could not be searched: %s" % exc)
         for doc in lit + ind:
             ev, new = _corpus_evidence(db, inv, doc)
-            retrieved.append({"ref": ev.ref, "key": doc["key"], "title": doc["title"], "kind": doc["kind"],
+            retrieved.append({"ref": ev.ref, "key": doc["key"], "title": doc["title"], "kind": doc["kind"], "country": doc.get("country", ""),
                               "source": doc["source_label"], "year": doc["year_start"], "year_end": doc["year_end"],
                               "url": doc["url"], "new": new})
         evidence = db.query(Evidence).filter_by(investigation_id=inv.id).order_by(Evidence.id).all()

@@ -22,6 +22,7 @@ from .pipeline.schemas import ReferenceAnswer
 from .pipeline.stages import STAGES, VERDICTS
 from .pipeline.verify import verify
 from .reference import index as ref_index
+from .reference import pubmed
 
 ANSWERS = ROOT / "answers"
 MARK = "chi-answer:"
@@ -61,24 +62,38 @@ def investigation_docs(query, root=None, limit=3):
     return [d for _, d in out[:limit]]
 
 
-def retrieve(question, indicators=6, literature=8):
+def retrieve(question, indicators=6, literature=8, elsewhere=5):
+    """Primary-country series and research, research on the same subject from comparison countries, and investigations."""
+    from .config import settings
     hits = ref_index.search_indicators(question, limit=indicators) + ref_index.search_literature(question, limit=literature)
+    if elsewhere:
+        hits += ref_index.search_literature(question, limit=elsewhere, exclude_country=settings.country)
     return investigation_docs(question) + hits
 
 
-def answer_from_sources(question, hits):
+def answer_from_sources(question, hits, task=None, schema=ReferenceAnswer):
     """Cited answer over retrieved documents. Returns (analysis, flags, meta); raises ProviderError."""
-    lines = [prompts.REFERENCE_QA, "", "Question: %s" % question, ""]
+    names = ref_index.country_names()
+    # Records without a stored abstract: read the abstract from PubMed now. It goes to the model only, never to disk.
+    need = [d["meta"].get("pmid") for d in hits if d["kind"] == "literature" and d["meta"].get("pmid")
+            and (d["meta"].get("abstract_withheld") or not d["body"] or d["body"].startswith(("MeSH:", "Topic:", "Keywords:")))]
+    live = pubmed.abstracts(need)
+    lines = [task or prompts.REFERENCE_QA, "", "Question: %s" % question, ""]
     evidence = {}
     for i, doc in enumerate(hits, 1):
         ref = "R%d" % i
         evidence[ref] = type("Doc", (), {"verified": False})()
         years = "%s-%s" % (doc["year_start"], doc["year_end"]) if doc.get("year_start") else "n/a"
-        lines.append('<evidence ref="%s" kind="%s" source="%s" years="%s">' % (ref, doc["kind"], doc["source_label"], years))
+        lines.append('<evidence ref="%s" kind="%s" source="%s" years="%s" country="%s">' % (
+            ref, doc["kind"], doc["source_label"], years, names.get(doc.get("country"), doc.get("country") or "this repository")))
         lines.append("Title: %s" % doc["title"])
-        lines.append("Content: %s" % (doc["body"][:2500] or "(abstract not stored; title and index terms only)"))
+        fetched = live.get(str(doc["meta"].get("pmid"))) if doc["kind"] == "literature" else None
+        if fetched:
+            lines.append("Content (abstract read from PubMed for this answer): %s %s" % (fetched[:2500], doc["body"][:400]))
+        else:
+            lines.append("Content: %s" % (doc["body"][:2500] or "(abstract not stored; title and index terms only)"))
         lines.append("</evidence>")
-    analysis, meta = get_provider().generate(prompts.SYSTEM, "\n".join(lines), ReferenceAnswer)
+    analysis, meta = get_provider().generate(prompts.SYSTEM, "\n".join(lines), schema)
     analysis, flags = verify(analysis, evidence, set())
     return analysis, flags, meta
 
@@ -97,16 +112,20 @@ def data_points(hits):
     return out
 
 
-def build_answer(question, number=0, asked_by=""):
+def build_answer(question, number=0, asked_by="", mode="answer"):
+    """mode "answer": a short cited answer. mode "analysis": the multi-perspective analysis with options for action."""
     from .pipeline import engine
+    from .pipeline.schemas import ProblemAnalysis
     question = question.strip()
-    hits = retrieve(question)
+    names = ref_index.country_names()
+    hits = retrieve(question, indicators=8, literature=12, elsewhere=10) if mode == "analysis" else retrieve(question)
     provider = get_provider()
     record = {
-        "schema": 1, "id": int(number), "question": question, "asked_by": asked_by,
+        "schema": 1, "id": int(number), "mode": mode, "question": question, "asked_by": asked_by, "analysis": None,
         "generated": engine.now().strftime("%Y-%m-%d %H:%M UTC"), "model_ready": False, "model": "",
         "answer": [], "not_answerable": [], "flags": [], "note": "",
         "sources": [{"ref": "R%d" % i, "key": d["key"], "kind": d["kind"], "source": d["source_label"], "title": d["title"],
+                     "country": names.get(d.get("country"), d.get("country") or ""),
                      "years": [d.get("year_start"), d.get("year_end")], "url": d.get("url", "")} for i, d in enumerate(hits, 1)],
         "data": data_points(hits),
     }
@@ -114,9 +133,13 @@ def build_answer(question, number=0, asked_by=""):
         record["note"] = "Nothing in the repository matches this question."
     elif provider.available():
         try:
-            analysis, flags, meta = answer_from_sources(question, hits)
-            record.update({"answer": analysis["answer"], "not_answerable": analysis["not_answerable_from_sources"], "flags": flags,
-                           "model_ready": True, "model": "%s:%s" % (meta.get("provider"), meta.get("model"))})
+            if mode == "analysis":
+                analysis, flags, meta = answer_from_sources(question, hits, prompts.ANALYSIS, ProblemAnalysis)
+                record.update({"analysis": analysis, "flags": flags})
+            else:
+                analysis, flags, meta = answer_from_sources(question, hits)
+                record.update({"answer": analysis["answer"], "not_answerable": analysis["not_answerable_from_sources"], "flags": flags})
+            record.update({"model_ready": True, "model": "%s:%s" % (meta.get("provider"), meta.get("model"))})
         except ProviderError as exc:
             record["note"] = "A written answer could not be generated: %s The sources below are what was retrieved." % exc
     else:
@@ -127,6 +150,17 @@ def build_answer(question, number=0, asked_by=""):
 def to_markdown(record, site_url=""):
     """The issue comment: readable on GitHub, with the full record embedded for the website to read."""
     lines = []
+    a = record.get("analysis")
+    if a:
+        lines.append("### %s" % a["headline"])
+        lines.append("_Multi-perspective analysis. Open it on the website for the full view with charts: %s#/history_" % (site_url or ""))
+        for title, key in (("Is it a problem?", "is_it_a_problem"), ("Who is affected", "who_is_affected")):
+            if a[key]:
+                lines.append("\n**%s**\n" % title + "\n".join("- %s" % f["statement"] for f in a[key]))
+        if a["what_to_do"]:
+            lines.append("\n**What could be done**\n" + "\n".join("%d. **%s** — %s" % (i, x["action"], x["why"]["statement"]) for i, x in enumerate(a["what_to_do"], 1)))
+        if a["find_out_first"]:
+            lines.append("\n**Find out first**\n" + "\n".join("- %s (%s)" % (g["gap"], g["suggested_method"]) for g in a["find_out_first"]))
     if record["answer"]:
         labels = {"evidence": "Evidence-backed", "recorded_input": "From the record", "ai_hypothesis": "Hypothesis, not validated"}
         for f in record["answer"]:
@@ -181,7 +215,8 @@ def main(argv=None):
     if not question:
         print("error: the issue contains no question", file=sys.stderr)
         return 2
-    record = build_answer(question, number, os.environ.get("ISSUE_AUTHOR", ""))
+    mode = "analysis" if "analysis" in os.environ.get("ISSUE_LABELS", "").lower().split(",") else "answer"
+    record = build_answer(question, number, os.environ.get("ISSUE_AUTHOR", ""), mode)
     ANSWERS.mkdir(exist_ok=True)
     (ANSWERS / ("%d.json" % number)).write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
     Path(os.environ.get("COMMENT_FILE", "answer.md")).write_text(to_markdown(record, os.environ.get("SITE_URL", "")))

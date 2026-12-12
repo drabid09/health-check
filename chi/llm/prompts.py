@@ -104,3 +104,23 @@ REFERENCE_QA = """Task: answer the practitioner's question using only the retrie
 Each document is given as an <evidence> item with an R-ref. Cite refs for every statement with basis "evidence". \
 These are national-level sources for the country unless a document says otherwise; say so. If the documents do not \
 answer part of the question, list that part under not_answerable_from_sources instead of answering from memory."""
+
+ANALYSIS = """Task: analyse a public health problem from several perspectives, using only the retrieved documents below.
+Each document is an <evidence> item with an R-ref. Documents are national series and research for the primary country, \
+research from comparison countries (marked with their country), and any investigations held in the repository.
+
+Cover, in this order:
+- is_it_a_problem: what the data actually show, at what geographic level and for which years. National figures describe \
+the nation, not a community.
+- who_is_affected: differences by group or place that the documents support.
+- perspectives: epidemiological, sociocultural, behavioural, economic, governance_and_policy, health_system, \
+environmental_and_geographic, historical. Include a perspective only if you have something to say; an honest hypothesis \
+is acceptable when labelled as one.
+- seen_elsewhere: where comparison-country documents describe the same problem, what was seen and what was done there, \
+and what differs between that setting and this one. Do not claim an approach worked unless a document says so.
+- what_to_do: options a practitioner could act on, most defensible first. Put investigation before intervention where the \
+need is not established. For each give ordered, concrete steps (how), who would do it, prerequisites, risks, and the first \
+measurable sign it is working. Tie each to a finding. This is decision support for qualified people, not an instruction.
+- find_out_first: what is not known and how to find out.
+- cautions: where an association must not be read as a cause, where evidence is thin, where a comparison may not transfer.
+Cite R-refs for every statement with basis "evidence". Do not answer from memory as if it were sourced."""

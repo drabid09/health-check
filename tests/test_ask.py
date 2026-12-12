@@ -48,17 +48,31 @@ def test_question_is_read_from_the_site_or_the_form():
 def test_site_exports_search_index_series_and_app_shell(tmp_path):
     n = site.build(tmp_path / "_site", tmp_path / "none")
     out = tmp_path / "_site"
-    docs = json.loads((out / "data" / "search.json").read_text())
+    docs = json.loads((out / "data" / "search" / "TST.json").read_text())
     info = json.loads((out / "data" / "site.json").read_text())
     assert n == 0 and len(docs) == 4 and info["corpus"]["total"] == 4 and info["series"] == 2
+    assert info["primary"] == "TST" and info["countries"][0]["name"] == "Testland" and json.loads((out / "data" / "compare.json").read_text()) == {}
     anc = next(d for d in docs if d["k"] == "worldbank:TEST.ANC")
     assert anc["v"] == [1996, 20.0, 2016, 80.0, "increasing"] and anc["n"] == 3
     series = json.loads((out / "data" / "series" / ("%d.json" % anc["id"])).read_text())
     assert series["points"] == [[1996, 20.0], [2006, 40.0], [2016, 80.0]] and series["url"].startswith("https://")
     withheld = next(d for d in docs if d["k"] == "MED:2")
-    assert withheld["a"] == 0 and withheld["x"].startswith("MeSH:")
+    assert withheld["a"] == 0 and withheld["x"].startswith("Tuberculosis")
     stored = next(d for d in docs if d["k"] == "MED:1")
     assert stored["a"] == 1 and "Synthetic abstract" not in json.dumps(stored)      # index terms only, never abstract text
     shell = (out / "index.html").read_text()
     assert 'src="static/site.js"' in shell and "Content-Security-Policy" in shell and "api.github.com" in shell
     assert (out / "static" / "site.js").exists()
+
+
+def test_analysis_mode_returns_perspectives_actions_and_verified_citations():
+    provider_mod.set_provider(FakeProvider(refs=("R1", "R77")))
+    rec = ask.build_answer("antenatal care attendance", 11, mode="analysis")
+    a = rec["analysis"]
+    assert rec["mode"] == "analysis" and rec["model_ready"] and rec["answer"] == []
+    assert a["perspectives"][0]["findings"][0]["refs"] == ["R1"] and a["what_to_do"][0]["how"] == ["text"]
+    assert a["seen_elsewhere"][0]["what_was_done"]["basis"] == "evidence" and any("do not exist" in f for f in rec["flags"])
+    md = ask.to_markdown(rec, "https://example.org/site/")
+    assert "What could be done" in md and "Find out first" in md and ask.MARK in md
+    prompt = provider_mod.get_provider().calls[0]["user"]
+    assert "analyse a public health problem from several perspectives" in prompt and 'country="Testland"' in prompt

@@ -9,8 +9,8 @@ The run writes investigations/<slug>/output/run.json next to it: every stage's c
 analysis, the evidence library with its refs, and the audit trail. The published site is built
 from those run files (chi/site.py).
 
-A run is skipped when nothing it depends on has changed: the YAML, the reference corpus, the
-pipeline version and the analysis provider. That keeps model usage to what is needed.
+A run is skipped when nothing it depends on has changed: the YAML, the pipeline version and the
+analysis provider. That keeps model usage to what is needed.
 """
 import argparse
 import hashlib
@@ -52,7 +52,9 @@ def _corpus_stamp():
 
 def input_hash(yaml_bytes, provider_name):
     h = hashlib.sha256()
-    for part in (yaml_bytes, _corpus_stamp().encode(), PIPELINE_VERSION.encode(), provider_name.encode()):
+    # The corpus is deliberately not part of this: it now grows daily, and re-running every investigation
+    # each day would spend model usage for little change. Use --force (or the workflow's option) after a big data change.
+    for part in (yaml_bytes, PIPELINE_VERSION.encode(), provider_name.encode()):
         h.update(part)
         h.update(b"\0")
     return h.hexdigest()[:16]
