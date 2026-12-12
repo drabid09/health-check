@@ -152,3 +152,19 @@ def test_index_spans_countries_and_deduplicates_across_sources(tmp_path, monkeyp
     assert [h["key"] for h in index.search_literature("antenatal care")] == ["MED:1"]                       # primary country by default
     assert [h["key"] for h in index.search_literature("antenatal care", exclude_country="TST")] == ["PM:900"]
     assert all(h["country"] == "TST" for h in index.search_indicators("antenatal care"))
+
+
+def test_a_hypothesis_that_states_a_figure_is_marked_as_unsourced():
+    out, flags = verify({"a": [
+        F(statement="Stunting in the district is probably around 31.5% among under-fives.", basis="ai_hypothesis", confidence="moderate"),
+        F(statement="A focus group works best when participants share the experience being discussed.", basis="ai_hypothesis", confidence="low"),
+        F(statement="Coverage rose between 2011 and 2022.", basis="ai_hypothesis", confidence="low"),             # years alone are not figures
+        F(statement="Roughly 200 deaths per 100,000 live births would be expected.", basis="evidence", refs=["E404"]),  # invented citation
+    ]}, {}, set())
+    marked = "has no source in the repository"
+    assert marked in out["a"][0]["caveat"] and out["a"][0]["confidence"] == "low"
+    assert marked not in out["a"][1]["caveat"] and marked not in out["a"][2]["caveat"]
+    assert out["a"][3]["basis"] == "ai_hypothesis" and marked in out["a"][3]["caveat"]        # downgraded, then marked
+    assert sum("unsourced figure" in f for f in flags) == 2
+    again, flags2 = verify(out, {}, set())                                                    # the warning is not added twice
+    assert again["a"][0]["caveat"].count(marked) == 1

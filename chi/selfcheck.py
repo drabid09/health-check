@@ -59,7 +59,10 @@ def check_corpus(reference_dir=None):
             if not done:
                 unfinished.add(state.parent.name.replace("literature_", ""))
         unfinished = sorted(unfinished)
-        if not records:
+        if not records and d.name == "WLD":
+            # The Worldwide folder is created the first time a gap is searched, and stays empty until a search finds a review.
+            out.append((OK, "WLD: no worldwide reviews added yet (filled automatically when a question needs them)."))
+        elif not records:
             out.append((FAIL, "%s: no records." % d.name))
         elif unfinished:
             out.append((WARN, "%s: %s records on file; still being harvested: %s (the daily workflow continues these)." % (d.name, "{:,}".format(records), ", ".join(unfinished))))

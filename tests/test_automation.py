@@ -123,3 +123,11 @@ def test_gap_search_plan_and_query_cleaning(monkeypatch):
               "found_something": True, "needs_people": ["Measure children in Humla"]}
     text = gaps.summary_markdown(result)
     assert "Added 3 new research record(s) for Testland" in text and "worldwide evidence reviews" in text and "Measure children in Humla" in text
+
+
+def test_self_check_accepts_an_empty_worldwide_folder_but_not_an_empty_country(tmp_path):
+    for name, country in (("WLD", "Worldwide"), ("XXX", "Nowhere")):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "manifest.json").write_text(json.dumps({"country": name, "country_name": country, "sources": {}}))
+    results = dict((m.split(":")[0], s) for s, m in selfcheck.check_corpus(tmp_path))
+    assert results == {"WLD": selfcheck.OK, "XXX": selfcheck.FAIL}

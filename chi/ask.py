@@ -123,6 +123,34 @@ def data_points(hits):
     return out
 
 
+# The same greetings the page answers by itself, for questions that arrive through the GitHub form instead.
+SMALL_TALK = [
+    (r"^(hi+|hello+|hey+|namaste|namaskar|good (morning|afternoon|evening|day))\b",
+     "Namaste. I look things up in the public health data held in this repository and help you think a problem through. "
+     "Ask about an indicator, a health problem, or a place."),
+    (r"\b(how are you|how r u|what'?s up|sup\b|how('?s| is) it going|how do you do)",
+     "All good here, and ready to work. Tell me a health problem or an indicator and I will show what the data says."),
+    (r"\b(who are you|what are you|your name|what can you do|what do you do|how do you work|help me|^help)\b",
+     "I am the assistant for this repository's public health data. I can chart an indicator, compare countries, summarise the research, "
+     "analyse a problem from several perspectives, and look for data that is missing."),
+    (r"\b(thank(s| you)|dhanyabad|appreciate)", "You are welcome. Anything else you want to look into?"),
+    (r"^(bye|goodbye|see you|good night)\b", "Goodbye. Your questions and answers are kept under History."),
+    (r"^(ok(ay)?|cool|nice|great|good|alright|got it|i see|hmm+)[.! ]*$", "Good. What shall we look at next?"),
+    (r"^(yes|yeah|yep|no|nope|maybe)[.! ]*$", "Tell me a little more about what you want to look at, and I will take it from there."),
+]
+
+
+def small_talk(question):
+    """The reply to a greeting or similar, or None. Short messages only, so a real question is never mistaken for one."""
+    text = question.strip()
+    if not text or len(text) > 60 or len(ref_index.tokenize(text)) > 3:
+        return None
+    for pattern, reply in SMALL_TALK:
+        if re.search(pattern, text, re.I):
+            return reply
+    return None
+
+
 def build_answer(question, number=0, asked_by="", mode="answer", context=None):
     """mode "answer": a short cited answer. mode "analysis": the multi-perspective analysis with options for action."""
     from .pipeline import engine
@@ -130,6 +158,12 @@ def build_answer(question, number=0, asked_by="", mode="answer", context=None):
     question = question.strip()
     names = ref_index.country_names()
     context = [t for t in (context or []) if isinstance(t, dict) and t.get("q")][-3:]
+    chat = small_talk(question) if mode == "answer" else None
+    if chat:        # no search, no model call, and nothing "missing" for the gap workflow to chase
+        return {"schema": 1, "id": int(number), "mode": mode, "kind": "conversation", "question": question, "asked_by": asked_by,
+                "analysis": None, "context": context, "revision": 1, "gap_issue": None,
+                "generated": engine.now().strftime("%Y-%m-%d %H:%M UTC"), "model_ready": False, "model": "",
+                "answer": [], "not_answerable": [], "flags": [], "note": chat, "sources": [], "data": []}
     # A short follow-up ("and in Karnali?") is searched together with the question it follows.
     follow_up = bool(context) and (not ref_index.tokenize(question) or FOLLOW_UP.search(question))
     search_for = "%s %s" % (context[-1]["q"], question) if follow_up else question

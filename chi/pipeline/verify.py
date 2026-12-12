@@ -9,6 +9,8 @@ claim is true; it checks that the claim's stated basis is real:
   * "recorded_input" needs at least one valid ref, otherwise ai_hypothesis
   * an ai_hypothesis cannot carry more than low confidence
   * a finding resting only on evidence no person has checked cannot be "high"
+  * a hypothesis (which includes general knowledge) that states a figure gets a warning
+    attached: the number has no source here
 
 Every change is returned as a flag and shown beside the output.
 """
@@ -16,6 +18,11 @@ import re
 
 REF = re.compile(r"^(?:[EFR]\d+|INV)$")       # evidence, fact, retrieved document, or the investigation's own header
 EVIDENCE_PREFIXES = ("E", "R")
+
+
+# A number with a unit: a percentage, a rate, a count of deaths or cases, a magnitude. Years alone are not figures.
+FIGURE = re.compile(r"\d+(?:[.,]\d+)?\s*(?:%|per cent\b|percent\b|per\s+\d[\d,]*|deaths\b|cases\b|million\b|billion\b|-?fold\b)", re.I)
+UNSOURCED_FIGURE = "The figure in this statement has no source in the repository. Do not quote it without checking it."
 
 
 def _is_finding(node):
@@ -46,6 +53,11 @@ def _check(finding, evidence, fact_refs, flags):
     if finding["basis"] == "ai_hypothesis" and finding.get("confidence") in ("high", "moderate"):
         finding["confidence"] = "low"
         flags.append("Lowered confidence of hypothesis %s to low: it is not supported by a source." % label)
+    if finding["basis"] == "ai_hypothesis" and FIGURE.search(finding["statement"]):
+        # General knowledge and inference are welcome, but a number with nothing behind it must be visibly marked.
+        if UNSOURCED_FIGURE not in (finding.get("caveat") or ""):
+            finding["caveat"] = ((finding.get("caveat") or "").rstrip() + " " + UNSOURCED_FIGURE).strip()
+        flags.append("Marked an unsourced figure in %s: it comes from general knowledge or inference, not from a source here." % label)
     if finding["basis"] == "evidence" and finding.get("confidence") == "high":
         if not any(getattr(evidence.get(r), "verified", False) for r in ev_refs):
             finding["confidence"] = "moderate"

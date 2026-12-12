@@ -77,3 +77,18 @@ def test_analysis_mode_returns_perspectives_actions_and_verified_citations():
     assert "What could be done" in md and "Find out first" in md and ask.MARK in md
     prompt = provider_mod.get_provider().calls[0]["user"]
     assert "analyse a public health problem from several perspectives" in prompt and 'country="Testland"' in prompt
+
+
+def test_small_talk_through_github_gets_a_reply_without_search_model_or_gap_task():
+    fake = FakeProvider()
+    provider_mod.set_provider(fake)
+    for text in ["hi", "Namaste!", "how are you?", "what's up", "thanks a lot", "what can you do", "ok", "bye"]:
+        rec = ask.build_answer(text, 40)
+        assert rec["kind"] == "conversation" and rec["note"] and rec["sources"] == [] and rec["answer"] == [], text
+        assert ask.open_gap(rec, "owner/repo") is None                    # nothing is "missing": no task is opened
+        assert rec["note"] in ask.to_markdown(rec) and ask.MARK in ask.to_markdown(rec)
+    assert fake.calls == []                                               # no model usage for a greeting
+    for real in ["how has maternal mortality changed?", "why is stunting high in Karnali province?", "good antenatal care coverage?",
+                 "hello, what does the data say about tuberculosis incidence and treatment success"]:
+        assert ask.small_talk(real) is None, real
+    assert ask.build_answer("hi", 41, mode="analysis").get("kind") != "conversation"
