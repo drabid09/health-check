@@ -188,7 +188,7 @@ def harvest_worldbank(iso3, start, end, today, log):
 
 
 # --------------------------------------------------------------------------- WHO GHO
-def harvest_gho(iso3, start, today, log):
+def harvest_gho(iso3, start, today, log, codes=None):
     base = "https://ghoapi.azureedge.net/api/"
 
     def one(code):
@@ -220,7 +220,7 @@ def harvest_gho(iso3, start, today, log):
             "retrieved": today, "licence": LICENCES["who_gho"], "observations": obs,
         }, None
 
-    results = pmap(one, WHO_GHO, 4)
+    results = pmap(one, codes or WHO_GHO, 4)
     return [r for r, _ in results if r], [m for _, m in results if m]
 
 

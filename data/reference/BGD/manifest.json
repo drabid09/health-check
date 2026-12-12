@@ -8,11 +8,12 @@
       "cap": 50000,
       "complete": true,
       "licence": "Bibliographic records from PubMed (NLM). Abstract text is not stored; it is read from PubMed when needed.",
+      "lines_on_file": 52128,
       "public_health_subset": false,
       "query": "(\"Bangladesh\"[Title/Abstract] OR \"Bangladesh\"[MeSH Terms] OR \"Bangladesh\"[Affiliation]) AND (\"1990\"[PDAT] : \"2026\"[PDAT])",
-      "records": 49955,
+      "records": 48232,
       "retrieved": "2026-12-12",
-      "selection": "Every matching record.",
+      "selection": "The same number of records from each publication year, best match first, up to the cap.",
       "years": [
         1990,
         2026

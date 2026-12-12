@@ -8,11 +8,12 @@
       "cap": 50000,
       "complete": true,
       "licence": "Bibliographic records from PubMed (NLM). Abstract text is not stored; it is read from PubMed when needed.",
+      "lines_on_file": 52977,
       "public_health_subset": true,
       "query": "(\"India\"[Title/Abstract] OR \"India\"[MeSH Terms] OR \"India\"[Affiliation]) AND (\"public health\"[MeSH Terms] OR \"epidemiology\"[MeSH Subheading] OR \"prevention and control\"[MeSH Subheading] OR \"health services\"[MeSH Terms] OR \"health policy\"[MeSH Terms] OR \"socioeconomic factors\"[MeSH Terms] OR \"health care economics and organizations\"[MeSH Terms] OR \"delivery of health care\"[MeSH Terms]) AND (\"1990\"[PDAT] : \"2026\"[PDAT])",
-      "records": 49981,
+      "records": 50000,
       "retrieved": "2026-12-12",
-      "selection": "Every matching record.",
+      "selection": "The same number of records from each publication year, best match first, up to the cap.",
       "years": [
         1990,
         2026

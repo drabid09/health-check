@@ -2,6 +2,23 @@
   "country": "ETH",
   "country_name": "Ethiopia",
   "sources": {
+    "pubmed": {
+      "api": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+      "available_at_source": 60808,
+      "cap": 50000,
+      "complete": true,
+      "licence": "Bibliographic records from PubMed (NLM). Abstract text is not stored; it is read from PubMed when needed.",
+      "lines_on_file": 51464,
+      "public_health_subset": false,
+      "query": "(\"Ethiopia\"[Title/Abstract] OR \"Ethiopia\"[MeSH Terms] OR \"Ethiopia\"[Affiliation]) AND (\"1990\"[PDAT] : \"2026\"[PDAT])",
+      "records": 49017,
+      "retrieved": "2026-12-12",
+      "selection": "The same number of records from each publication year, best match first, up to the cap.",
+      "years": [
+        1990,
+        2026
+      ]
+    },
     "who_gho": {
       "api": "https://ghoapi.azureedge.net/api/",
       "licence": "WHO Global Health Observatory, CC BY-NC-SA 3.0 IGO unless a dataset states otherwise (https://www.who.int/about/policies/publishing/copyright)",
@@ -63,252 +80,20 @@
       "licence": "World Bank Open Data, CC BY 4.0 (https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets)",
       "requested_but_unavailable": [
         {
-          "code": "SP.POP.GROW",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SP.POP.GROW?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gateway)"
-        },
-        {
-          "code": "SP.DYN.LE00.FE.IN",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SP.DYN.LE00.FE.IN?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gat"
-        },
-        {
-          "code": "SP.DYN.TFRT.IN",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SP.DYN.TFRT.IN?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SP.DYN.CDRT.IN",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SP.DYN.CDRT.IN?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SP.ADO.TFRT",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SP.ADO.TFRT?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gateway)"
-        },
-        {
-          "code": "SM.POP.NETM",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SM.POP.NETM?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gateway)"
-        },
-        {
-          "code": "BX.TRF.PWKR.DT.GD.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/BX.TRF.PWKR.DT.GD.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad "
-        },
-        {
-          "code": "SH.STA.MMRT",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.MMRT?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gateway)"
-        },
-        {
-          "code": "SH.DYN.MORT",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.DYN.MORT?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gateway)"
-        },
-        {
-          "code": "SP.DYN.IMRT.IN",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SP.DYN.IMRT.IN?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.DYN.NMRT",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.DYN.NMRT?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gateway)"
-        },
-        {
-          "code": "SH.STA.BRTC.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.BRTC.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.ANVC.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.ANVC.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SP.DYN.CONU.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SP.DYN.CONU.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SP.DYN.CONM.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SP.DYN.CONM.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.IMM.MEAS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.IMM.MEAS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gateway)"
-        },
-        {
-          "code": "SH.IMM.IDPT",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.IMM.IDPT?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gateway)"
-        },
-        {
-          "code": "SH.IMM.HEPB",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.IMM.HEPB?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gateway)"
-        },
-        {
-          "code": "SH.STA.STNT.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.STNT.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.WAST.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.WAST.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.MALN.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.MALN.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.OWGH.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.OWGH.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.ANM.CHLD.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.ANM.CHLD.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.ANM.ALLW.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.ANM.ALLW.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.PRG.ANEM",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.PRG.ANEM?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gateway)"
-        },
-        {
-          "code": "SN.ITK.DEFC.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SN.ITK.DEFC.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
           "code": "SH.STA.BRTW.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.BRTW.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.BFED.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.BFED.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.TBS.INCD",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.TBS.INCD?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gateway)"
-        },
-        {
-          "code": "SH.TBS.DTEC.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.TBS.DTEC.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.DYN.AIDS.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.DYN.AIDS.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.MLR.INCD.P3",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.MLR.INCD.P3?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.DYN.NCOM.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.DYN.NCOM.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.DIAB.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.DIAB.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.PRV.SMOK",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.PRV.SMOK?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gateway)"
-        },
-        {
-          "code": "SH.STA.SUIC.P5",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.SUIC.P5?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.TRAF.P5",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.TRAF.P5?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.ALC.PCAP.LI",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.ALC.PCAP.LI?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.AIRP.P5",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.AIRP.P5?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.WASH.P5",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.WASH.P5?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "EN.ATM.PM25.MC.M3",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/EN.ATM.PM25.MC.M3?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gat"
-        },
-        {
-          "code": "SH.XPD.CHEX.GD.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.XPD.CHEX.GD.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gat"
-        },
-        {
-          "code": "SH.XPD.CHEX.PC.CD",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.XPD.CHEX.PC.CD?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gat"
-        },
-        {
-          "code": "SH.XPD.OOPC.CH.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.XPD.OOPC.CH.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gat"
-        },
-        {
-          "code": "SH.XPD.GHED.GD.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.XPD.GHED.GD.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gat"
-        },
-        {
-          "code": "SH.XPD.GHED.CH.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.XPD.GHED.CH.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gat"
-        },
-        {
-          "code": "SH.XPD.EHEX.CH.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.XPD.EHEX.CH.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gat"
+          "reason": "all values null for this country"
         },
         {
           "code": "SH.UHC.SRVS.CV.XD",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.UHC.SRVS.CV.XD?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gat"
+          "reason": "no data returned"
         },
         {
           "code": "SH.UHC.OOPC.10.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.UHC.OOPC.10.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gat"
-        },
-        {
-          "code": "SH.MED.PHYS.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.MED.PHYS.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.MED.NUMW.P3",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.MED.NUMW.P3?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.MED.BEDS.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.MED.BEDS.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.MED.CMHW.P3",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.MED.CMHW.P3?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.H2O.BASW.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.H2O.BASW.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.BASS.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.BASS.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.SMSS.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SH.STA.SMSS.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "EG.CFT.ACCS.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/EG.CFT.ACCS.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SE.ADT.LITR.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SE.ADT.LITR.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SE.ADT.1524.LT.FE.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SE.ADT.1524.LT.FE.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad "
-        },
-        {
-          "code": "SE.PRM.CMPT.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SE.PRM.CMPT.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SE.SEC.ENRR.FE",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/ETH/indicator/SE.SEC.ENRR.FE?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
+          "reason": "no data returned"
         }
       ],
       "retrieved": "2026-12-12",
-      "series": 26,
+      "series": 84,
       "years": [
         1990,
         2025

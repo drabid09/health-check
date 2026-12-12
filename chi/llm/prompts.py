@@ -100,10 +100,26 @@ feasibility and ethical considerations, including qualitative and mixed-methods 
 mechanisms, how findings should change the programme, and the main threats to validity.""",
 }
 
-REFERENCE_QA = """Task: answer the practitioner's question using only the retrieved reference documents below.
+REFERENCE_QA = """Task: answer the practitioner's question, conversationally and directly, using the retrieved documents below.
 Each document is given as an <evidence> item with an R-ref. Cite refs for every statement with basis "evidence". \
-These are national-level sources for the country unless a document says otherwise; say so. If the documents do not \
-answer part of the question, list that part under not_answerable_from_sources instead of answering from memory."""
+These are national-level sources for the country unless a document says otherwise; say so.
+
+If the documents do not cover part of the question, do two things. First, still be useful: give a short general answer \
+from established public-health knowledge with basis "ai_hypothesis", empty refs, and a caveat saying it is general \
+knowledge and not from this repository's data. Second, list that part under not_answerable_from_sources, worded as the \
+specific data that is missing (for example "district-level stunting prevalence for Humla after 2016"), so that an \
+automated search can look for it. Do not present general knowledge as if it were sourced.
+
+If earlier turns of the conversation are given, treat the question as a follow-up to them."""
+
+GAP_PLAN = """Task: plan a search for data that an answer could not find in the repository.
+You are given the question and the list of what was missing. Produce:
+- pubmed_queries: up to three short PubMed search expressions (plain keywords joined with AND/OR, no field tags, no country \
+name: the country is added automatically) that would find research on the missing points.
+- indicator_terms: up to three short phrases naming statistical indicators that might exist in the WHO Global Health \
+Observatory for the missing points (for example "suicide mortality rate"). Empty if none apply.
+- needs_people: the missing points that no literature or international database could supply, because they need local \
+measurement, local records or asking the community. Word each as what someone would have to go and collect."""
 
 ANALYSIS = """Task: analyse a public health problem from several perspectives, using only the retrieved documents below.
 Each document is an <evidence> item with an R-ref. Documents are national series and research for the primary country, \

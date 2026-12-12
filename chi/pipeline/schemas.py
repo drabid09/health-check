@@ -246,3 +246,10 @@ class ProblemAnalysis(BaseModel):
     what_to_do: List[Action]
     find_out_first: List[Gap]
     cautions: List[str]
+
+
+# ---- Planning a search for missing data
+class GapPlan(BaseModel):
+    pubmed_queries: List[str]
+    indicator_terms: List[str]
+    needs_people: List[str]

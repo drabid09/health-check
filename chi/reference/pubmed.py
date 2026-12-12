@@ -72,9 +72,59 @@ def count(query):
     return int(json.loads(call("esearch.fcgi", {"db": "pubmed", "retmode": "json", "retmax": 0, "term": query}))["esearchresult"]["count"])
 
 
-def ids(query, n):
-    out = json.loads(call("esearch.fcgi", {"db": "pubmed", "retmode": "json", "retmax": min(n, 9999), "sort": "relevance", "term": query}))
+def ids(query, n, start=0):
+    n = max(0, min(n, 9999 - start))               # the service serves at most the first 9,999 results of a query
+    if not n:
+        return []
+    out = json.loads(call("esearch.fcgi", {"db": "pubmed", "retmode": "json", "retstart": start, "retmax": n, "sort": "relevance", "term": query}))
     return out["esearchresult"].get("idlist", [])
+
+
+def distinct_pmids(folder):
+    seen = set()
+    for path in folder.glob("*.jsonl"):
+        with path.open(encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    seen.add(json.loads(line)["pmid"])
+    return seen
+
+
+def top_up(iso3, name, cap, folder, state, today, log):
+    """A record dated in two years is returned for both, so the year files overlap a little. Fetch further
+    records, year by year, until the country holds `cap` distinct records or the source has no more."""
+    seen = distinct_pmids(folder)
+    for _round in range(4):
+        short = cap - len(seen)
+        if short <= 0:
+            break
+        per_year = -(-short * 12 // (10 * len(state["plan"]))) + 5            # the shortfall spread over the years, plus a margin
+        added = 0
+        for year in sorted(state["plan"], reverse=True):
+            if len(seen) >= cap:
+                break
+            taken = state.setdefault("requested", {}).get(year, state["plan"][year])
+            more = ids(term(name, int(year), state["public_health_subset"]), per_year, taken)
+            state["requested"][year] = taken + len(more)
+            fresh = [i for i in more if i not in seen][:cap - len(seen)]
+            rows = []
+            for i in range(0, len(fresh), 200):
+                for rec, _abstract in parse(fetch(fresh[i:i + 200])):
+                    if rec["title"] and rec["pmid"] not in seen:
+                        rec.update({"year": int(year), "country": iso3, "retrieved": today})
+                        rows.append(rec)
+                        seen.add(rec["pmid"])
+            if rows:
+                with (folder / ("%s.jsonl" % year)).open("a", encoding="utf-8") as fh:
+                    for row in rows:
+                        fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+                state["years"][year] = state["years"].get(year, 0) + len(rows)
+                added += len(rows)
+            (folder / "_state.json").write_text(json.dumps(state, sort_keys=True))
+        log("  %s: topped up by %d to %d distinct records" % (iso3, added, len(seen)))
+        if not added:
+            break
+    return len(seen)
 
 
 def _text(node):
@@ -99,7 +149,10 @@ def parse(xml_bytes):
             authors.append("et al.")
         idmap = {i.get("IdType"): (i.text or "").strip() for i in art.findall("PubmedData/ArticleIdList/ArticleId")}
         abstract = " ".join(_text(t) for t in article.findall("Abstract/AbstractText"))
+        pubdate = article.find("Journal/JournalIssue/PubDate")
+        year_text = (_text(pubdate.find("Year")) or _text(pubdate.find("MedlineDate"))[:4]) if pubdate is not None else ""
         yield {
+            "year": int(year_text) if year_text.isdigit() else 0,
             "id": "PM:" + pmid, "pmid": pmid, "doi": idmap.get("doi") or None, "pmcid": idmap.get("pmc") or None,
             "title": _text(article.find("ArticleTitle")), "authors": ", ".join(authors),
             "journal": _text(article.find("Journal/Title")), "language": _text(article.find("Language")),
@@ -160,6 +213,7 @@ def harvest_country(iso3, name, cap, out_root, log):
             log("  %s %s: %d (total %d)" % (iso3, year, len(rows), sum(state["years"].values())))
         state["done"] = True
         state_path.write_text(json.dumps(state, sort_keys=True))
+    distinct = top_up(iso3, name, cap, folder, state, today, log) if cap else len(distinct_pmids(folder))
     path = Path(out_root) / iso3 / "manifest.json"
     manifest = json.loads(path.read_text()) if path.exists() else {}
     manifest.setdefault("country", iso3)
@@ -167,7 +221,7 @@ def harvest_country(iso3, name, cap, out_root, log):
     manifest["updated"] = today
     years = sorted(int(y) for y in state["years"])
     manifest.setdefault("sources", {})["pubmed"] = {
-        "retrieved": today, "records": sum(state["years"].values()), "available_at_source": state.get("available"),
+        "retrieved": today, "records": distinct, "lines_on_file": sum(state["years"].values()), "available_at_source": state.get("available"),
         "public_health_subset": state.get("public_health_subset"), "cap": cap, "complete": state["done"],
         "years": [years[0], years[-1]] if years else None,
         "query": term(name, public_health=bool(state.get("public_health_subset"))),
@@ -177,7 +231,7 @@ def harvest_country(iso3, name, cap, out_root, log):
         "api": EUTILS,
     }
     path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
-    return sum(state["years"].values())
+    return distinct
 
 
 def main(argv=None):
