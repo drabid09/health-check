@@ -1,0 +1,1213 @@
+{
+ "schema": 1,
+ "id": 2,
+ "mode": "analysis",
+ "question": "Childhood stunting remains high in some districts of Nepal. What is driving it, and what should a municipality do about it?",
+ "asked_by": "drabid09",
+ "analysis": {
+  "headline": "Nationally, stunting in Nepal fell from 56.6% in 1996 to 24.8% in 2022. It is still much higher in Karnali province (35.8%), the Mountain zone (41.7%) and the poorest households, and the gap between the poorest and richest households grew between 1996 and 2016. The documents show associations with household wealth, mother's education, mother's body mass index, birth order and birth planning, and in one ward with exclusive breastfeeding. None of these is shown to cause stunting. No municipality is named and there are no municipal figures, so a municipality's first step is to measure stunting locally and find out what is driving it there before choosing a package.",
+  "is_it_a_problem": [
+   {
+    "statement": "At national level, the DHS surveys put stunting among children under 5 (height-for-age below -2 SD) at 56.6% in 1996, 57.2% in 2001, 49.3% in 2006, 40.5% in 2011, 35.8% in 2016 and 24.8% in 2022. Severe stunting (below -3 SD) fell from 26.9% in 1996 to 6.0% in 2022. These are national figures. They do not describe any district or municipality.",
+    "basis": "evidence",
+    "refs": [
+     "R4",
+     "R5"
+    ],
+    "confidence": "moderate",
+    "caveat": "These figures are from the reference corpus and no person has checked them. The latest survey point is 2022, about four years old. The series gives no confidence intervals."
+   },
+   {
+    "statement": "The World Bank series repeats the 2022 survey value of 24.8%. The WHO model-based series gives 26.9% for 2022 and 26.0% for 2024. The 2023 and 2024 values are model estimates, not new survey measurements. They suggest the national decline slowed after 2020, but that has not been confirmed by a survey.",
+    "basis": "evidence",
+    "refs": [
+     "R2",
+     "R3"
+    ],
+    "confidence": "moderate",
+    "caveat": "Model-based estimates smooth and project survey data. The 2022 model value differs from the survey value by about two points."
+   },
+   {
+    "statement": "At provincial level in 2022, stunting was 35.8% in Karnali, 29.3% in Madhesh, 28.4% in Sudurpashchim, 25.1% in Lumbini, 20.0% in Koshi, 19.7% in Gandaki and 17.6% in Bagmati. By ecological zone it was 41.7% in the Mountain zone, 22.4% in the Hill zone and 24.7% in the Terai. So the claim that stunting 'remains high in some districts' fits the provincial and zonal pattern. It is not yet measured for any particular district or municipality in the 2022 data provided.",
+    "basis": "evidence",
+    "refs": [
+     "R6"
+    ],
+    "confidence": "moderate",
+    "caveat": "Provincial samples are smaller than the national sample and no intervals are given. Provincial values describe whole provinces, which contain very different municipalities."
+   },
+   {
+    "statement": "A spatial analysis of DHS data from 2001 to 2016 reports that in 2016, 16 of 77 districts had stunting of 50% or more, against 57 districts in 2001. Karnali was the highest province in every survey year, with Jumla and Kalikot the highest districts. This is the only district-level evidence provided, and it stops at 2016.",
+    "basis": "evidence",
+    "refs": [
+     "R13"
+    ],
+    "confidence": "low",
+    "caveat": "District estimates come from DHS clusters that were not designed to be representative at district level, so they are imprecise. The abstract's wording about Jumla (91.7%) and Kalikot (77.8%) does not make clear which year those values refer to. Check the full paper before quoting them."
+   },
+   {
+    "statement": "Local studies show that undernutrition is not confined to remote areas. One study in an urban area of the Kathmandu Valley (Lalitpur) found 26% of 289 children stunted. Ward 10 of Bhimdatta Municipality, Kanchanpur, sampled in 2024, had 35.08% of 248 children aged 6 to 59 months with some form of undernutrition.",
+    "basis": "evidence",
+    "refs": [
+     "R11",
+     "R21"
+    ],
+    "confidence": "low",
+    "caveat": "The Lalitpur study was published in 2016 and its data year is not stated. The Bhimdatta figure combines stunting, wasting and underweight, so it is not a stunting rate. That study also excluded children of illiterate mothers, which probably lowers the estimate."
+   },
+   {
+    "statement": "Stunting is associated with later harm. In MICS 2019 data, stunting was associated with children aged 36 to 59 months not being developmentally on track. In Sarlahi District it was associated with caregiver-reported delays in sitting, standing, walking and learning, and with hearing loss in young adulthood. These associations support treating stunting as a priority where it is high.",
+    "basis": "evidence",
+    "refs": [
+     "R14",
+     "R19",
+     "R16"
+    ],
+    "confidence": "low",
+    "caveat": "All three studies are observational. The R14 abstract states the association in a direction that contradicts its own conclusion ('lower odds of not being developmentally on track'). The hearing-loss odds ratio in R16 (1.64) lies outside its printed confidence interval (1.10 to 1.45). Check the originals."
+   },
+   {
+    "statement": "Child mortality fell over the same period. Under-five mortality went from 118 to 33 per 1,000 live births between 1996 and 2022, while neonatal mortality stayed at 21 in both 2016 and 2022. Falling mortality does not mean stunting has been dealt with in high-burden places.",
+    "basis": "evidence",
+    "refs": [
+     "R7",
+     "R8",
+     "R9"
+    ],
+    "confidence": "moderate",
+    "caveat": "These are national rates for the five years before each survey."
+   }
+  ],
+  "who_is_affected": [
+   {
+    "statement": "Children in the poorest households. In 2016, 49.2% were stunted in the poorest wealth quintile against 16.5% in the richest. The ratio between them rose from 1.6 in 1996 to 3.0 in 2016. In 2016, wealth accounted for 72% of measured socioeconomic inequality in stunting. A separate analysis of 2001 to 2016 data found higher odds of stunting in poorer families (AOR 1.51).",
+    "basis": "evidence",
+    "refs": [
+     "R10",
+     "R20"
+    ],
+    "confidence": "moderate",
+    "caveat": "These are national DHS associations. Wealth captures many things, including diet, sanitation, housing and access to services."
+   },
+   {
+    "statement": "Children in Karnali province and the Mountain zone. They had the highest provincial and zonal stunting in 2022 (35.8% and 41.7%), and Karnali was the highest province in every survey from 2001 to 2016. Madhesh and Sudurpashchim are also consistently above the national average.",
+    "basis": "evidence",
+    "refs": [
+     "R6",
+     "R13"
+    ],
+    "confidence": "moderate",
+    "caveat": "These are area-level figures. Not every household or municipality in these areas has a high burden, and some municipalities elsewhere will."
+   },
+   {
+    "statement": "Children of mothers with no education, low body mass index, or many earlier births. Stunting was more likely among children of uneducated mothers (AOR 1.57, 2001 to 2016). In 2016, mother's body mass index and birth order contributed 12% and 9% of measured inequality. Stunting was 52.7% among children of birth order above 3 in 2016. Births planned or delayed 12 to 24 months after marriage were associated with lower odds of stunting.",
+    "basis": "evidence",
+    "refs": [
+     "R20",
+     "R10",
+     "R15"
+    ],
+    "confidence": "moderate",
+    "caveat": "These factors overlap with wealth and with each other. Birth order and birth planning may stand in for other household conditions."
+   },
+   {
+    "statement": "Caste and ethnicity contributed 12% of measured inequality in 1996 but were not among the main contributors in 2016. The documents do not identify which groups are affected now. The figure must not be used to infer the beliefs or practices of any group.",
+    "basis": "evidence",
+    "refs": [
+     "R10"
+    ],
+    "confidence": "low",
+    "caveat": "A decomposition share is a statistical attribution, not a mechanism."
+   },
+   {
+    "statement": "Sex differences are not consistent across the documents. One urban Kathmandu Valley sample found boys more often stunted and underweight than girls. No national sex breakdown is provided.",
+    "basis": "evidence",
+    "refs": [
+     "R11"
+    ],
+    "confidence": "low",
+    "caveat": "This is a single small urban study and cannot be generalised."
+   }
+  ],
+  "perspectives": [
+   {
+    "perspective": "epidemiological",
+    "findings": [
+     {
+      "statement": "The national decline was large and continuous from 2001 to 2022, and severe stunting fell faster than total stunting (27.3% to 6.0%). However, declines were faster in richer quintiles and in Bagmati and Gandaki, so the remaining burden is increasingly concentrated by wealth and place.",
+      "basis": "evidence",
+      "refs": [
+       "R4",
+       "R5",
+       "R10",
+       "R13"
+      ],
+      "confidence": "moderate",
+      "caveat": "These are national and provincial trends. No municipal trend exists in the documents."
+     },
+     {
+      "statement": "The documents do not cover the immediate causes usually examined for stunting: low birth weight, quality of complementary feeding and dietary diversity, repeated infection and diarrhoea, water, sanitation and hygiene, and maternal nutrition in pregnancy. The only local feeding finding is the association with exclusive breastfeeding in Bhimdatta. Any account of what drives stunting in a given municipality therefore has to be measured there, not inferred from these documents.",
+      "basis": "ai_hypothesis",
+      "refs": [],
+      "confidence": "unknown",
+      "caveat": "This identifies a gap in the evidence. It is not a finding that these factors are or are not important."
+     }
+    ]
+   },
+   {
+    "perspective": "sociocultural",
+    "findings": [
+     {
+      "statement": "Mother's education is the social factor most consistently associated with stunting across the documents: in national DHS analysis, in urban Lalitpur, and as a recommended focus in Bhimdatta.",
+      "basis": "evidence",
+      "refs": [
+       "R20",
+       "R11",
+       "R21"
+      ],
+      "confidence": "moderate",
+      "caveat": "Education may act through income, autonomy, health knowledge or service use. The documents do not separate these."
+     },
+     {
+      "statement": "Women's time and workload, who decides on food and care-seeking, feeding norms for infants, and the role of grandmothers and other carers may shape feeding and care. These are hypotheses to explore with caregivers in the municipality. They must not be inferred from caste, ethnicity, religion or location.",
+      "basis": "ai_hypothesis",
+      "refs": [],
+      "confidence": "unknown",
+      "caveat": "None of the documents describes these dynamics for any Nepali community."
+     }
+    ]
+   },
+   {
+    "perspective": "behavioural",
+    "findings": [
+     {
+      "statement": "In Ward 10 of Bhimdatta Municipality (data from 2024), undernutrition was significantly associated with exclusive breastfeeding practices. Nationally in 2016, planned births and delaying the first birth after marriage were associated with lower odds of stunting.",
+      "basis": "evidence",
+      "refs": [
+       "R21",
+       "R15"
+      ],
+      "confidence": "low",
+      "caveat": "Both studies are cross-sectional. The Bhimdatta abstract is truncated and does not give the direction or size of the association."
+     },
+     {
+      "statement": "In Birendranagar, Surkhet (Karnali, 2018), 42.4% of caretakers who sought care for a child's illness went straight to a pharmacy and 25.3% to a health facility. Greater distance to a facility was associated with lower odds of seeking care. If the same pattern holds in a target municipality, health workers may rarely see children during illness episodes, which are often when growth falters.",
+      "basis": "evidence",
+      "refs": [
+       "R18"
+      ],
+      "confidence": "low",
+      "caveat": "The study was about care-seeking, not stunting. The link to growth is a hypothesis, and the setting is one municipality."
+     }
+    ]
+   },
+   {
+    "perspective": "economic",
+    "findings": [
+     {
+      "statement": "Household wealth is the largest single contributor to inequality in stunting. In NLSS 2010/11 data, households receiving more than NRs 60,000 a year in remittances had substantially lower odds of child stunting (OR 0.33). The authors suggest income support or cash transfers could help.",
+      "basis": "evidence",
+      "refs": [
+       "R10",
+       "R12"
+      ],
+      "confidence": "low",
+      "caveat": "The remittance data are from 2010/11. The same study found no difference by income category, which sits uneasily with the remittance finding. Remittance-receiving households may differ in other ways. The size of transfer needed is unknown, as the authors say."
+     },
+     {
+      "statement": "Seasonal food insecurity, food prices, and changes in labour and childcare when adults migrate for work may affect children's diets in high-burden municipalities. These need local measurement.",
+      "basis": "ai_hypothesis",
+      "refs": [],
+      "confidence": "unknown",
+      "caveat": "No document measures food security or migration effects at municipal level after 2011."
+     }
+    ]
+   },
+   {
+    "perspective": "governance_and_policy",
+    "findings": [
+     {
+      "statement": "The spatial analysis concludes that districts and provinces with high stunting should be prioritised for targeted intervention, because national gains have not reached them equally.",
+      "basis": "evidence",
+      "refs": [
+       "R13"
+      ],
+      "confidence": "moderate",
+      "caveat": "This is the authors' recommendation, not tested evidence that targeting works."
+     },
+     {
+      "statement": "Since federalisation, Nepal's municipalities probably hold budget and planning authority over basic health and local services. That would let them target wards and households and coordinate across sectors (health, water and sanitation, agriculture, social protection, education). Practitioners should confirm the municipality's actual mandate, budget lines and any existing multisectoral nutrition plan or committee before designing anything.",
+      "basis": "ai_hypothesis",
+      "refs": [],
+      "confidence": "low",
+      "caveat": "This comes from general knowledge, not the documents. Mandates and funding vary."
+     }
+    ]
+   },
+   {
+    "perspective": "health_system",
+    "findings": [
+     {
+      "statement": "The Bhimdatta study drew its sampling frame from the local vitamin A supplementation programme's list of eligible children. In at least some municipalities, routine programme registers can therefore serve as a frame for local surveys or for tracking children.",
+      "basis": "evidence",
+      "refs": [
+       "R21"
+      ],
+      "confidence": "low",
+      "caveat": "How complete such registers are is not reported and will vary."
+     },
+     {
+      "statement": "Routine growth monitoring and counselling, antenatal care with maternal nutrition support, family planning services and management of childhood illness are the usual health-system contact points for stunting prevention. How well they are covered and how good they are in a target municipality is unknown from these documents.",
+      "basis": "ai_hypothesis",
+      "refs": [],
+      "confidence": "unknown",
+      "caveat": "There are no coverage data for any of these services in the documents."
+     }
+    ]
+   },
+   {
+    "perspective": "environmental_and_geographic",
+    "findings": [
+     {
+      "statement": "Stunting is highest in the Mountain zone (41.7% in 2022). Over 2001 to 2016, children in Hill districts had lower odds of stunting than those in the Terai (AOR 0.75). Geography therefore matters, but it does not follow a simple altitude gradient.",
+      "basis": "evidence",
+      "refs": [
+       "R6",
+       "R20"
+      ],
+      "confidence": "moderate",
+      "caveat": "Ecological zone stands in for many factors: food access, disease environment, service access and poverty."
+     },
+     {
+      "statement": "One paper addresses stunting in earthquake-affected districts (2015), but no content beyond its subject headings was retrieved. It cannot support any statement about disaster effects.",
+      "basis": "evidence",
+      "refs": [
+       "R17"
+      ],
+      "confidence": "unknown",
+      "caveat": "Only metadata is available."
+     }
+    ]
+   },
+   {
+    "perspective": "historical",
+    "findings": [
+     {
+      "statement": "Karnali, and the former Midwestern and Far-western regions it largely overlaps, have had the highest stunting in each DHS round since 2001. Karnali fell from 54.5% in 2016 to 35.8% in 2022. Gaps between provinces have persisted rather than closed, even as every province improved.",
+      "basis": "evidence",
+      "refs": [
+       "R6",
+       "R13"
+      ],
+      "confidence": "moderate",
+      "caveat": "Region and province boundaries changed in 2016, so comparisons across the change are approximate."
+     }
+    ]
+   }
+  ],
+  "seen_elsewhere": [],
+  "what_to_do": [
+   {
+    "action": "Name the municipality and measure stunting there, by ward and by age group, before choosing any intervention.",
+    "approach": "find_out_first",
+    "why": {
+     "statement": "National and provincial figures cannot show whether a given municipality has a high burden, and the district estimates are imprecise and date from 2016. Burden varies widely within provinces and by wealth.",
+     "basis": "evidence",
+     "refs": [
+      "R6",
+      "R13",
+      "R10"
+     ],
+     "confidence": "moderate",
+     "caveat": "The 2022 provincial figures are four years old."
+    },
+    "how": [
+     "Record the specific municipality and wards, and the latest provincial and zonal figures that apply, labelled as provincial or zonal.",
+     "Check whether any recent local anthropometric data exist, such as health facility growth monitoring records, earlier ward surveys or NGO baselines, and judge their completeness and measurement quality.",
+     "If none are adequate, run a sample survey of children aged 0 to 59 months. Use length or height boards, train measurers, record age carefully, and calculate z-scores with WHO standards. Build the sampling frame from immunisation or vitamin A registers plus a household listing, so children missing from the registers are not left out.",
+     "Report stunting and severe stunting with 95% confidence intervals, broken down by ward, age band (0-5, 6-11, 12-23 and 24-59 months), sex and household wealth.",
+     "Do not exclude children of illiterate mothers, or any other group, when sampling."
+    ],
+    "who": "The municipal health section, with the district or provincial health office and a university or survey partner for sampling and training measurers.",
+    "prerequisites": "Agreement from the municipality, ethical approval and consent procedures, calibrated equipment, trained female and male measurers, and enough budget for a sample that gives useful precision at ward level.",
+    "risks": "Age misreporting and measurement error can bias prevalence. Surveys can raise expectations of services that do not follow. Ward samples may be too small for reliable estimates.",
+    "how_you_would_know": "A stunting estimate with a confidence interval exists for the municipality and for priority wards, and shows whether it is above or below the provincial figure."
+   },
+   {
+    "action": "Find out locally what is driving stunting, through household data and conversations with caregivers, health workers and female community health volunteers.",
+    "approach": "find_out_first",
+    "why": {
+     "statement": "The documents show only associations with wealth, mother's education, mother's body mass index, birth order and planning, and breastfeeding. They do not cover diet, infection or water and sanitation, and say nothing about how caregivers themselves explain children's growth.",
+     "basis": "evidence",
+     "refs": [
+      "R10",
+      "R20",
+      "R15",
+      "R21"
+     ],
+     "confidence": "moderate",
+     "caveat": "These associations are national or from single sites and may not apply in the target municipality."
+    },
+    "how": [
+     "Add short modules to the survey on breastfeeding and complementary feeding (minimum dietary diversity and meal frequency), recent diarrhoea and fever, birth weight where recorded, mother's height and body mass index, birth spacing, household food security, water and sanitation, and migration and remittances.",
+     "Hold focus groups and in-depth interviews with mothers, fathers, grandmothers and other carers in high-burden wards, asking how they feed and care for young children, what stops them, how they use their time, and what they see as the problem.",
+     "Interview health post staff and female community health volunteers about whether growth monitoring takes place, stock levels, counselling practice and how often caregivers go to pharmacies instead of facilities.",
+     "Analyse the survey and interview data together and draw up a ranked list of likely local drivers, labelled as associations."
+    ],
+    "who": "The municipal health section with a researcher trained in qualitative methods, and female community health volunteers as guides, not as data collectors on their own work.",
+    "prerequisites": "The survey in the first action, or an integrated design. Interview guides translated into local languages. Interviewers who speak those languages.",
+    "risks": "Interviewers may impose their own assumptions about local culture. Social desirability bias may distort reports of feeding practices. Cross-sectional associations may be read as causes.",
+    "how_you_would_know": "A written, community-reviewed summary that names the few most likely drivers in the municipality and the evidence for each."
+   },
+   {
+    "action": "Map existing nutrition-related services and programmes in the municipality and how many children they reach.",
+    "approach": "find_out_first",
+    "why": {
+     "statement": "In one Karnali municipality, caretakers often bypassed health facilities for pharmacies and distance reduced care-seeking. Programme registers can sometimes be used to find children. The coverage and quality of services in any target municipality are unknown.",
+     "basis": "evidence",
+     "refs": [
+      "R18",
+      "R21"
+     ],
+     "confidence": "low",
+     "caveat": "These are single studies from two municipalities."
+    },
+    "how": [
+     "List every health, water and sanitation, agriculture, social protection and early childhood programme operating in each ward, with its funder and target group.",
+     "Extract coverage data from the health information system for antenatal care, growth monitoring, vitamin A, family planning and child illness management, and compare them with ward populations.",
+     "Identify any existing cash transfers or child grants, and how many eligible households actually receive them.",
+     "Note duplication and gaps between wards."
+    ],
+    "who": "The municipal planning and health sections, with the ward offices.",
+    "prerequisites": "Access to health information system and programme records, and cooperation from NGOs.",
+    "risks": "Records may overstate coverage. Some programmes may not share data.",
+    "how_you_would_know": "A ward-by-programme coverage table, with gaps that can be checked against the stunting distribution from the first action."
+   },
+   {
+    "action": "If local data confirm the pattern, concentrate stunting-prevention effort on the poorest households and highest-burden wards, coordinating several sectors rather than relying on a single programme.",
+    "approach": "primary_prevention",
+    "why": {
+     "statement": "Nationally, wealth explained 72% of measured socioeconomic inequality in stunting in 2016. The gap between the poorest and richest grew, and the authors call for coordinated action across sectors directed at the most disadvantaged.",
+     "basis": "evidence",
+     "refs": [
+      "R10",
+      "R13"
+     ],
+     "confidence": "moderate",
+     "caveat": "The documents do not show that targeting reduces stunting. That is the authors' recommendation."
+    },
+    "how": [
+     "Use the results of the first three actions to choose priority wards and a way of identifying poor households that the community regards as fair.",
+     "Agree a small package matched to the locally confirmed drivers. Candidates include feeding counselling, maternal nutrition support, water and sanitation, food security and access to social protection.",
+     "Assign one lead sector and a coordination forum at municipal level, with a shared list of households.",
+     "Set ward-level coverage targets and review them every quarter."
+    ],
+    "who": "The municipal executive and the relevant sections, with ward committees and community representatives.",
+    "prerequisites": "Local evidence from the earlier actions, a budget allocation, and a household targeting method accepted by the community.",
+    "risks": "Targeting can stigmatise or exclude households. A package that does not match local drivers wastes money. Coordination across sectors often falls apart without a clear lead.",
+    "how_you_would_know": "Within 6 to 12 months, the target coverage of package components among identified poor households with children under 2 is reached and recorded."
+   },
+   {
+    "action": "Strengthen maternal nutrition and access to voluntary family planning, so that mothers are better nourished and births are better spaced.",
+    "approach": "primary_prevention",
+    "why": {
+     "statement": "Mother's body mass index and birth order contributed to inequality in stunting in 2016. Children of birth order above 3 had 52.7% stunting. Planned births and delaying the first birth after marriage were associated with lower odds of stunting.",
+     "basis": "evidence",
+     "refs": [
+      "R10",
+      "R15"
+     ],
+     "confidence": "low",
+     "caveat": "These are cross-sectional associations that may be confounded by wealth and education."
+    },
+    "how": [
+     "Check family planning stock and counselling at each health post, and make sure services are offered voluntarily and are reachable.",
+     "Add nutrition assessment and counselling for pregnant and breastfeeding women at antenatal and postnatal contacts.",
+     "Measure contraceptive access and unmet need in the household survey."
+    ],
+    "who": "Health post staff and female community health volunteers, under the municipal health section.",
+    "prerequisites": "Supplies, trained staff, and local data showing poor maternal nutrition or short birth intervals.",
+    "risks": "Family planning messages tied to child nutrition could feel coercive. Services must stay voluntary and confidential.",
+    "how_you_would_know": "More women attend antenatal care with a recorded nutrition assessment, and family planning stock-outs fall at health posts in priority wards."
+   },
+   {
+    "action": "If local data show gaps in breastfeeding and feeding of young children, provide feeding counselling at routine contacts and at home.",
+    "approach": "primary_prevention",
+    "why": {
+     "statement": "In Bhimdatta Ward 10 (2024), undernutrition was associated with exclusive breastfeeding practices, and the authors recommend promoting breastfeeding.",
+     "basis": "evidence",
+     "refs": [
+      "R21"
+     ],
+     "confidence": "low",
+     "caveat": "This is a single ward that excluded children of illiterate mothers, and the abstract is truncated."
+    },
+    "how": [
+     "Base messages and practical support on the specific gaps and barriers found in the second action, such as mothers' work or advice from family members, not on generic messaging.",
+     "Train female community health volunteers and health post staff in counselling, and schedule home visits in the first six months after birth and when solid foods are introduced.",
+     "Track exclusive breastfeeding and minimum dietary diversity in a sample of households."
+    ],
+    "who": "Female community health volunteers and health post staff.",
+    "prerequisites": "Local evidence of feeding gaps and time for volunteers to do the work.",
+    "risks": "Telling caregivers what to do without addressing the constraints they named. Adding to volunteers' workloads.",
+    "how_you_would_know": "Higher reported exclusive breastfeeding at under 6 months and better dietary diversity at 6 to 23 months in follow-up samples."
+   },
+   {
+    "action": "For children already stunted, link them to developmental screening and support for responsive caregiving.",
+    "approach": "tertiary_prevention",
+    "why": {
+     "statement": "Stunting is associated with children not being developmentally on track and with reported motor and learning delays. The MICS 2019 authors suggest adding responsive caregiving and stimulation to nutrition programmes.",
+     "basis": "evidence",
+     "refs": [
+      "R14",
+      "R19"
+     ],
+     "confidence": "low",
+     "caveat": "These are observational studies, and the R14 abstract wording is inconsistent."
+    },
+    "how": [
+     "When stunted children are identified, offer developmental screening and refer them on where needed.",
+     "Train counsellors to include play and responsive caregiving in home visits.",
+     "Link with early childhood centres in priority wards."
+    ],
+    "who": "Health post staff, female community health volunteers and early childhood education staff.",
+    "prerequisites": "A screening tool, somewhere to refer children, and trained staff.",
+    "risks": "Labelling children as stunted. Referral services that do not exist.",
+    "how_you_would_know": "Stunted children identified in the survey or through routine contact are recorded as screened and followed up."
+   },
+   {
+    "action": "Explore whether linking poor households with young children to income support or cash transfers is feasible.",
+    "approach": "system_strengthening",
+    "why": {
+     "statement": "Higher remittance income was associated with lower odds of stunting in 2010/11 national data, and the authors suggest cash transfers could help.",
+     "basis": "evidence",
+     "refs": [
+      "R12"
+     ],
+     "confidence": "low",
+     "caveat": "The data are old and observational. The same study found no difference by income category, and the size of transfer needed is unknown."
+    },
+    "how": [
+     "Use the third action to find out which existing transfer schemes eligible households are missing out on.",
+     "Help those households enrol through ward offices.",
+     "Monitor how many enrol."
+    ],
+    "who": "Ward offices and the municipal social development section.",
+    "prerequisites": "An eligible scheme and the administrative capacity to run enrolment.",
+    "risks": "Assuming that more income alone will change child growth.",
+    "how_you_would_know": "More eligible households in priority wards are enrolled."
+   }
+  ],
+  "find_out_first": [
+   {
+    "gap": "Which municipality or districts the concern refers to, and their current stunting prevalence.",
+    "why_it_matters": "No document provides figures for any municipality after 2016 except one ward's composite undernutrition rate.",
+    "suggested_method": "Name the place in the record, then run an anthropometric survey with confidence intervals, or analyse existing growth monitoring data if its quality checks out."
+   },
+   {
+    "gap": "The immediate causes locally: diet, infection, water and sanitation, birth weight and maternal nutrition.",
+    "why_it_matters": "The documents do not measure these, and the choice of intervention depends on them.",
+    "suggested_method": "Add household survey modules and review health facility records."
+   },
+   {
+    "gap": "How caregivers explain child growth, and the constraints they face in feeding and care.",
+    "why_it_matters": "Without this, any intervention risks addressing a problem the community does not have.",
+    "suggested_method": "Focus groups and in-depth interviews with caregivers in high-burden wards."
+   },
+   {
+    "gap": "Coverage and quality of existing services and programmes in each ward.",
+    "why_it_matters": "This avoids duplicating what exists and shows which gaps to fill.",
+    "suggested_method": "Programme mapping and analysis of health information system coverage data."
+   },
+   {
+    "gap": "The national trend since 2022.",
+    "why_it_matters": "The model estimates for 2023 and 2024 suggest the decline has slowed, but this is not confirmed by survey.",
+    "suggested_method": "Check the next national survey when it is released."
+   },
+   {
+    "gap": "What happened to stunting in districts affected by the 2015 earthquake.",
+    "why_it_matters": "The relevant paper's findings are unavailable, so this matters if the municipality was affected.",
+    "suggested_method": "Retrieve and appraise the full paper."
+   }
+  ],
+  "cautions": [
+   "Every determinant finding comes from observational, mostly cross-sectional studies. Wealth, mother's education, mother's body mass index, birth order and planning, and breastfeeding are associated with stunting, but none is shown to cause it.",
+   "The national and provincial figures describe the nation and the provinces. They are not measurements of any municipality.",
+   "The district estimates from 2001 to 2016 rest on small DHS samples and are imprecise. The years attached to the Jumla and Kalikot figures are unclear.",
+   "Several abstracts contain errors or truncations. R14 states its association in a direction that contradicts its conclusion, R16 prints an odds ratio outside its own confidence interval, and R21 and R11 are truncated. Read the originals before citing them.",
+   "Bhimdatta (R21) excluded children of illiterate mothers and reports composite undernutrition, not stunting.",
+   "The remittance study (R12) uses data from 2010/11 and contains internally inconsistent findings on income.",
+   "No comparison-country documents were retrieved, so no outside experience can be offered.",
+   "None of the evidence has been appraised by a person, so confidence is capped at moderate.",
+   "The caste and ethnicity share of inequality must not be used to infer the culture or practices of any group.",
+   "R1 is a worked example about antenatal care that contains no stunting data. It shows only that the repository has no prior investigation of stunting in a named community. It mentions that one of its recorded facts contained an instruction to the recorder, which was treated as data; no item retrieved here contained instructions."
+  ]
+ },
+ "generated": "2026-12-12 08:08 UTC",
+ "model_ready": true,
+ "model": "claude_code:claude-opus-5-5",
+ "answer": [],
+ "not_answerable": [],
+ "flags": [],
+ "note": "",
+ "sources": [
+  {
+   "ref": "R1",
+   "key": "investigation:example-antenatal-care",
+   "kind": "investigation",
+   "source": "Investigation in this repository (worked example)",
+   "title": "Example: low antenatal care attendance",
+   "country": "",
+   "years": [
+    null,
+    null
+   ],
+   "url": "example-antenatal-care/"
+  },
+  {
+   "ref": "R2",
+   "key": "who_gho:NUTSTUNTINGPREV",
+   "kind": "indicator",
+   "source": "WHO Global Health Observatory",
+   "title": "Stunting prevalence among children under 5 years of age (% height-for-age <-2 SD), model-based estimates",
+   "country": "Nepal",
+   "years": [
+    2000,
+    2024
+   ],
+   "url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/NUTSTUNTINGPREV"
+  },
+  {
+   "ref": "R3",
+   "key": "worldbank:SH.STA.STNT.ZS",
+   "kind": "indicator",
+   "source": "World Bank Open Data",
+   "title": "Prevalence of stunting, height for age (% of children under 5)",
+   "country": "Nepal",
+   "years": [
+    1995,
+    2022
+   ],
+   "url": "https://data.worldbank.org/indicator/SH.STA.STNT.ZS?locations=NP"
+  },
+  {
+   "ref": "R4",
+   "key": "dhs:CN_NUTS_C_HA2",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Children stunted",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=CN_NUTS_C_HA2"
+  },
+  {
+   "ref": "R5",
+   "key": "dhs:CN_NUTS_C_HA3",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Children severely stunted",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=CN_NUTS_C_HA3"
+  },
+  {
+   "ref": "R6",
+   "key": "dhs:CN_NUTS_C_HA2:subnational",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Children stunted (by region / province)",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=CN_NUTS_C_HA2"
+  },
+  {
+   "ref": "R7",
+   "key": "dhs:CM_ECMT_C_IMR",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Infant mortality rate (5 year periods)",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=CM_ECMT_C_IMR"
+  },
+  {
+   "ref": "R8",
+   "key": "dhs:CM_ECMT_C_U5M",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Under-five mortality rate (5 year periods)",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=CM_ECMT_C_U5M"
+  },
+  {
+   "ref": "R9",
+   "key": "dhs:CM_ECMT_C_NNR",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Neonatal mortality rate (5 year periods)",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=CM_ECMT_C_NNR"
+  },
+  {
+   "ref": "R10",
+   "key": "MED:30836975",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Trends and predictors of inequality in childhood stunting in Nepal from 1996 to 2016.",
+   "country": "Nepal",
+   "years": [
+    2019,
+    2019
+   ],
+   "url": "https://europepmc.org/article/MED/30836975"
+  },
+  {
+   "ref": "R11",
+   "key": "MED:27625786",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Association between socioeconomic status of mothers, food security, food safety practices and the double burden of malnutrition in the Lalitpur district, Nepal.",
+   "country": "Nepal",
+   "years": [
+    2016,
+    2016
+   ],
+   "url": "https://europepmc.org/article/MED/27625786"
+  },
+  {
+   "ref": "R12",
+   "key": "MED:35140433",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Influence of Household Remittance on Childhood Stunting in Nepal.",
+   "country": "Nepal",
+   "years": [
+    2021,
+    2021
+   ],
+   "url": "https://europepmc.org/article/MED/35140433"
+  },
+  {
+   "ref": "R13",
+   "key": "MED:36376965",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Spatial analysis of provincial and district trends in stunting among children under five years in Nepal from 2001 to 2016.",
+   "country": "Nepal",
+   "years": [
+    2022,
+    2022
+   ],
+   "url": "https://europepmc.org/article/MED/36376965"
+  },
+  {
+   "ref": "R14",
+   "key": "MED:35050554",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Malnutrition matters: Association of stunting and underweight with early childhood development indicators in Nepal.",
+   "country": "Nepal",
+   "years": [
+    2022,
+    2022
+   ],
+   "url": "https://europepmc.org/article/MED/35050554"
+  },
+  {
+   "ref": "R15",
+   "key": "MED:33238952",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Planning of births and childhood undernutrition in Nepal: evidence from a 2016 national survey.",
+   "country": "Nepal",
+   "years": [
+    2020,
+    2020
+   ],
+   "url": "https://europepmc.org/article/MED/33238952"
+  },
+  {
+   "ref": "R16",
+   "key": "MED:29425280",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Early childhood undernutrition increases risk of hearing loss in young adulthood in rural Nepal.",
+   "country": "Nepal",
+   "years": [
+    2018,
+    2018
+   ],
+   "url": "https://europepmc.org/article/MED/29425280"
+  },
+  {
+   "ref": "R17",
+   "key": "MED:26251389",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Stunting in earthquake-affected districts in Nepal.",
+   "country": "Nepal",
+   "years": [
+    2015,
+    2015
+   ],
+   "url": "https://europepmc.org/article/MED/26251389"
+  },
+  {
+   "ref": "R18",
+   "key": "MED:35353836",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Health care seeking behavior for common childhood illnesses in Birendranagar municipality, Surkhet, Nepal: 2018.",
+   "country": "Nepal",
+   "years": [
+    2022,
+    2022
+   ],
+   "url": "https://europepmc.org/article/MED/35353836"
+  },
+  {
+   "ref": "R19",
+   "key": "MED:21261204",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Association between nutritional status and positive childhood disability screening using the ten questions plus tool in Sarlahi, Nepal.",
+   "country": "Nepal",
+   "years": [
+    2010,
+    2010
+   ],
+   "url": "https://europepmc.org/article/MED/21261204"
+  },
+  {
+   "ref": "R20",
+   "key": "MED:31776750",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Stunting Among Under 5-Year-Olds in Nepal: Trends and Risk Factors.",
+   "country": "Nepal",
+   "years": [
+    2020,
+    2020
+   ],
+   "url": "https://europepmc.org/article/MED/31776750"
+  },
+  {
+   "ref": "R21",
+   "key": "MED:41807007",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Prevalence and associated factors of nutritional status among children under 5 years: a community-based cross-sectional study in Bhimdatta municipality, Kanchanpur, Nepal.",
+   "country": "Nepal",
+   "years": [
+    2026,
+    2026
+   ],
+   "url": "https://europepmc.org/article/MED/41807007"
+  }
+ ],
+ "data": [
+  {
+   "ref": "R2",
+   "key": "who_gho:NUTSTUNTINGPREV",
+   "title": "Stunting prevalence among children under 5 years of age (% height-for-age <-2 SD), model-based estimates",
+   "source": "WHO Global Health Observatory",
+   "note": "",
+   "trend": {
+    "first_year": 2000,
+    "first_value": 55.9,
+    "last_year": 2024,
+    "last_value": 26.0,
+    "direction": "decreasing",
+    "points": 25
+   },
+   "points": [
+    [
+     2000,
+     55.9
+    ],
+    [
+     2001,
+     54.8
+    ],
+    [
+     2002,
+     53.7
+    ],
+    [
+     2003,
+     52.6
+    ],
+    [
+     2004,
+     51.4
+    ],
+    [
+     2005,
+     50.2
+    ],
+    [
+     2006,
+     48.9
+    ],
+    [
+     2007,
+     47.5
+    ],
+    [
+     2008,
+     46.0
+    ],
+    [
+     2009,
+     44.4
+    ],
+    [
+     2010,
+     42.8
+    ],
+    [
+     2011,
+     41.2
+    ],
+    [
+     2012,
+     39.7
+    ],
+    [
+     2013,
+     38.4
+    ],
+    [
+     2014,
+     37.0
+    ],
+    [
+     2015,
+     35.7
+    ],
+    [
+     2016,
+     34.2
+    ],
+    [
+     2017,
+     32.7
+    ],
+    [
+     2018,
+     31.1
+    ],
+    [
+     2019,
+     29.7
+    ],
+    [
+     2020,
+     28.5
+    ],
+    [
+     2021,
+     27.5
+    ],
+    [
+     2022,
+     26.9
+    ],
+    [
+     2023,
+     26.3
+    ],
+    [
+     2024,
+     26.0
+    ]
+   ]
+  },
+  {
+   "ref": "R3",
+   "key": "worldbank:SH.STA.STNT.ZS",
+   "title": "Prevalence of stunting, height for age (% of children under 5)",
+   "source": "World Bank Open Data",
+   "note": "",
+   "trend": {
+    "first_year": 1995,
+    "first_value": 68.2,
+    "last_year": 2022,
+    "last_value": 24.8,
+    "direction": "decreasing",
+    "points": 11
+   },
+   "points": [
+    [
+     1995,
+     68.2
+    ],
+    [
+     1996,
+     55.6
+    ],
+    [
+     1998,
+     61.1
+    ],
+    [
+     2001,
+     56.1
+    ],
+    [
+     2006,
+     49.1
+    ],
+    [
+     2010,
+     41.5
+    ],
+    [
+     2011,
+     40.1
+    ],
+    [
+     2014,
+     37.1
+    ],
+    [
+     2016,
+     35.8
+    ],
+    [
+     2019,
+     31.5
+    ],
+    [
+     2022,
+     24.8
+    ]
+   ]
+  },
+  {
+   "ref": "R4",
+   "key": "dhs:CN_NUTS_C_HA2",
+   "title": "Children stunted",
+   "source": "The DHS Program",
+   "note": "",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 56.6,
+    "last_year": 2022,
+    "last_value": 24.8,
+    "direction": "decreasing",
+    "points": 6
+   },
+   "points": [
+    [
+     1996,
+     56.6
+    ],
+    [
+     2001,
+     57.2
+    ],
+    [
+     2006,
+     49.3
+    ],
+    [
+     2011,
+     40.5
+    ],
+    [
+     2016,
+     35.8
+    ],
+    [
+     2022,
+     24.8
+    ]
+   ]
+  },
+  {
+   "ref": "R5",
+   "key": "dhs:CN_NUTS_C_HA3",
+   "title": "Children severely stunted",
+   "source": "The DHS Program",
+   "note": "",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 26.9,
+    "last_year": 2022,
+    "last_value": 6,
+    "direction": "decreasing",
+    "points": 6
+   },
+   "points": [
+    [
+     1996,
+     26.9
+    ],
+    [
+     2001,
+     27.3
+    ],
+    [
+     2006,
+     20.2
+    ],
+    [
+     2011,
+     16.2
+    ],
+    [
+     2016,
+     12
+    ],
+    [
+     2022,
+     6
+    ]
+   ]
+  },
+  {
+   "ref": "R7",
+   "key": "dhs:CM_ECMT_C_IMR",
+   "title": "Infant mortality rate (5 year periods)",
+   "source": "The DHS Program",
+   "note": "",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 78,
+    "last_year": 2022,
+    "last_value": 28,
+    "direction": "decreasing",
+    "points": 6
+   },
+   "points": [
+    [
+     1996,
+     78
+    ],
+    [
+     2001,
+     64
+    ],
+    [
+     2006,
+     48
+    ],
+    [
+     2011,
+     46
+    ],
+    [
+     2016,
+     32
+    ],
+    [
+     2022,
+     28
+    ]
+   ]
+  },
+  {
+   "ref": "R8",
+   "key": "dhs:CM_ECMT_C_U5M",
+   "title": "Under-five mortality rate (5 year periods)",
+   "source": "The DHS Program",
+   "note": "",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 118,
+    "last_year": 2022,
+    "last_value": 33,
+    "direction": "decreasing",
+    "points": 6
+   },
+   "points": [
+    [
+     1996,
+     118
+    ],
+    [
+     2001,
+     91
+    ],
+    [
+     2006,
+     61
+    ],
+    [
+     2011,
+     54
+    ],
+    [
+     2016,
+     39
+    ],
+    [
+     2022,
+     33
+    ]
+   ]
+  },
+  {
+   "ref": "R9",
+   "key": "dhs:CM_ECMT_C_NNR",
+   "title": "Neonatal mortality rate (5 year periods)",
+   "source": "The DHS Program",
+   "note": "",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 50,
+    "last_year": 2022,
+    "last_value": 21,
+    "direction": "decreasing",
+    "points": 6
+   },
+   "points": [
+    [
+     1996,
+     50
+    ],
+    [
+     2001,
+     39
+    ],
+    [
+     2006,
+     33
+    ],
+    [
+     2011,
+     33
+    ],
+    [
+     2016,
+     21
+    ],
+    [
+     2022,
+     21
+    ]
+   ]
+  }
+ ]
+}
