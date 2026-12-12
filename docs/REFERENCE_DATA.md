@@ -8,6 +8,20 @@ It is **national and regional** data. It supplies context, benchmarks and prior 
 not measure any particular community and is never treated as local evidence: corpus items enter an
 investigation with scope `national` or `province`, a limitation note, and "not yet checked".
 
+## Current Nepal corpus
+
+Harvested 2026-12-12. `manifest.json` is authoritative; this table is a convenience copy.
+
+| Source | Records | Coverage |
+|---|---|---|
+| World Bank Open Data | 85 national indicator series | 1990–2025 |
+| WHO Global Health Observatory | 86 national indicator series | 1990–2025 |
+| The DHS Program | 3,529 national indicator series and 38 with regional / provincial breakdowns | six surveys: 1996, 2001, 2006, 2011, 2016, 2022 |
+| Europe PMC (MEDLINE) | 10,218 literature records; abstract text stored for 5,554, withheld for 3,797 that are not openly licensed, none published for the rest | 1995–2026 |
+
+Requested but not returned by the source: 2 World Bank series, 10 WHO codes and 1 DHS indicator,
+each listed with the reason in the manifest.
+
 ## Layout
 
 ```

@@ -298,7 +298,7 @@ def _pmc_record(r, today):
         "year": int(r.get("pubYear") or 0), "published": r.get("firstPublicationDate"),
         "pub_types": (r.get("pubTypeList") or {}).get("pubType") or [],
         "mesh": [m.get("descriptorName") for m in (r.get("meshHeadingList") or {}).get("meshHeading", []) if m.get("descriptorName")],
-        "keywords": (r.get("keywordList") or {}).get("keyword") or [],
+        "keywords": [k for k in (r.get("keywordList") or {}).get("keyword") or [] if k],
         "open_access": r.get("isOpenAccess") == "Y", "licence": licence or None,
         "abstract": abstract if (abstract and open_licence) else None,
         "abstract_withheld": bool(abstract and not open_licence),

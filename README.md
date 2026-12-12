@@ -79,8 +79,10 @@ generated or estimated by this project; each record carries its source, URL and 
 | The DHS Program | Demographic and Health Survey estimates, all national indicators, and regional / provincial breakdowns for key indicators | surveys from 1996 onward |
 | Europe PMC (MEDLINE) | literature records with "Nepal" in the title; abstract text only for openly licensed articles | 1995 onward |
 
-Exact counts, coverage, the literature query, and every requested series the sources did not return
-are in `data/reference/NPL/manifest.json`. Terms of use are in `docs/REFERENCE_DATA.md`.
+As harvested on 2026-12-12: 85 World Bank series, 86 WHO series, 3,529 DHS national series (38 also
+by region or province) from six surveys, and 10,218 literature records, 5,554 of them with abstract
+text. About 13,900 searchable documents in all. Exact counts, the literature query, and every
+requested series the sources did not return are in `data/reference/NPL/manifest.json`. Terms of use are in `docs/REFERENCE_DATA.md`.
 
 The corpus is national and regional. It provides context and benchmarks; it does not measure any
 particular community, and the platform labels it accordingly everywhere it appears.

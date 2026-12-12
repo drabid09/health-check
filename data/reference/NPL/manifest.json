@@ -27,6 +27,20 @@
         2022
       ]
     },
+    "europepmc": {
+      "abstract_withheld_not_openly_licensed": 3797,
+      "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/",
+      "licence": "Bibliographic metadata from Europe PMC. Abstract text is stored only where the article carries a Creative Commons licence, which is recorded per record.",
+      "query": "TITLE:\"Nepal\" AND SRC:MED AND PUB_YEAR:<year> for each year 1995-2026",
+      "records": 10218,
+      "retrieved": "2026-12-12",
+      "with_abstract_text": 5554,
+      "years": [
+        1995,
+        2026
+      ],
+      "years_that_failed_this_run": []
+    },
     "who_gho": {
       "api": "https://ghoapi.azureedge.net/api/",
       "licence": "WHO Global Health Observatory, CC BY-NC-SA 3.0 IGO unless a dataset states otherwise (https://www.who.int/about/policies/publishing/copyright)",

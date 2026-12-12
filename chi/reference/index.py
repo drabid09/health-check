@@ -131,10 +131,12 @@ def _indicator_doc(ind):
 
 
 def _literature_doc(rec):
+    mesh = [m for m in rec.get("mesh") or [] if m]            # sources occasionally return null entries
+    keywords = [k for k in rec.get("keywords") or [] if k]
     body = " ".join(filter(None, [
         rec.get("abstract") or "",
-        "MeSH: " + "; ".join(rec["mesh"]) if rec.get("mesh") else "",
-        "Keywords: " + "; ".join(rec["keywords"]) if rec.get("keywords") else "",
+        "MeSH: " + "; ".join(mesh) if mesh else "",
+        "Keywords: " + "; ".join(keywords) if keywords else "",
     ]))
     return {
         "key": rec["id"], "kind": "literature", "source": "europepmc", "title": rec["title"], "body": body,
