@@ -1,6 +1,6 @@
 name: refresh reference data
-# Re-harvests the indicator series for every country in the corpus and proposes the result on a branch.
-# Indicator data is never pushed straight to main: a person reviews the diff and merges.
+# Re-harvests the indicator series for every country in the corpus, commits the result to main and rebuilds
+# the site. A series that a source fails to return keeps its previous copy, so an outage cannot remove data.
 # (Literature is added daily by the "harvest literature" workflow.)
 on:
   workflow_dispatch:
@@ -8,16 +8,16 @@ on:
     - cron: "0 3 1 */3 *"   # quarterly
 permissions:
   contents: write
+  actions: write
+concurrency:
+  group: refresh-reference-data
+  cancel-in-progress: false
 jobs:
   harvest:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      # Full history: with a shallow copy GitHub cannot tell that the new branch leaves the workflow files
-      # untouched, and refuses the push.
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -30,14 +30,22 @@ jobs:
           python -m chi.reference.harvest --iso3 THA --dhs TH --name Thailand --only worldbank who_gho
           python -m chi.reference.harvest --iso3 ETH --dhs ET --name Ethiopia --only worldbank who_gho
           python -m chi.reference.harvest --iso3 GBR --dhs GB --name "United Kingdom" --only worldbank who_gho
-      - name: Push to a review branch
+      - name: Commit the refreshed series
+        id: commit
         run: |
-          if [ -z "$(git status --porcelain data/reference)" ]; then echo "No changes"; exit 0; fi
-          branch="data-refresh/$(date -u +%Y-%m-%d)"
+          if [ -z "$(git status --porcelain data/reference)" ]; then echo "No changes"; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$branch"
           git add data/reference
           git commit -m "Refresh indicator series $(date -u +%Y-%m-%d)"
-          git push origin "$branch"
-          echo "Pushed $branch. Open a pull request to review and merge it." >> "$GITHUB_STEP_SUMMARY"
+          for attempt in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 10))
+          done
+          echo "::error::Could not push the refreshed series"; exit 1
+      - name: Rebuild the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run investigations.yml --repo "$GITHUB_REPOSITORY"

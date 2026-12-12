@@ -185,7 +185,7 @@ python -m chi.site build --out _site
 | `ask` | a `question` issue from someone with repository access | retrieves, answers, comments, records the answer | the issue gets a comment saying it failed, so the page stops waiting |
 | `resolve gap` | started by `ask` when part of an answer was missing | plans a search, adds PubMed records (for the primary country and worldwide reviews) and matching WHO indicators, re-answers, closes the task | the task stays open with a `needs-human` label and says what was tried |
 | `harvest literature` | daily | continues unfinished literature harvests, commits, rebuilds the site | one source failing does not lose the other's progress |
-| `refresh reference data` | quarterly | re-harvests indicator series for all six countries to a review branch | a source outage keeps the previous copy of each series |
+| `refresh reference data` | quarterly | re-harvests indicator series for all six countries, commits them and rebuilds the site | a source outage keeps the previous copy of each series |
 | `self-check` | weekly, and on demand | tests the Claude token, the site, every workflow's last run, the investigations and the harvests | opens an "Automation check failed" issue with the report |
 
 Open issues labelled `needs-human` are the automation's to-do list for people: things it looked for
@@ -197,7 +197,6 @@ Things that need a person, about once a year or when the self-check says so:
 - **The Claude token expires after a year.** Run `python3 scripts/setup_claude_token.py` again.
 - **GitHub pauses scheduled workflows after 60 days without repository activity.** Any commit, or
   pressing "Enable workflow" on the Actions page, resumes them.
-- **Indicator refreshes arrive on a branch.** Review and merge `data-refresh/<date>` when one appears.
 
 ## What the automation does not do
 

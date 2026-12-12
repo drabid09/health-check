@@ -171,8 +171,9 @@ python -m chi.reference.harvest --iso3 NPL --dhs NP --name Nepal
 Add `--only worldbank who_gho dhs europepmc` to refresh a subset. A literature year that fails to
 download keeps its existing file and is listed under `years_that_failed_this_run`.
 
-The `refresh reference data` workflow runs this quarterly and on demand, and pushes the result to a
-`data-refresh/<date>` branch for review. It never commits to `main`.
+The `refresh reference data` workflow re-harvests the indicator series for all six countries every
+quarter and on demand, commits them, and rebuilds the site. A series a source fails to return keeps
+its previous copy.
 
 The search index (`var/reference_index.sqlite`) is derived from these files and rebuilt
 automatically when they change.
