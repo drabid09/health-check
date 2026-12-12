@@ -1,0 +1,571 @@
+{
+ "schema": 1,
+ "id": 1,
+ "question": "How has antenatal care coverage changed, and what does research say about why women do not attend?",
+ "asked_by": "drabid09",
+ "generated": "2026-12-12 07:22 UTC",
+ "model_ready": true,
+ "model": "claude_code:claude-opus-5-5",
+ "answer": [
+  {
+   "statement": "National coverage in Nepal rose steeply. The World Bank series for women seen at least once in pregnancy by skilled health personnel went from 15.4% in 1991 to 27.9% in 2001, 43.7% in 2006, 58.3% in 2011, 68.3% in 2014, 83.6% in 2016 and 88.8% in 2019. The latest point is from 2019, so this is not a current figure.",
+   "basis": "evidence",
+   "refs": [
+    "R2"
+   ],
+   "confidence": "moderate",
+   "caveat": "This is a national figure, not a measurement of any community. It counts at least one visit only, not the number of visits, when care started, or its quality. The source has not been appraised by a person."
+  },
+  {
+   "statement": "A 2017 analysis of national DHS and MICS surveys gives a different level: antenatal care attendance of 49% in 2001 and 88% in 2014. The World Bank series gives 27.9% and 68.3% for the same years. The rise is similar in both, but the levels differ by about 20 percentage points. The difference may come from different definitions, for example any provider versus skilled personnel, but that is my inference and has not been checked.",
+   "basis": "evidence",
+   "refs": [
+    "R12",
+    "R2"
+   ],
+   "confidence": "moderate",
+   "caveat": "Check which indicator definition each source uses before quoting a baseline. Both are national."
+  },
+  {
+   "statement": "The gains were not shared equally. In 2014, women from low socioeconomic backgrounds were about six times more likely than wealthier women to give birth without skilled assistance (adjusted OR 6.38). A 2020 analysis of national DHS data put the inequity gap for antenatal care at 18% in 2016, against 51% for skilled birth attendance.",
+   "basis": "evidence",
+   "refs": [
+    "R12",
+    "R13"
+   ],
+   "confidence": "moderate",
+   "caveat": "The odds ratio is about skilled birth attendance, not antenatal care. These are national associations with socioeconomic position and do not show what causes non-attendance."
+  },
+  {
+   "statement": "Related national trends: births attended by skilled staff rose from 7.4% (1991) to 77.2% (2019). Traditional birth attendants as the source of antenatal care fell from 0.7% (1996) to 0% (2022).",
+   "basis": "evidence",
+   "refs": [
+    "R7",
+    "R3"
+   ],
+   "confidence": "moderate",
+   "caveat": "These are national figures. Through the whole series, skilled birth attendance stayed below the 'at least one antenatal visit' figure."
+  },
+  {
+   "statement": "District studies show high attendance in particular places. In Dailekh (survey published 2016), 94.6% of postpartum women had attended at least one antenatal visit, and the median first visit was at 4 months of pregnancy. In a Sarlahi cohort (2018–2020), about 65% of women observed at health posts attended four or more visits, with an average of 4.7.",
+   "basis": "evidence",
+   "refs": [
+    "R8",
+    "R14"
+   ],
+   "confidence": "moderate",
+   "caveat": "These are single districts, not national figures. The Sarlahi study only enrolled women who had already come for a first visit, so it cannot describe women who never attend."
+  },
+  {
+   "statement": "Survey-based coverage figures may be inaccurate. In Sarlahi, only 38.3% of women's recalled visit counts matched the observed category, and recall of 4 visits was heavily over-reported (inflation factor 2.12). A 2022 study in southern Nepal found that mothers' reports of antenatal nutrition services were valid for some indicators and not others.",
+   "basis": "evidence",
+   "refs": [
+    "R14",
+    "R9"
+   ],
+   "confidence": "moderate",
+   "caveat": "This affects how far the survey-based trends above can be trusted, especially figures on the number of visits."
+  },
+  {
+   "statement": "Research on why women do not attend is barely covered in these documents. Women's autonomy (2016) and intimate partner violence in the southern Terai (2018) have been studied in relation to antenatal care, but only the titles and subject headings were retrieved. No findings are available, so neither can be cited as a barrier.",
+   "basis": "evidence",
+   "refs": [
+    "R10",
+    "R11"
+   ],
+   "confidence": "low",
+   "caveat": "Get the full texts before drawing any conclusion."
+  },
+  {
+   "statement": "Nationally, the share of women who say they have the final say, alone or jointly, over their own health care rose from 25.6% (2001) to 71.7% (2022). It dipped to 57.7% in 2016. Women with a say in none of three main household decisions fell from 53.6% to 16.1%.",
+   "basis": "evidence",
+   "refs": [
+    "R4",
+    "R5"
+   ],
+   "confidence": "moderate",
+   "caveat": "These figures run alongside rising antenatal care coverage, but no source here links them. A parallel trend does not show that decision-making causes attendance."
+  },
+  {
+   "statement": "A 2021 hospital study in eastern Nepal found that 27.7% of pregnant women attending antenatal care reported lifetime domestic or family violence, and that recent violence was associated with anxiety and depression.",
+   "basis": "evidence",
+   "refs": [
+    "R15"
+   ],
+   "confidence": "moderate",
+   "caveat": "The sample was women who did attend, at one tertiary hospital. It says nothing about why women do not attend."
+  },
+  {
+   "statement": "R1 is a worked example in this repository, not evidence. It records no baseline, no community voice and no validation for any community, so the claim of low attendance has not been established for any specific place.",
+   "basis": "evidence",
+   "refs": [
+    "R1"
+   ],
+   "confidence": "moderate",
+   "caveat": "Before designing anything, check local registers for attendance and run interviews or focus groups with women who did not attend, and with their families."
+  },
+  {
+   "statement": "Possible reasons for non-attendance in a given community could include cost, distance, quality or respect of care, who makes household decisions, and perceived need. These are untested hypotheses to explore with the community. They should not be assumed from any group's characteristics.",
+   "basis": "ai_hypothesis",
+   "refs": [],
+   "confidence": "unknown",
+   "caveat": "This comes from general knowledge, not from the documents provided."
+  }
+ ],
+ "not_answerable": [
+  "Findings on why women do not attend antenatal care: the autonomy and violence studies (R10, R11) were retrieved without abstracts, and none of the other sources studies women who did not attend.",
+  "Coverage of at least one antenatal visit after 2019, and national trends for four or more visits or for when women start care.",
+  "Antenatal care coverage or barriers in any specific community; all figures are national or from particular districts.",
+  "Barriers such as distance, cost, quality of care, or women's own beliefs and preferences about antenatal care."
+ ],
+ "flags": [
+  "Lowered confidence of \"R1 is a worked example in this repository, not evidence. It records no…\" to moderate: none of its sources has been checked by a person."
+ ],
+ "note": "",
+ "sources": [
+  {
+   "ref": "R1",
+   "key": "investigation:example-antenatal-care",
+   "kind": "investigation",
+   "source": "Investigation in this repository (worked example)",
+   "title": "Example: low antenatal care attendance",
+   "years": [
+    null,
+    null
+   ],
+   "url": "example-antenatal-care/"
+  },
+  {
+   "ref": "R2",
+   "key": "worldbank:SH.STA.ANVC.ZS",
+   "kind": "indicator",
+   "source": "World Bank Open Data",
+   "title": "Pregnant women receiving prenatal care (%)",
+   "years": [
+    1991,
+    2019
+   ],
+   "url": "https://data.worldbank.org/indicator/SH.STA.ANVC.ZS?locations=NP"
+  },
+  {
+   "ref": "R3",
+   "key": "dhs:RH_ANCP_W_TBA",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Antenatal care provider: Traditional birth attendant",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCP_W_TBA"
+  },
+  {
+   "ref": "R4",
+   "key": "dhs:WE_DMAK_W_OHC",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Final say in own health care [Women]",
+   "years": [
+    2001,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=WE_DMAK_W_OHC"
+  },
+  {
+   "ref": "R5",
+   "key": "dhs:WE_DMAK_W_NON",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Final say in none of the decisions [Women]",
+   "years": [
+    2001,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=WE_DMAK_W_NON"
+  },
+  {
+   "ref": "R6",
+   "key": "dhs:WE_DMAK_W_3DC",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Final say in all of the decisions [Women]",
+   "years": [
+    2001,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=WE_DMAK_W_3DC"
+  },
+  {
+   "ref": "R7",
+   "key": "worldbank:SH.STA.BRTC.ZS",
+   "kind": "indicator",
+   "source": "World Bank Open Data",
+   "title": "Births attended by skilled health staff (% of total)",
+   "years": [
+    1991,
+    2019
+   ],
+   "url": "https://data.worldbank.org/indicator/SH.STA.BRTC.ZS?locations=NP"
+  },
+  {
+   "ref": "R8",
+   "key": "MED:27553004",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Coverage, compliance, acceptability and feasibility of a program to prevent pre-eclampsia and eclampsia through calcium supplementation for pregnant women: an operations research study in one district of Nepal.",
+   "years": [
+    2016,
+    2016
+   ],
+   "url": "https://europepmc.org/article/MED/27553004"
+  },
+  {
+   "ref": "R9",
+   "key": "MED:34905808",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Validation of maternal report of nutrition-related interventions and counselling during antenatal care in southern Nepal.",
+   "years": [
+    2022,
+    2022
+   ],
+   "url": "https://europepmc.org/article/MED/34905808"
+  },
+  {
+   "ref": "R10",
+   "key": "MED:26979612",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Women's Autonomy and Skilled Attendance During Pregnancy and Delivery in Nepal.",
+   "years": [
+    2016,
+    2016
+   ],
+   "url": "https://europepmc.org/article/MED/26979612"
+  },
+  {
+   "ref": "R11",
+   "key": "MED:28844866",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Intimate partner violence during pregnancy and use of antenatal care among rural women in southern Terai of Nepal.",
+   "years": [
+    2018,
+    2018
+   ],
+   "url": "https://europepmc.org/article/MED/28844866"
+  },
+  {
+   "ref": "R12",
+   "key": "MED:28841091",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Persistent inequity in maternal health care utilization in Nepal despite impressive overall gains.",
+   "years": [
+    2017,
+    2017
+   ],
+   "url": "https://europepmc.org/article/MED/28841091"
+  },
+  {
+   "ref": "R13",
+   "key": "MED:31786722",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Equity and Coverage in the Continuum of Reproductive, Maternal, Newborn and Child Health Services in Nepal-Projecting the Estimates on Death Averted Using the LiST Tool.",
+   "years": [
+    2020,
+    2020
+   ],
+   "url": "https://europepmc.org/article/MED/31786722"
+  },
+  {
+   "ref": "R14",
+   "key": "MED:38072474",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Validation of maternal recall of number of antenatal care visits attended in rural Southern Nepal: a longitudinal cohort study.",
+   "years": [
+    2023,
+    2023
+   ],
+   "url": "https://europepmc.org/article/MED/38072474"
+  },
+  {
+   "ref": "R15",
+   "key": "MED:33934145",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Domestic and Family Violence and its Association with Mental Health Among Pregnant Women Attending Antenatal Care in a Tertiary Hospital of Eastern Nepal.",
+   "years": [
+    2021,
+    2021
+   ],
+   "url": "https://europepmc.org/article/MED/33934145"
+  }
+ ],
+ "data": [
+  {
+   "ref": "R2",
+   "key": "worldbank:SH.STA.ANVC.ZS",
+   "title": "Pregnant women receiving prenatal care (%)",
+   "source": "World Bank Open Data",
+   "note": "",
+   "trend": {
+    "first_year": 1991,
+    "first_value": 15.4,
+    "last_year": 2019,
+    "last_value": 88.8,
+    "direction": "increasing",
+    "points": 10
+   },
+   "points": [
+    [
+     1991,
+     15.4
+    ],
+    [
+     1996,
+     23.6
+    ],
+    [
+     2000,
+     27
+    ],
+    [
+     2001,
+     27.9
+    ],
+    [
+     2006,
+     43.7
+    ],
+    [
+     2011,
+     58.3
+    ],
+    [
+     2014,
+     68.3
+    ],
+    [
+     2016,
+     83.6
+    ],
+    [
+     2017,
+     83.6
+    ],
+    [
+     2019,
+     88.8
+    ]
+   ]
+  },
+  {
+   "ref": "R3",
+   "key": "dhs:RH_ANCP_W_TBA",
+   "title": "Antenatal care provider: Traditional birth attendant",
+   "source": "The DHS Program",
+   "note": "Three years preceding the survey",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 0.7,
+    "last_year": 2022,
+    "last_value": 0,
+    "direction": "decreasing",
+    "points": 4
+   },
+   "points": [
+    [
+     1996,
+     0.7
+    ],
+    [
+     2001,
+     0.4
+    ],
+    [
+     2006,
+     0.1
+    ],
+    [
+     2022,
+     0
+    ]
+   ]
+  },
+  {
+   "ref": "R4",
+   "key": "dhs:WE_DMAK_W_OHC",
+   "title": "Final say in own health care [Women]",
+   "source": "The DHS Program",
+   "note": "",
+   "trend": {
+    "first_year": 2001,
+    "first_value": 25.6,
+    "last_year": 2022,
+    "last_value": 71.7,
+    "direction": "increasing",
+    "points": 5
+   },
+   "points": [
+    [
+     2001,
+     25.6
+    ],
+    [
+     2006,
+     47.1
+    ],
+    [
+     2011,
+     65.4
+    ],
+    [
+     2016,
+     57.7
+    ],
+    [
+     2022,
+     71.7
+    ]
+   ]
+  },
+  {
+   "ref": "R5",
+   "key": "dhs:WE_DMAK_W_NON",
+   "title": "Final say in none of the decisions [Women]",
+   "source": "The DHS Program",
+   "note": "",
+   "trend": {
+    "first_year": 2001,
+    "first_value": 53.6,
+    "last_year": 2022,
+    "last_value": 16.1,
+    "direction": "decreasing",
+    "points": 5
+   },
+   "points": [
+    [
+     2001,
+     53.6
+    ],
+    [
+     2006,
+     35
+    ],
+    [
+     2011,
+     23.5
+    ],
+    [
+     2016,
+     27.5
+    ],
+    [
+     2022,
+     16.1
+    ]
+   ]
+  },
+  {
+   "ref": "R6",
+   "key": "dhs:WE_DMAK_W_3DC",
+   "title": "Final say in all of the decisions [Women]",
+   "source": "The DHS Program",
+   "note": "",
+   "trend": {
+    "first_year": 2001,
+    "first_value": 17.4,
+    "last_year": 2022,
+    "last_value": 47.8,
+    "direction": "increasing",
+    "points": 5
+   },
+   "points": [
+    [
+     2001,
+     17.4
+    ],
+    [
+     2006,
+     38.1
+    ],
+    [
+     2011,
+     45.5
+    ],
+    [
+     2016,
+     37.7
+    ],
+    [
+     2022,
+     47.8
+    ]
+   ]
+  },
+  {
+   "ref": "R7",
+   "key": "worldbank:SH.STA.BRTC.ZS",
+   "title": "Births attended by skilled health staff (% of total)",
+   "source": "World Bank Open Data",
+   "note": "",
+   "trend": {
+    "first_year": 1991,
+    "first_value": 7.4,
+    "last_year": 2019,
+    "last_value": 77.2,
+    "direction": "increasing",
+    "points": 11
+   },
+   "points": [
+    [
+     1991,
+     7.4
+    ],
+    [
+     1996,
+     9
+    ],
+    [
+     2000,
+     11.9
+    ],
+    [
+     2001,
+     10.9
+    ],
+    [
+     2004,
+     15.8
+    ],
+    [
+     2006,
+     18.7
+    ],
+    [
+     2011,
+     36
+    ],
+    [
+     2014,
+     55.6
+    ],
+    [
+     2016,
+     58
+    ],
+    [
+     2017,
+     58
+    ],
+    [
+     2019,
+     77.2
+    ]
+   ]
+  }
+ ]
+}
