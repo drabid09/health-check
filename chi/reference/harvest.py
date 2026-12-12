@@ -124,6 +124,30 @@ def write_jsonl(path, rows):
             fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
 
 
+PERMANENT = ("no data returned", "all values null for this country", "no rows for this country")
+
+
+def keep_previous(path, rows, missing, order):
+    """An outage at the source must not shrink the corpus. A series that failed for a transient reason keeps the
+    copy already on disk, and the manifest says so."""
+    if not path.exists():
+        return rows, missing
+    have = {r["code"] for r in rows}
+    transient = {m["code"] for m in missing if m["reason"] not in PERMANENT}
+    kept = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            old = json.loads(line)
+            if old["code"] in transient and old["code"] not in have:
+                kept.append(old)
+    kept_codes = {k["code"]: k.get("retrieved", "earlier") for k in kept}
+    for m in missing:
+        if m["code"] in kept_codes:
+            m["reason"] = "not refreshed this run (%s); kept the copy retrieved %s" % (m["reason"][:80], kept_codes[m["code"]])
+    position = {code: i for i, code in enumerate(order)}
+    return sorted(rows + kept, key=lambda r: position.get(r["code"], 10 ** 6)), missing
+
+
 def year_span(rows):
     years = [o["year"] for r in rows for o in r.get("observations", []) if o.get("year")]
     return [min(years), max(years)] if years else None
@@ -378,6 +402,7 @@ def main(argv=None):
     if "worldbank" in todo:
         log("World Bank")
         rows, missing = harvest_worldbank(args.iso3, args.start, end, today, log)
+        rows, missing = keep_previous(out / "indicators" / "worldbank.jsonl", rows, missing, WORLD_BANK)
         write_jsonl(out / "indicators" / "worldbank.jsonl", rows)
         record("worldbank", {"retrieved": today, "series": len(rows), "years": year_span(rows),
                              "requested_but_unavailable": missing, "licence": LICENCES["worldbank"],
@@ -385,6 +410,7 @@ def main(argv=None):
     if "who_gho" in todo:
         log("WHO GHO")
         rows, missing = harvest_gho(args.iso3, args.start, today, log)
+        rows, missing = keep_previous(out / "indicators" / "who_gho.jsonl", rows, missing, WHO_GHO)
         write_jsonl(out / "indicators" / "who_gho.jsonl", rows)
         record("who_gho", {"retrieved": today, "series": len(rows), "years": year_span(rows),
                            "requested_but_unavailable": missing, "licence": LICENCES["who_gho"],

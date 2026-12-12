@@ -26,8 +26,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: PubMed
+        continue-on-error: true
         run: python -m chi.reference.pubmed --plan
       - name: OpenAlex
+        continue-on-error: true
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python -m chi.reference.openalex --plan
@@ -39,8 +41,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/reference
           git commit -m "Add harvested literature records"
-          for attempt in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          for attempt in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep $((attempt * 10))
+          done
+          echo "::error::Could not push the harvested records"; exit 1
       - name: Rebuild the site
         if: steps.commit.outputs.changed == 'true'
         env:

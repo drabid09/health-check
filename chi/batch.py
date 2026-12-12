@@ -213,6 +213,21 @@ def run_all(root=None, only=None, force=False, log=print):
     return results
 
 
+def model_failures(root=None):
+    """Investigations whose latest run wanted a model and did not get one. Returns {slug: first error note}."""
+    out = {}
+    for path in sorted(Path(root or INVESTIGATIONS).glob("*/output/run.json")):
+        try:
+            rec = json.loads(path.read_text())
+        except ValueError:
+            continue
+        for stage in (rec.get("stages") or {}).values():
+            if "Model analysis was not generated" in (stage.get("note") or ""):
+                out[rec.get("slug", path.parent.parent.name)] = stage["note"]
+                break
+    return out
+
+
 # --------------------------------------------------------------------------- GitHub issue form intake
 FORM_FIELDS = {
     "reported public health concern": "reported_concern", "who reported or identified it?": "reported_by",
@@ -301,6 +316,11 @@ def main(argv=None):
         results = run_all(only=set(args.slugs) or None, force=args.force)
         if not results:
             print("no investigations found under %s" % INVESTIGATIONS)
+        broken = model_failures()
+        if broken:
+            # Shown as a warning on the run in GitHub. The run still succeeds: structured checks are published.
+            print("::warning::Generated analysis failed for %s. The Claude sign-in token may have expired; "
+                  "run scripts/setup_claude_token.py again. First error: %s" % (", ".join(sorted(broken)), next(iter(broken.values()))[:200]))
         return 0
     try:
         folder = write_from_issue(os.environ.get("ISSUE_TITLE", ""), os.environ.get("ISSUE_BODY", ""), os.environ["ISSUE_NUMBER"])

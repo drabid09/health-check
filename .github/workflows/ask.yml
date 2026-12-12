@@ -60,6 +60,19 @@ jobs:
         run: |
           gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$COMMENT_FILE"
           gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason completed
+      - name: Tell the page if answering failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMENT_FILE: ${{ runner.temp }}/failed.md
+        run: |
+          python -m chi.ask failed || printf 'The automation failed before it could answer. Run log: %s\n' "$RUN_URL" > "$COMMENT_FILE"
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$COMMENT_FILE"
       - name: Keep the answer in the repository
         run: |
           git config user.name "github-actions[bot]"

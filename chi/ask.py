@@ -205,10 +205,25 @@ def question_from_issue(title, body):
     return text[:2000]
 
 
+def failure_record(number, question, mode, run_url=""):
+    """What the page shows when the automation broke: an explicit note instead of an endless wait."""
+    from .pipeline import engine
+    return {"schema": 1, "id": int(number), "mode": mode, "question": question, "asked_by": "", "analysis": None,
+            "generated": engine.now().strftime("%Y-%m-%d %H:%M UTC"), "model_ready": False, "model": "", "answer": [], "not_answerable": [],
+            "flags": [], "sources": [], "data": [], "failed": True,
+            "note": "The automation failed before it could answer this. Nothing was generated. Ask again in a few minutes; if it keeps "
+                    "failing, the run log says why%s" % ((": " + run_url) if run_url else ".")}
+
+
 def main(argv=None):
     argv = argv or sys.argv[1:]
+    if argv[:1] == ["failed"]:
+        question = question_from_issue(os.environ.get("ISSUE_TITLE", ""), os.environ.get("ISSUE_BODY", ""))
+        record = failure_record(os.environ["ISSUE_NUMBER"], question, "answer", os.environ.get("RUN_URL", ""))
+        Path(os.environ.get("COMMENT_FILE", "failed.md")).write_text(to_markdown(record))
+        return 0
     if argv[:1] != ["from-issue"]:
-        print("usage: python -m chi.ask from-issue", file=sys.stderr)
+        print("usage: python -m chi.ask from-issue | failed", file=sys.stderr)
         return 2
     number = int(os.environ["ISSUE_NUMBER"])
     question = question_from_issue(os.environ.get("ISSUE_TITLE", ""), os.environ.get("ISSUE_BODY", ""))

@@ -1,0 +1,58 @@
+name: self-check
+# Once a week (and on demand) checks that the automation is healthy: the Claude token still works, the
+# site is being served and matches the repository, every workflow's last run passed, and the data
+# harvests are complete or progressing. If anything is wrong it opens an issue saying what.
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install .
+      - name: Install the Claude tool if a token is configured
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g @anthropic-ai/claude-code; fi
+      - name: Last run of each workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          : > workflow-status.txt
+          for wf in tests.yml investigations.yml ask.yml harvest-literature.yml; do
+            line="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$wf" --status completed --limit 10 --json conclusion,createdAt,url --jq '[.[] | select(.conclusion != "skipped" and .conclusion != "cancelled")][0] | "\(.conclusion) \(.createdAt) \(.url)"' 2>/dev/null || true)"
+            echo "$wf ${line:-never-run}" >> workflow-status.txt
+          done
+          cat workflow-status.txt
+      - name: Check
+        id: check
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CHI_CLAUDE_CODE_MODEL: haiku
+          CHI_LLM_EFFORT: low
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python -m chi.selfcheck --workflows workflow-status.txt --report report.md | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Open an issue if something is wrong
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -f report.md ] || echo "The self-check itself could not run. See $RUN_URL" > report.md
+          printf '\n\nRun: %s\n' "$RUN_URL" >> report.md
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "Automation check failed"' --json number --jq '.[0].number')"
+          if [ -n "$existing" ]; then gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body-file report.md
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "Automation check failed" --body-file report.md; fi

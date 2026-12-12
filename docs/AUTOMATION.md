@@ -174,6 +174,24 @@ python -m chi.batch run
 python -m chi.site build --out _site
 ```
 
+## Keeping the automation healthy
+
+| Workflow | When it runs | What it does | If it fails |
+|---|---|---|---|
+| `tests` | every push | runs the test suite, including checks on the workflow files themselves | the push shows a red mark |
+| `investigations` | a change to an investigation, the pipeline or a manifest; the investigation form; on demand | runs the pipeline, commits results, deploys the site | structured checks are still published; a warning appears on the run if Claude could not be reached |
+| `ask` | a `question` issue from someone with repository access | retrieves, answers, comments, records the answer | the issue gets a comment saying it failed, so the page stops waiting |
+| `harvest literature` | daily | continues unfinished literature harvests, commits, rebuilds the site | one source failing does not lose the other's progress |
+| `refresh reference data` | quarterly | re-harvests indicator series for all six countries to a review branch | a source outage keeps the previous copy of each series |
+| `self-check` | weekly, and on demand | tests the Claude token, the site, every workflow's last run, the investigations and the harvests | opens an "Automation check failed" issue with the report |
+
+Things that need a person, about once a year or when the self-check says so:
+
+- **The Claude token expires after a year.** Run `python3 scripts/setup_claude_token.py` again.
+- **GitHub pauses scheduled workflows after 60 days without repository activity.** Any commit, or
+  pressing "Enable workflow" on the Actions page, resumes them.
+- **Indicator refreshes arrive on a branch.** Review and merge `data-refresh/<date>` when one appears.
+
 ## What the automation does not do
 
 - It does not collect local data. Someone has to add what is known about the community.
