@@ -116,84 +116,12 @@
           "reason": "all values null for this country"
         },
         {
-          "code": "SN.ITK.DEFC.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SN.ITK.DEFC.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.BRTW.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.STA.BRTW.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
           "code": "SH.STA.BFED.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.STA.BFED.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.TBS.INCD",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.TBS.INCD?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gateway)"
-        },
-        {
-          "code": "SH.TBS.DTEC.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.TBS.DTEC.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.DYN.AIDS.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.DYN.AIDS.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
+          "reason": "all values null for this country"
         },
         {
           "code": "SH.MLR.INCD.P3",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.MLR.INCD.P3?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.DYN.NCOM.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.DYN.NCOM.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.DIAB.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.STA.DIAB.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.PRV.SMOK",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.PRV.SMOK?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gateway)"
-        },
-        {
-          "code": "SH.STA.SUIC.P5",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.STA.SUIC.P5?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.TRAF.P5",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.STA.TRAF.P5?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.ALC.PCAP.LI",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.ALC.PCAP.LI?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.AIRP.P5",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.STA.AIRP.P5?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "SH.STA.WASH.P5",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.STA.WASH.P5?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gatewa"
-        },
-        {
-          "code": "EN.ATM.PM25.MC.M3",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/EN.ATM.PM25.MC.M3?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gat"
-        },
-        {
-          "code": "SH.XPD.CHEX.GD.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.XPD.CHEX.GD.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gat"
-        },
-        {
-          "code": "SH.XPD.CHEX.PC.CD",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.XPD.CHEX.PC.CD?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gat"
-        },
-        {
-          "code": "SH.XPD.OOPC.CH.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.XPD.OOPC.CH.ZS?format=json&date=1990%3A2026&per_page=200 (HTTP Error 502: Bad Gat"
-        },
-        {
-          "code": "SH.XPD.GHED.GD.ZS",
-          "reason": "failed after 5 attempts: https://api.worldbank.org/v2/country/GBR/indicator/SH.XPD.GHED.GD.ZS?format=json&date=1990%3A2026&per_page=200 (The read operation time"
+          "reason": "all values null for this country"
         },
         {
           "code": "SH.UHC.SRVS.CV.XD",
@@ -225,7 +153,7 @@
         }
       ],
       "retrieved": "2026-12-12",
-      "series": 59,
+      "series": 77,
       "years": [
         1990,
         2025
