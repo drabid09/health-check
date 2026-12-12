@@ -72,7 +72,7 @@ def owed_reason(rec):
 def plan(runs, issues, owed, now, last_data_commit=None):
     """Decide what to do. Pure: no network, no clock. Returns a list of (action, target, detail) tuples.
 
-    runs    newest first: {databaseId, workflowName, status, conclusion, createdAt, attempt}
+    runs    newest first: {databaseId, workflowName, status, conclusion, createdAt, attempt, event}
     issues  {number, state, labels: [names], createdAt, body}
     owed    {slug: reason} from owed_investigations()
     """
@@ -88,6 +88,8 @@ def plan(runs, issues, owed, now, last_data_commit=None):
             continue
         if r["at"] < day_ago or (r.get("attempt") or 1) > 1:
             continue
+        if name in PER_ITEM and r.get("event") == "workflow_dispatch":
+            continue                                    # itself a retry: the pending labels bring it round again
         if name not in PER_ITEM:
             newer = [x for x in runs if x["workflowName"] == name and x["at"] > r["at"]]
             if name in active or any(x.get("conclusion") == "success" for x in newer):
@@ -206,7 +208,7 @@ def main():
     for name, (colour, description) in LABELS.items():          # the labels the automation relies on always exist
         if have and name not in have:
             gh("label", "create", name, "--repo", repo, "--color", colour, "--description", description)
-    runs = gh("run", "list", "--repo", repo, "--limit", "100", "--json", "databaseId,workflowName,status,conclusion,createdAt,attempt", parse=True) or []
+    runs = gh("run", "list", "--repo", repo, "--limit", "100", "--json", "databaseId,workflowName,status,conclusion,createdAt,attempt,event", parse=True) or []
     raw = gh("issue", "list", "--repo", repo, "--state", "all", "--limit", "200", "--search", "label:answer-pending,search-pending,data-gap",
              "--json", "number,state,labels,createdAt,body", parse=True) or []
     issues = [dict(i, labels=[l["name"] for l in i.get("labels") or []]) for i in raw]

@@ -295,6 +295,8 @@ def test_watchdog_gives_a_failed_run_one_more_attempt():
     runs = [run(1, "ask", "failure"), run(2, "resolve gap", "cancelled"), run(3, "ask", "failure", attempt=2),
             run(4, "ask", "failure", createdAt=ago(hours=30)), run(5, "watchdog", "failure"), run(6, "ask", "success")]
     assert [a[:2] for a in watchdog.plan(runs, [], {}, NOW)] == [("rerun", 1), ("rerun", 2)]
+    retry_of_a_retry = [run(7, "ask", "failure", event="workflow_dispatch")]          # the pending label covers it
+    assert watchdog.plan(retry_of_a_retry, [], {}, NOW) == []
 
 
 def test_watchdog_does_not_rerun_what_a_newer_run_already_covered():

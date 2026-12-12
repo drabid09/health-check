@@ -26,6 +26,21 @@ def test_every_workflow_is_valid_and_never_interpolates_untrusted_text_into_a_sh
                 assert not re.search(r"\$\{\{\s*inputs\.", run), "%s: %s" % (w.name, step.get("name"))
 
 
+def test_every_command_in_every_workflow_is_complete_shell():
+    """Regression: an unquoted `#` in a one-line `run:` is a YAML comment, which cut a command in half."""
+    import subprocess
+    files = WORKFLOWS + [ROOT / ".github" / "actions" / "setup" / "action.yml"]
+    for w in files:
+        doc = yaml.safe_load(w.read_text())
+        jobs = doc["jobs"].values() if "jobs" in doc else [doc["runs"]]
+        for job in jobs:
+            for step in job.get("steps", []):
+                if step.get("run"):
+                    script = re.sub(r"\$\{\{.*?\}\}", "X", step["run"])
+                    done = subprocess.run(["bash", "-n"], input=script, capture_output=True, text=True)
+                    assert done.returncode == 0, "%s, step %r: %s" % (w.name, step.get("name"), done.stderr)
+
+
 def test_no_run_is_cancelled_for_waiting_its_turn():
     """GitHub cancels a waiting run when another joins its group unless the group says `queue: max`."""
     for w in WORKFLOWS:

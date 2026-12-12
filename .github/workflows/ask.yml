@@ -90,4 +90,5 @@ jobs:
           retry 4 gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$COMMENT_FILE" || true
           retry 3 gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --add-label answer-pending || true
       - name: Keep the answer in the repository
-        run: scripts/ci/push.sh "Record the answer to question #$NUMBER" answers
+        run: |
+          scripts/ci/push.sh "Record the answer to question #$NUMBER" answers

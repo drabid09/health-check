@@ -53,7 +53,8 @@ jobs:
           python -m chi.gaps resolve | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit what was found
         if: steps.gaps.outputs.found == 'true'
-        run: scripts/ci/push.sh "Add data found for question #$QUESTION_ISSUE" data/reference
+        run: |
+          scripts/ci/push.sh "Add data found for question #$QUESTION_ISSUE" data/reference
       - name: Answer the question again with the new data
         id: again
         if: steps.gaps.outputs.found == 'true'

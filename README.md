@@ -93,8 +93,8 @@ Refresh or build another country:
 python -m chi.reference.harvest --iso3 NPL --dhs NP --name Nepal
 ```
 
-The `refresh reference data` GitHub Actions workflow runs the same command monthly and pushes the
-result to a review branch.
+The `refresh reference data` GitHub Actions workflow runs the same command monthly and commits the
+result to main. A source that is down keeps the copy on file.
 
 ## Run it on GitHub, with no install and no API key
 
