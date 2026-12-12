@@ -1,0 +1,643 @@
+{
+ "schema": 1,
+ "id": 9,
+ "mode": "answer",
+ "question": "How has child stunting in Nepal changed since 2000?",
+ "asked_by": "drabid09",
+ "analysis": null,
+ "context": [],
+ "revision": 1,
+ "gap_issue": 10,
+ "generated": "2026-12-12 18:31 UTC",
+ "model_ready": true,
+ "model": "claude_code:claude-opus-5-5",
+ "answer": [
+  {
+   "statement": "Short answer: at national level, child stunting in Nepal fell by more than half after 2000. In the DHS surveys, 57.2% of children under 5 were stunted in 2001. The figure was 49.3% in 2006, 40.5% in 2011, 35.8% in 2016 and 24.8% in 2022. That is a fall of about 32 percentage points, or roughly 57% in relative terms, over 21 years.",
+   "basis": "evidence",
+   "refs": [
+    "R4"
+   ],
+   "confidence": "moderate",
+   "caveat": "These are national DHS survey estimates, and each one has sampling error. The latest is from 2022, four years ago. No person has checked these series yet, so confidence is capped at moderate."
+  },
+  {
+   "statement": "The decline started after 2001. Between the 1996 and 2001 DHS surveys stunting did not fall (56.6% and 57.2%). Since 2001 it has fallen in every survey round. The fall was also faster in the most recent period: about 1.4 percentage points a year from 2001 to 2016, and about 1.8 a year from 2016 to 2022.",
+   "basis": "evidence",
+   "refs": [
+    "R4"
+   ],
+   "confidence": "moderate",
+   "caveat": "The yearly rates are my own calculation from five survey points. The 2016 to 2022 rate rests on only two surveys, so sampling error could make the apparent speed-up larger or smaller than it really was."
+  },
+  {
+   "statement": "Severe stunting fell even more steeply. The share of children below -3 SD dropped from 27.3% in 2001 to 20.2% in 2006, 16.2% in 2011, 12.0% in 2016 and 6.0% in 2022, a relative fall of nearly 80%.",
+   "basis": "evidence",
+   "refs": [
+    "R5"
+   ],
+   "confidence": "moderate",
+   "caveat": "National DHS figures, not yet checked by a person. The latest is from 2022."
+  },
+  {
+   "statement": "Other sources show the same overall pattern but differ in detail. The World Bank series uses the same surveys and agrees on 2022 (24.8%), but gives 2001 as 56.1%, not 57.2%. The WHO series is modelled, not measured: it runs from 55.9% in 2000 to 26.0% in 2024, and puts 2022 at 26.9%, slightly higher than the survey's 24.8%. The WHO model also shows the decline slowing after 2020 (28.5% in 2020, 26.9% in 2022, 26.0% in 2024). That is a model projection, not new survey data.",
+   "basis": "evidence",
+   "refs": [
+    "R2",
+    "R3",
+    "R4"
+   ],
+   "confidence": "moderate",
+   "caveat": "Do not treat the WHO 2023 and 2024 values as measurements. No survey after 2022 is in these sources, so whether the decline has really slowed is unknown."
+  },
+  {
+   "statement": "Progress has been very uneven across the country. In 2022 stunting ranged from 17.6% in Bagmati and 19.7% in Gandaki to 35.8% in Karnali. By ecological zone it was 41.7% in the Mountain zone, against 22.4% in the Hill and 24.7% in the Terai. Karnali fell sharply from 2016 (54.5%) but is still the highest province. The Mountain zone fell only about 5 points between 2016 and 2022 (from 46.8% to 41.7%), while the Hill zone fell about 10 points and the Terai about 12. Severe stunting in 2022 was also highest in the Mountain zone (10.2%) and Karnali (8.6%).",
+   "basis": "evidence",
+   "refs": [
+    "R6",
+    "R7"
+   ],
+   "confidence": "moderate",
+   "caveat": "These are province and zone estimates. Their samples are smaller than the national one, so the uncertainty is wider. Before 2016 the DHS reported old development regions, not today's provinces, so long-run comparisons by province are not straightforward. Even within the Mountain zone, these figures would not describe any particular community."
+  },
+  {
+   "statement": "Under the old regions, the Midwestern region (which covered most of present-day Karnali) was consistently among the worst: 62.0% in 2001, 57.9% in 2006, 50.3% in 2011 and 42.0% in 2016. The Eastern and Central regions improved faster.",
+   "basis": "evidence",
+   "refs": [
+    "R6"
+   ],
+   "confidence": "moderate",
+   "caveat": "The old regions do not map exactly onto the current provinces."
+  },
+  {
+   "statement": "A 2020 synthesis of five 'exemplar' countries, including Nepal, attributed stunting reduction to changes both inside and outside the health sector. Across those countries, health and nutrition accounted for about 40% of the change and other sectors for about 50%. Strong contributors were better maternal education, maternal nutrition and maternal and newborn care, and lower fertility with longer gaps between pregnancies.",
+   "basis": "evidence",
+   "refs": [
+    "R14"
+   ],
+   "confidence": "low",
+   "caveat": "The 40% and 50% shares are pooled across all five countries, not a breakdown for Nepal alone. The analysis is observational decomposition, so it suggests what drove the decline but cannot prove it. Only the abstract was available, and its data end before the 2022 survey."
+  },
+  {
+   "statement": "A 2023 study reported evidence that soil zinc deficiency causally increases child stunting in Nepal's Terai region. It estimated that a 1 ppm rise in plant-available soil zinc reduces stunting by 1 to 7.5 percentage points.",
+   "basis": "evidence",
+   "refs": [
+    "R12"
+   ],
+   "confidence": "low",
+   "caveat": "This is a single study, read only as an abstract, and it covers the Terai only. The estimated range is wide, and the study does not explain the national trend over time."
+  },
+  {
+   "statement": "In general, Nepal's decline probably reflects several things changing together: falling poverty, more education for women, better water and sanitation, better maternal and child health services, lower fertility, and labour migration and remittances raising household income. The Mountain zone and Karnali probably lag because of remoteness, food insecurity and weaker access to services.",
+   "basis": "ai_hypothesis",
+   "refs": [],
+   "confidence": "low",
+   "caveat": "This is general public-health knowledge, not taken from this repository's data, and it shows plausible associations, not established causes. It should be checked against Nepal-specific decomposition studies and local data before it guides any decision."
+  },
+  {
+   "statement": "For practitioners: a national figure of 24.8% does not tell you whether stunting is a problem in a given community, or what causes it there. The 2022 provincial and zone figures vary from under 20% to over 40%, and districts and municipalities probably vary even more. Before designing an intervention, local growth-monitoring or survey data and direct consultation with the community are needed.",
+   "basis": "ai_hypothesis",
+   "refs": [],
+   "confidence": "low",
+   "caveat": "This is a methodological point, not a finding from the data. The figure in this statement has no source in the repository. Do not quote it without checking it."
+  }
+ ],
+ "not_answerable": [
+  "Measured (survey-based) national child stunting prevalence for Nepal after 2022",
+  "District- or municipality-level child stunting prevalence in Nepal, 2001-2022 and after",
+  "Trends in child stunting in Nepal by wealth quintile, caste/ethnicity, urban-rural residence and mother's education, 2001-2022",
+  "Nepal-specific decomposition of the drivers of the 2001-2022 decline in child stunting",
+  "Trends in Nepal child stunting by province reconstructed on consistent boundaries before 2016",
+  "Effect of COVID-19 and of 2020-2022 food price changes on child stunting in Nepal"
+ ],
+ "flags": [
+  "Lowered confidence of hypothesis \"For practitioners: a national figure of 24.8% does not tell you whethe…\" to low: it is not supported by a source.",
+  "Marked an unsourced figure in \"For practitioners: a national figure of 24.8% does not tell you whethe…\": it comes from general knowledge or inference, not from a source here."
+ ],
+ "note": "",
+ "retry": false,
+ "sources": [
+  {
+   "ref": "R1",
+   "key": "investigation:example-antenatal-care",
+   "kind": "investigation",
+   "source": "Investigation in this repository (worked example)",
+   "title": "Example: low antenatal care attendance",
+   "country": "",
+   "years": [
+    null,
+    null
+   ],
+   "url": "example-antenatal-care/"
+  },
+  {
+   "ref": "R2",
+   "key": "worldbank:SH.STA.STNT.ZS",
+   "kind": "indicator",
+   "source": "World Bank Open Data",
+   "title": "Prevalence of stunting, height for age (% of children under 5)",
+   "country": "Nepal",
+   "years": [
+    1995,
+    2022
+   ],
+   "url": "https://data.worldbank.org/indicator/SH.STA.STNT.ZS?locations=NP"
+  },
+  {
+   "ref": "R3",
+   "key": "who_gho:NUTSTUNTINGPREV",
+   "kind": "indicator",
+   "source": "WHO Global Health Observatory",
+   "title": "Stunting prevalence among children under 5 years of age (% height-for-age <-2 SD), model-based estimates",
+   "country": "Nepal",
+   "years": [
+    2000,
+    2024
+   ],
+   "url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/NUTSTUNTINGPREV"
+  },
+  {
+   "ref": "R4",
+   "key": "dhs:CN_NUTS_C_HA2",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Children stunted",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=CN_NUTS_C_HA2"
+  },
+  {
+   "ref": "R5",
+   "key": "dhs:CN_NUTS_C_HA3",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Children severely stunted",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=CN_NUTS_C_HA3"
+  },
+  {
+   "ref": "R6",
+   "key": "dhs:CN_NUTS_C_HA2:subnational",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Children stunted (by region / province)",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=CN_NUTS_C_HA2"
+  },
+  {
+   "ref": "R7",
+   "key": "dhs:CN_NUTS_C_HA3:subnational",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Children severely stunted (by region / province)",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=CN_NUTS_C_HA3"
+  },
+  {
+   "ref": "R8",
+   "key": "MED:34061709",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Climate change and health vulnerability in Nepal: A systematic review of the literature since 2010.",
+   "country": "Nepal",
+   "years": [
+    2022,
+    2022
+   ],
+   "url": "https://europepmc.org/article/MED/34061709"
+  },
+  {
+   "ref": "R9",
+   "key": "OA:W588683756",
+   "kind": "literature",
+   "source": "OpenAlex",
+   "title": "Changing livelihoods : essays on Nepal's development since 1990",
+   "country": "Nepal",
+   "years": [
+    2008,
+    2008
+   ],
+   "url": "https://openalex.org/W588683756"
+  },
+  {
+   "ref": "R10",
+   "key": "OA:W147392149",
+   "kind": "literature",
+   "source": "OpenAlex",
+   "title": "New Nepal, New Ethnicities: Changes since the mid-1990s",
+   "country": "Nepal",
+   "years": [
+    2008,
+    2008
+   ],
+   "url": "https://openalex.org/W147392149"
+  },
+  {
+   "ref": "R11",
+   "key": "OA:W2969828964",
+   "kind": "literature",
+   "source": "OpenAlex",
+   "title": "Stories of Change: Rwanda: Understanding how Rwanda created an enabling environment for improvements in nutrition and the challenges that remain",
+   "country": "Nepal",
+   "years": [
+    2019,
+    2019
+   ],
+   "url": "https://doi.org/10.2499/p15738coll2.133378"
+  },
+  {
+   "ref": "R12",
+   "key": "MED:36521402",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Soil zinc deficiency and child stunting: Evidence from Nepal.",
+   "country": "Nepal",
+   "years": [
+    2023,
+    2023
+   ],
+   "url": "https://europepmc.org/article/MED/36521402"
+  },
+  {
+   "ref": "R13",
+   "key": "PM:32835453",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Improved sanitation is associated with reduced child stunting amongst Indonesian children under 3 years of age.",
+   "country": "Nepal",
+   "years": [
+    2020,
+    2020
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32835453/"
+  },
+  {
+   "ref": "R14",
+   "key": "OA:W3045232500",
+   "kind": "literature",
+   "source": "OpenAlex",
+   "title": "How countries can reduce child stunting at scale: lessons from exemplar countries",
+   "country": "Nepal",
+   "years": [
+    2020,
+    2020
+   ],
+   "url": "https://doi.org/10.1093/ajcn/nqaa153"
+  },
+  {
+   "ref": "R15",
+   "key": "OA:W4414221432",
+   "kind": "literature",
+   "source": "OpenAlex",
+   "title": "Impact of Birth Spacing and Maternal-Child Risk Factors on Childhood Stunting, Wasting, Underweight, and their Coexistence in South Asia",
+   "country": "Nepal",
+   "years": [
+    2025,
+    2025
+   ],
+   "url": "https://doi.org/10.2139/ssrn.5432077"
+  },
+  {
+   "ref": "R16",
+   "key": "PM:31623183",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Drivers of Under-Five Stunting Trend in 14 Low- and Middle-Income Countries since the Turn of the Millennium: A Multilevel Pooled Analysis of 50 Demographic and Health Surveys.",
+   "country": "Ethiopia",
+   "years": [
+    2019,
+    2019
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31623183/"
+  },
+  {
+   "ref": "R17",
+   "key": "PM:31165869",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Behavior Change Interventions Delivered through Interpersonal Communication, Agricultural Activities, Community Mobilization, and Mass Media Increase Complementary Feeding Practices and Reduce Child Stunting in Ethiopia.",
+   "country": "Ethiopia",
+   "years": [
+    2019,
+    2019
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31165869/"
+  },
+  {
+   "ref": "R18",
+   "key": "PM:36454888",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Changes in the determinants and spatial distribution of under-five stunting in Bangladesh: Evidence from Bangladesh Demographic Health Surveys (BDHS) 1996-97, 2014 and 2017/18.",
+   "country": "Bangladesh",
+   "years": [
+    2022,
+    2022
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36454888/"
+  },
+  {
+   "ref": "R19",
+   "key": "PM:36368742",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Change in stunting and its associated factors among children aged less than 5 years in Ethiopia using Ethiopia Demographic and Health Survey data from 2005 to 2019: a multivariate decomposition analysis.",
+   "country": "Ethiopia",
+   "years": [
+    2022,
+    2022
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36368742/"
+  },
+  {
+   "ref": "R20",
+   "key": "PM:7711539",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Family doctors and change in practice strategy since 1986.",
+   "country": "United Kingdom",
+   "years": [
+    1995,
+    1995
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/7711539/"
+  }
+ ],
+ "data": [
+  {
+   "ref": "R2",
+   "key": "worldbank:SH.STA.STNT.ZS",
+   "title": "Prevalence of stunting, height for age (% of children under 5)",
+   "source": "World Bank Open Data",
+   "note": "",
+   "trend": {
+    "first_year": 1995,
+    "first_value": 68.2,
+    "last_year": 2022,
+    "last_value": 24.8,
+    "direction": "decreasing",
+    "points": 11
+   },
+   "points": [
+    [
+     1995,
+     68.2
+    ],
+    [
+     1996,
+     55.6
+    ],
+    [
+     1998,
+     61.1
+    ],
+    [
+     2001,
+     56.1
+    ],
+    [
+     2006,
+     49.1
+    ],
+    [
+     2010,
+     41.5
+    ],
+    [
+     2011,
+     40.1
+    ],
+    [
+     2014,
+     37.1
+    ],
+    [
+     2016,
+     35.8
+    ],
+    [
+     2019,
+     31.5
+    ],
+    [
+     2022,
+     24.8
+    ]
+   ]
+  },
+  {
+   "ref": "R3",
+   "key": "who_gho:NUTSTUNTINGPREV",
+   "title": "Stunting prevalence among children under 5 years of age (% height-for-age <-2 SD), model-based estimates",
+   "source": "WHO Global Health Observatory",
+   "note": "",
+   "trend": {
+    "first_year": 2000,
+    "first_value": 55.9,
+    "last_year": 2024,
+    "last_value": 26.0,
+    "direction": "decreasing",
+    "points": 25
+   },
+   "points": [
+    [
+     2000,
+     55.9
+    ],
+    [
+     2001,
+     54.8
+    ],
+    [
+     2002,
+     53.7
+    ],
+    [
+     2003,
+     52.6
+    ],
+    [
+     2004,
+     51.4
+    ],
+    [
+     2005,
+     50.2
+    ],
+    [
+     2006,
+     48.9
+    ],
+    [
+     2007,
+     47.5
+    ],
+    [
+     2008,
+     46.0
+    ],
+    [
+     2009,
+     44.4
+    ],
+    [
+     2010,
+     42.8
+    ],
+    [
+     2011,
+     41.2
+    ],
+    [
+     2012,
+     39.7
+    ],
+    [
+     2013,
+     38.4
+    ],
+    [
+     2014,
+     37.0
+    ],
+    [
+     2015,
+     35.7
+    ],
+    [
+     2016,
+     34.2
+    ],
+    [
+     2017,
+     32.7
+    ],
+    [
+     2018,
+     31.1
+    ],
+    [
+     2019,
+     29.7
+    ],
+    [
+     2020,
+     28.5
+    ],
+    [
+     2021,
+     27.5
+    ],
+    [
+     2022,
+     26.9
+    ],
+    [
+     2023,
+     26.3
+    ],
+    [
+     2024,
+     26.0
+    ]
+   ]
+  },
+  {
+   "ref": "R4",
+   "key": "dhs:CN_NUTS_C_HA2",
+   "title": "Children stunted",
+   "source": "The DHS Program",
+   "note": "",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 56.6,
+    "last_year": 2022,
+    "last_value": 24.8,
+    "direction": "decreasing",
+    "points": 6
+   },
+   "points": [
+    [
+     1996,
+     56.6
+    ],
+    [
+     2001,
+     57.2
+    ],
+    [
+     2006,
+     49.3
+    ],
+    [
+     2011,
+     40.5
+    ],
+    [
+     2016,
+     35.8
+    ],
+    [
+     2022,
+     24.8
+    ]
+   ]
+  },
+  {
+   "ref": "R5",
+   "key": "dhs:CN_NUTS_C_HA3",
+   "title": "Children severely stunted",
+   "source": "The DHS Program",
+   "note": "",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 26.9,
+    "last_year": 2022,
+    "last_value": 6,
+    "direction": "decreasing",
+    "points": 6
+   },
+   "points": [
+    [
+     1996,
+     26.9
+    ],
+    [
+     2001,
+     27.3
+    ],
+    [
+     2006,
+     20.2
+    ],
+    [
+     2011,
+     16.2
+    ],
+    [
+     2016,
+     12
+    ],
+    [
+     2022,
+     6
+    ]
+   ]
+  }
+ ]
+}
