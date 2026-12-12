@@ -22,6 +22,52 @@ Harvested 2026-12-12. `manifest.json` is authoritative; this table is a convenie
 Requested but not returned by the source: 2 World Bank series, 10 WHO codes and 1 DHS indicator,
 each listed with the reason in the manifest.
 
+## Countries and scale
+
+The corpus holds one primary country and five comparison countries. The primary country is what
+investigations and answers are about; the others show how the same problem looked, and what was
+done, elsewhere.
+
+| Role | Country | Why it is here |
+|---|---|---|
+| Primary | Nepal | every indicator series and all the literature that could be found |
+| Comparison | India, Bangladesh | neighbours that have faced the same problems with similar systems |
+| Comparison | Thailand | widely studied for universal health coverage |
+| Comparison | Ethiopia | widely studied for its community health extension programme |
+| Comparison | United Kingdom | a high-income system with a large public-health evidence base |
+
+Live totals per country are on the site's Explore page and in each `manifest.json`. The target is
+about 50,000 documents per country. Comparison countries are capped at 50,000 literature records
+each; where more exist, the public-health subset is used and the same number of records is taken
+from every publication year, so the sample is not skewed to one period.
+
+Literature comes from three sources, and a paper held by more than one is indexed once (matched by
+DOI and PubMed id), keeping the richest record:
+
+| Source | What is stored | Limits |
+|---|---|---|
+| Europe PMC | record, MeSH terms, abstract where openly licensed | slow to harvest |
+| OpenAlex | record, topic, keywords, abstract where openly licensed; includes social-science research | about 13,000 records a day without a key, so it is filled in by the daily workflow |
+| PubMed | record, MeSH terms. **No abstract is stored** | none |
+
+For PubMed records the abstract is read from PubMed at the moment an answer is written and passed to
+the model; it is never saved to the repository. That keeps the repository to material it may
+redistribute while still letting answers draw on the abstracts.
+
+Add or change countries in the `PLAN` lists at the top of `chi/reference/pubmed.py` and
+`chi/reference/openalex.py`, then run:
+
+```bash
+python -m chi.reference.pubmed --plan
+```
+
+```bash
+python -m chi.reference.openalex --plan
+```
+
+Both resume where they stopped. The `harvest literature` workflow runs them every day until every
+set is complete.
+
 ## Layout
 
 ```
@@ -33,7 +79,11 @@ data/reference/<ISO3>/
     dhs_national.jsonl
     dhs_subnational.jsonl       regional / provincial breakdowns for key indicators
   literature/
-    <year>.jsonl                one line per article, by publication year
+    <year>.jsonl                Europe PMC, one line per article, by publication year
+  literature_pubmed/
+    <year>.jsonl                PubMed records (no abstracts)
+  literature_openalex/
+    <set>-<year>.jsonl          OpenAlex works: set is "health" or "social"
 ```
 
 `manifest.json` is the authoritative summary: counts, year coverage, the literature query, survey

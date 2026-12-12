@@ -19,7 +19,8 @@ https://drabid09.github.io/health-check/ is an assistant, not a document viewer:
 |---|---|---|
 | **Ask** (type or speak) | The page searches the published index and shows the matching indicator series as interactive charts, the matching papers and investigations | instant, no sign-in |
 | **Claude's written answer** | The page opens a `question` issue; the `ask` workflow retrieves sources from the repository, Claude writes a cited answer, citations are verified, and the answer is posted on the issue and committed to `answers/`. The page shows it when it arrives | about a minute |
-| **Explore** | Every indicator series and paper: search, filter by source, chart, table, papers per year | instant |
+| **Full analysis** | The same route with an `analysis` label. Claude works through the problem from eight perspectives, what was seen and done in the comparison countries, concrete options with steps, and what to find out first | two to three minutes |
+| **Explore** | Every indicator series and paper, per country: search, filter by source, chart, table, papers per year, and the same indicator compared across countries | instant |
 | **Investigations** | Reports, and a form that creates a new investigation | the pipeline takes a few minutes |
 | **History** | Every past question and answer, read from the repository's issues | instant |
 

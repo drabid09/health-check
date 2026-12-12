@@ -264,7 +264,7 @@ def group_dhs(records, defs, iso3, dhs_code, level, today):
     return rows
 
 
-def harvest_dhs(iso3, dhs_code, today, log):
+def harvest_dhs(iso3, dhs_code, today, log, all_subnational=False):
     defs = dhs_definitions(dhs_code, log)
     national = dhs_pages({"countryIds": dhs_code}, log, "national")
     nat_rows = group_dhs(national, defs, iso3, dhs_code, "national", today)
@@ -272,6 +272,9 @@ def harvest_dhs(iso3, dhs_code, today, log):
     wanted = [c for c in DHS_SUBNATIONAL if c in known]
     missing = [{"code": c, "reason": "indicator id not present for this country"} for c in DHS_SUBNATIONAL if c not in known]
     sub = []
+    if all_subnational:        # every indicator's regional and provincial breakdown, not only the key list
+        sub = dhs_pages({"countryIds": dhs_code, "breakdown": "subnational"}, log, "subnational, all indicators")
+        return nat_rows, group_dhs(sub, defs, iso3, dhs_code, "subnational", today), missing
     for i in range(0, len(wanted), 10):
         sub.extend(dhs_pages({"countryIds": dhs_code, "indicatorIds": ",".join(wanted[i:i + 10]), "breakdown": "subnational"},
                              log, "subnational %d-%d" % (i + 1, min(i + 10, len(wanted)))))
@@ -353,6 +356,7 @@ def main(argv=None):
     ap.add_argument("--lit-start", type=int, default=1995, help="first publication year for literature")
     ap.add_argument("--out", default="data/reference")
     ap.add_argument("--only", nargs="*", choices=["worldbank", "who_gho", "dhs", "europepmc"])
+    ap.add_argument("--dhs-all-subnational", action="store_true", help="regional breakdowns for every DHS indicator, not only the key list")
     args = ap.parse_args(argv)
 
     today = dt.date.today().isoformat()
@@ -387,7 +391,7 @@ def main(argv=None):
                            "api": "https://ghoapi.azureedge.net/api/"})
     if "dhs" in todo:
         log("DHS")
-        nat, sub, missing = harvest_dhs(args.iso3, args.dhs, today, log)
+        nat, sub, missing = harvest_dhs(args.iso3, args.dhs, today, log, args.dhs_all_subnational)
         write_jsonl(out / "indicators" / "dhs_national.jsonl", nat)
         write_jsonl(out / "indicators" / "dhs_subnational.jsonl", sub)
         record("dhs", {"retrieved": today, "series": len(nat), "subnational_series": len(sub),
