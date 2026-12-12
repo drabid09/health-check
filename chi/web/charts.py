@@ -77,3 +77,23 @@ def line_chart(points, label="", width=720, height=260):
     out.append('<text class="endlabel" x="%.1f" y="%.1f">%s</text>' % (X(ly) + 9, Y(lv) + 4, fmt(lv)))
     out.append("</svg>")
     return "".join(out)
+
+
+def attach_charts(blocks):
+    """Add an SVG to each national-context item, drawn from the corpus series it names."""
+    from markupsafe import Markup
+
+    from ..reference import index as ref_index
+    for b in blocks:
+        if b.get("type") != "national_context":
+            continue
+        for item in b["items"]:
+            try:
+                doc = ref_index.get(item["key"])
+            except Exception:
+                doc = None
+            pts = None
+            if doc:
+                pts, _ = ref_index.plain_series(dict(doc["meta"], source=doc["source"], geo_level=doc["geo_level"]))
+            item["svg"] = Markup(line_chart(pts, item["title"], height=200)) if pts else ""
+    return blocks

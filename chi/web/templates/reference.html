@@ -15,14 +15,14 @@
     <button class="btn" type="submit">Search</button>
     <button class="btn primary" type="submit" name="ask" value="1" {% if not model_ready %}disabled title="Needs an analytical model"{% endif %}>Answer from sources</button>
   </form>
-  {% if not model_ready %}<p class="hint">“Answer from sources” generates a cited answer from the retrieved documents and needs Claude credentials. Search works without them.</p>{% endif %}
+  {% if not model_ready %}<p class="hint">“Answer from sources” generates a cited answer from the retrieved documents and needs a Claude sign-in. Search works without one.</p>{% endif %}
 </section>
 
 {% if error %}<div class="notice n-warn"><span class="n-icon" aria-hidden="true">!</span><span>{{ error }}</span></div>{% endif %}
 
 {% if answer %}
 <section class="panel">
-  <h2>Answer from retrieved sources <span class="origin">Generated analysis</span></h2>
+  <h2>Answer from retrieved sources <span class="origin ai">Generated analysis</span></h2>
   {% if answer.answer %}<ul class="findings">{% for f in answer.answer %}{{ finding(f) }}{% endfor %}</ul>{% else %}<p class="none">The retrieved documents do not answer this.</p>{% endif %}
   {% if answer.not_answerable_from_sources %}<h3>Not answerable from these sources</h3><ul class="plain">{% for x in answer.not_answerable_from_sources %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
   {% if flags %}<h3>Evidence verification</h3><ul class="plain">{% for x in flags %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}

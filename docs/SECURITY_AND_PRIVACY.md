@@ -15,6 +15,14 @@ by a qualified person and consultation with the community before anything is imp
 
 Nothing else is transmitted. With `CHI_LLM_PROVIDER=none` no investigation data leaves the machine.
 
+## Running on GitHub is public
+
+The GitHub automation commits investigation files and results to this repository and publishes them
+on GitHub Pages. With a public repository, all of it is readable by anyone. Use it only for
+population-level, non-identifying information, or make the repository private. The workflow ignores
+issues from people without access to the repository, and the model runs with all tools disabled
+(`docs/AUTOMATION.md`).
+
 ## Personal data
 
 - **Do not enter identifiable individuals.** The forms say so, and the data model has no field for them.

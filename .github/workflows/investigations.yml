@@ -1,0 +1,135 @@
+name: investigations
+# Runs the investigation pipeline on GitHub and publishes the reports to GitHub Pages.
+#
+#   an issue opened with the "Start an investigation" form  -> creates investigations/<slug>/investigation.yaml
+#   a change to any investigation file, the pipeline or the corpus -> re-runs what changed
+#   manual run                                               -> optionally re-runs everything
+#
+# Generated analysis needs one repository secret, CLAUDE_CODE_OAUTH_TOKEN (see docs/AUTOMATION.md).
+# Without it the pipeline still runs and publishes structured checks and retrieval.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "investigations/**/investigation.yaml"
+      - "chi/**"
+      - "data/reference/**/manifest.json"
+      - ".github/workflows/investigations.yml"
+  issues:
+    types: [opened, edited]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Re-run every investigation even if nothing changed
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: investigations
+  cancel-in-progress: false
+
+jobs:
+  run:
+    # Issues are only acted on when they carry the form's label and come from someone with access to
+    # this repository. Anyone can open an issue on a public repository; not anyone may spend its
+    # model allowance or publish to its site.
+    if: >-
+      github.event_name != 'issues' ||
+      (contains(github.event.issue.labels.*.name, 'investigation') &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install .
+
+      - name: Enable generated analysis if a Claude token is configured
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            npm install -g @anthropic-ai/claude-code
+            echo "Generated analysis: on (Claude sign-in token)." >> "$GITHUB_STEP_SUMMARY"
+          elif [ -n "$ANTHROPIC_API_KEY" ]; then
+            echo "Generated analysis: on (API key)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Generated analysis: off. No CLAUDE_CODE_OAUTH_TOKEN secret is set, so this run produces structured checks and retrieval only. See docs/AUTOMATION.md." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Create the investigation from the issue form
+        id: intake
+        if: github.event_name == 'issues'
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          slug="$(python -m chi.batch from-issue)"
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+
+      - name: Run the pipeline
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: python -m chi.batch run $FORCE | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the investigation file and results
+        run: |
+          if [ -z "$(git status --porcelain investigations)" ]; then echo "Nothing to commit"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add investigations
+          git commit -m "Update investigation results"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Build the site
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python -m chi.site build --out _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Tell the issue where the report is
+        if: github.event_name == 'issues' && steps.intake.outputs.slug != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ steps.intake.outputs.slug }}
+          NUMBER: ${{ github.event.issue.number }}
+          OWNER: ${{ github.repository_owner }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          gh issue comment "$NUMBER" --repo "$OWNER/$REPO_NAME" --body "The investigation was created and the pipeline has run.
+
+          - Report: https://$OWNER.github.io/$REPO_NAME/$SLUG/
+          - Add what you learn (facts, evidence, previous interventions): https://github.com/$OWNER/$REPO_NAME/edit/main/investigations/$SLUG/investigation.yaml
+
+          Each commit to that file re-runs the pipeline and updates the report. The site can take a minute to refresh."
+
+  deploy:
+    needs: run
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

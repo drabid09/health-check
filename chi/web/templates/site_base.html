@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Community Health Intelligence{% endblock %}</title>
+<link rel="stylesheet" href="{{ base }}static/app.css">
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="{{ base }}index.html"><span class="brand-mark" aria-hidden="true"></span><span>Community Health Intelligence</span></a>
+  <nav aria-label="Site">
+    <a href="{{ base }}index.html">Investigations</a>
+    <a href="https://github.com/{{ repo }}/issues/new?template=investigation.yml">Start an investigation</a>
+    <a href="https://github.com/{{ repo }}">Repository</a>
+  </nav>
+</header>
+<main id="main">{% block main %}{% endblock %}</main>
+</body>
+</html>

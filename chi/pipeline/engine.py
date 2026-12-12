@@ -369,7 +369,7 @@ def execute(run_id):
                 run.mode = "structured-only"
         else:
             note = ("No analytical model is configured, so this run contains structured checks only: coverage, gaps, "
-                    "evidence inventory and retrieval. Configure Claude credentials to generate the analysis.")
+                    "evidence inventory and retrieval. Sign in to Claude to generate the analysis; no API key is needed (see README).")
             run.mode = "structured-only"
         if stage.key == "problem_validation":
             _finalise_verdict(output)

@@ -50,6 +50,9 @@ chi/
     app.py             FastAPI: HTML dashboard and JSON API
     charts.py          server-rendered SVG charts from source series
     templates/, static/
+  batch.py             runs investigations from YAML files (what the GitHub workflow calls)
+  site.py              builds the static site published to GitHub Pages
+investigations/<slug>/ investigation.yaml (inputs) and output/run.json (results)
 data/reference/<ISO3>/ the version-controlled reference corpus
 tests/                 unit and end-to-end tests on a synthetic fixture corpus
 ```
@@ -152,7 +155,8 @@ inspected. An embedding index (pgvector) alongside it is a roadmap item.
 
 | Service | Used for | Key needed |
 |---|---|---|
-| Claude API (Anthropic) | generated analysis and cited answers | yes, for analysis only |
+| Claude, via the Claude Code tool | generated analysis and cited answers | no API key; a Claude subscription sign-in or token |
+| Claude API (Anthropic) | the same, when an API key is available | yes |
 | World Bank Indicators API | harvest of national indicator series | no |
 | WHO GHO OData API | harvest of national indicator series | no |
 | The DHS Program API | harvest of survey estimates, national and subnational | no |

@@ -1,0 +1,1253 @@
+{
+ "audit": [
+  {
+   "action": "stage_run_started",
+   "actor": "user",
+   "detail": {
+    "stage": "community_profile"
+   }
+  },
+  {
+   "action": "stage_run_finished",
+   "actor": "system",
+   "detail": {
+    "mode": "structured-only",
+    "run_id": 1,
+    "stage": "community_profile",
+    "status": "partial",
+    "verification_flags": 0
+   }
+  },
+  {
+   "action": "stage_run_started",
+   "actor": "user",
+   "detail": {
+    "stage": "problem_validation"
+   }
+  },
+  {
+   "action": "stage_run_finished",
+   "actor": "system",
+   "detail": {
+    "mode": "structured-only",
+    "run_id": 2,
+    "stage": "problem_validation",
+    "status": "partial",
+    "verification_flags": 0
+   }
+  },
+  {
+   "action": "stage_run_started",
+   "actor": "user",
+   "detail": {
+    "stage": "needs_assessment"
+   }
+  },
+  {
+   "action": "stage_run_finished",
+   "actor": "system",
+   "detail": {
+    "mode": "structured-only",
+    "run_id": 3,
+    "stage": "needs_assessment",
+    "status": "partial",
+    "verification_flags": 0
+   }
+  },
+  {
+   "action": "stage_run_started",
+   "actor": "user",
+   "detail": {
+    "stage": "contextual_analysis"
+   }
+  },
+  {
+   "action": "stage_run_finished",
+   "actor": "system",
+   "detail": {
+    "mode": "structured-only",
+    "run_id": 4,
+    "stage": "contextual_analysis",
+    "status": "partial",
+    "verification_flags": 0
+   }
+  },
+  {
+   "action": "stage_run_started",
+   "actor": "user",
+   "detail": {
+    "stage": "evidence_review"
+   }
+  },
+  {
+   "action": "stage_run_finished",
+   "actor": "system",
+   "detail": {
+    "mode": "structured-only",
+    "run_id": 5,
+    "stage": "evidence_review",
+    "status": "partial",
+    "verification_flags": 0
+   }
+  },
+  {
+   "action": "stage_run_started",
+   "actor": "user",
+   "detail": {
+    "stage": "intervention_curation"
+   }
+  },
+  {
+   "action": "stage_run_finished",
+   "actor": "system",
+   "detail": {
+    "mode": "structured-only",
+    "run_id": 6,
+    "stage": "intervention_curation",
+    "status": "partial",
+    "verification_flags": 0
+   }
+  },
+  {
+   "action": "stage_run_started",
+   "actor": "user",
+   "detail": {
+    "stage": "evaluation"
+   }
+  },
+  {
+   "action": "stage_run_finished",
+   "actor": "system",
+   "detail": {
+    "mode": "structured-only",
+    "run_id": 7,
+    "stage": "evaluation",
+    "status": "partial",
+    "verification_flags": 0
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "author_org": "Simkhada B, Porter MA, van Teijlingen ER.. BMC pregnancy and childbirth",
+   "geo_scope": "unknown",
+   "kind": "published_research",
+   "limitations": "Retrieved from the reference corpus by keyword match; not yet appraised by a person. Study location within the country has not been classified.",
+   "origin": "reference_corpus",
+   "published": "2010",
+   "ref": "E1",
+   "title": "The role of mothers-in-law in antenatal care decision-making in Nepal: a qualitative study.",
+   "url": "https://europepmc.org/article/MED/20594340",
+   "verified": false
+  },
+  {
+   "author_org": "Karkee R, Binns CW, Lee AH.. BMC pregnancy and childbirth",
+   "geo_scope": "unknown",
+   "kind": "published_research",
+   "limitations": "Retrieved from the reference corpus by keyword match; not yet appraised by a person. Study location within the country has not been classified.",
+   "origin": "reference_corpus",
+   "published": "2013",
+   "ref": "E2",
+   "title": "Determinants of facility delivery after implementation of safer mother programme in Nepal: a prospective cohort study.",
+   "url": "https://europepmc.org/article/MED/24139382",
+   "verified": false
+  },
+  {
+   "author_org": "Rishal P, Pun KD, Darj E, Joshi SK, Bjørngaard JH, Swahnberg K, Schei B, Lukasse M, ADVANCE Study Group.. Scandinavian journal of public health",
+   "geo_scope": "unknown",
+   "kind": "published_research",
+   "limitations": "Retrieved from the reference corpus by keyword match; not yet appraised by a person. Study location within the country has not been classified.",
+   "origin": "reference_corpus",
+   "published": "2018",
+   "ref": "E3",
+   "title": "Prevalence and associated factors of domestic violence among pregnant women attending routine antenatal care in Nepal.",
+   "url": "https://europepmc.org/article/MED/29578383",
+   "verified": false
+  },
+  {
+   "author_org": "Sapkota D, Anderson D, Saito A, Baird K.. Journal of Nepal Health Research Council",
+   "geo_scope": "unknown",
+   "kind": "published_research",
+   "limitations": "Retrieved from the reference corpus by keyword match; not yet appraised by a person. Study location within the country has not been classified.",
+   "origin": "reference_corpus",
+   "published": "2021",
+   "ref": "E4",
+   "title": "Domestic and Family Violence and its Association with Mental Health Among Pregnant Women Attending Antenatal Care in a Tertiary Hospital of Eastern Nepal.",
+   "url": "https://europepmc.org/article/MED/33934145",
+   "verified": false
+  },
+  {
+   "author_org": "Khanal V, Gavidia T, Adhikari M, Mishra SR, Karkee R.. PloS one",
+   "geo_scope": "unknown",
+   "kind": "published_research",
+   "limitations": "Retrieved from the reference corpus by keyword match; not yet appraised by a person. Study location within the country has not been classified.",
+   "origin": "reference_corpus",
+   "published": "2014",
+   "ref": "E5",
+   "title": "Poor thermal care practices among home births in Nepal: further analysis of Nepal Demographic and Health Survey 2011.",
+   "url": "https://europepmc.org/article/MED/24587145",
+   "verified": false
+  },
+  {
+   "author_org": "Dhakal R, Shapkota S, Shrestha P, Adhikari P, Nepal S, Nepal S.. PloS one",
+   "geo_scope": "unknown",
+   "kind": "published_research",
+   "limitations": "Retrieved from the reference corpus by keyword match; not yet appraised by a person. Study location within the country has not been classified.",
+   "origin": "reference_corpus",
+   "published": "2023",
+   "ref": "E6",
+   "title": "Pregnant women's awareness, perception, and acceptability of COVID-19 vaccine attending antenatal clinics in Bharatpur, Nepal.",
+   "url": "https://europepmc.org/article/MED/36920992",
+   "verified": false
+  },
+  {
+   "author_org": "Kc S, Neupane S.. Maternal and child health journal",
+   "geo_scope": "unknown",
+   "kind": "published_research",
+   "limitations": "Retrieved from the reference corpus by keyword match; not yet appraised by a person. Study location within the country has not been classified.",
+   "origin": "reference_corpus",
+   "published": "2016",
+   "ref": "E7",
+   "title": "Women's Autonomy and Skilled Attendance During Pregnancy and Delivery in Nepal.",
+   "url": "https://europepmc.org/article/MED/26979612",
+   "verified": false
+  },
+  {
+   "author_org": "Ghimire A, Tiwari BB, Poudel EN, Chhetri M, Regmi D, Poudel L.. PloS one",
+   "geo_scope": "unknown",
+   "kind": "published_research",
+   "limitations": "Retrieved from the reference corpus by keyword match; not yet appraised by a person. Study location within the country has not been classified.",
+   "origin": "reference_corpus",
+   "published": "2026",
+   "ref": "E8",
+   "title": "Birth preparedness and complication readiness knowledge, practices and its associated factors among recently delivered women: A cross-sectional study in Bharatpur, Chitwan, Nepal.",
+   "url": "https://europepmc.org/article/MED/41499561",
+   "verified": false
+  },
+  {
+   "author_org": "Lubon AJ, Erchick DJ, Khatry SK, LeClerq SC, Agrawal NK, Reynolds MA, Katz J, Mullany LC.. BMC oral health",
+   "geo_scope": "unknown",
+   "kind": "published_research",
+   "limitations": "Retrieved from the reference corpus by keyword match; not yet appraised by a person. Study location within the country has not been classified.",
+   "origin": "reference_corpus",
+   "published": "2018",
+   "ref": "E9",
+   "title": "Oral health knowledge, behavior, and care seeking among pregnant and recently-delivered women in rural Nepal: a qualitative study.",
+   "url": "https://europepmc.org/article/MED/29859084",
+   "verified": false
+  },
+  {
+   "author_org": "Thapa P, Bangura AH, Nirola I, Citrin D, Belbase B, Bogati B, Nirmala BK, Khadka S, Kunwar L, Halliday S, Choudhury N, Ozonoff A, Tenpa J, Schwarz R, Adhikari M, Kalaunee SP, Rising S, Maru D, Maru S.. Reproductive health",
+   "geo_scope": "unknown",
+   "kind": "published_research",
+   "limitations": "Retrieved from the reference corpus by keyword match; not yet appraised by a person. Study location within the country has not been classified.",
+   "origin": "reference_corpus",
+   "published": "2019",
+   "ref": "E10",
+   "title": "The power of peers: an effectiveness evaluation of a cluster-controlled trial of group antenatal care in rural Nepal.",
+   "url": "https://europepmc.org/article/MED/31640770",
+   "verified": false
+  },
+  {
+   "author_org": "State of the World's Children, UN Children's Fund (UNICEF);\nChildinfo, UN Children's Fund (UNICEF);\nDemographic and Health Surveys, Demographic and Health Surveys (DHS) Program",
+   "geo_scope": "national",
+   "kind": "secondary_data",
+   "limitations": "National or regional estimate from the reference corpus. It does not measure this community.",
+   "origin": "reference_corpus",
+   "published": "1991–2019 series, retrieved 2026-12-12",
+   "ref": "E11",
+   "title": "Pregnant women receiving prenatal care (%)",
+   "url": "https://data.worldbank.org/indicator/SH.STA.ANVC.ZS?locations=NP",
+   "verified": false
+  },
+  {
+   "author_org": "The DHS Program (Demographic and Health Surveys)",
+   "geo_scope": "national",
+   "kind": "secondary_data",
+   "limitations": "National or regional estimate from the reference corpus. It does not measure this community.",
+   "origin": "reference_corpus",
+   "published": "2006–2022 series, retrieved 2026-12-12",
+   "ref": "E12",
+   "title": "Reported that the child's mother had any antenatal check-ups during the pregnancy with the child",
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_MIMH_M_ANM",
+   "verified": false
+  },
+  {
+   "author_org": "The DHS Program (Demographic and Health Surveys)",
+   "geo_scope": "national",
+   "kind": "secondary_data",
+   "limitations": "National or regional estimate from the reference corpus. It does not measure this community.",
+   "origin": "reference_corpus",
+   "published": "2006–2022 series, retrieved 2026-12-12",
+   "ref": "E13",
+   "title": "Ever present during any antenatal check-up",
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_MIMH_M_PDA",
+   "verified": false
+  },
+  {
+   "author_org": "The DHS Program (Demographic and Health Surveys)",
+   "geo_scope": "national",
+   "kind": "secondary_data",
+   "limitations": "National or regional estimate from the reference corpus. It does not measure this community.",
+   "origin": "reference_corpus",
+   "published": "1996–2022 series, retrieved 2026-12-12",
+   "ref": "E14",
+   "title": "Antenatal care provider: Traditional birth attendant",
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCP_W_TBA",
+   "verified": false
+  },
+  {
+   "author_org": "The DHS Program (Demographic and Health Surveys)",
+   "geo_scope": "national",
+   "kind": "secondary_data",
+   "limitations": "National or regional estimate from the reference corpus. It does not measure this community.",
+   "origin": "reference_corpus",
+   "published": "1996–2022 series, retrieved 2026-12-12",
+   "ref": "E15",
+   "title": "No antenatal care",
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCP_W_NON",
+   "verified": false
+  },
+  {
+   "author_org": "State of the World's Children, UN Children's Fund (UNICEF);\nChildinfo, UN Children's Fund (UNICEF);\nDemographic and Health Surveys, Demographic and Health Surveys (DHS) Program",
+   "geo_scope": "national",
+   "kind": "secondary_data",
+   "limitations": "National or regional estimate from the reference corpus. It does not measure this community.",
+   "origin": "reference_corpus",
+   "published": "1991–2019 series, retrieved 2026-12-12",
+   "ref": "E16",
+   "title": "Births attended by skilled health staff (% of total)",
+   "url": "https://data.worldbank.org/indicator/SH.STA.BRTC.ZS?locations=NP",
+   "verified": false
+  }
+ ],
+ "example": true,
+ "facts": [
+  {
+   "as_of": "",
+   "details": {},
+   "key": "history",
+   "provenance": "missing",
+   "ref": "F1",
+   "source": "",
+   "stage": "contextual_analysis",
+   "statement": "Worked example: no programme search has been done, because no real community is described. In a real investigation, record each previous intervention here, or where you looked if you found none."
+  }
+ ],
+ "generated": "2026-12-12 06:28 UTC",
+ "input_hash": "94789147fbb26dc6",
+ "investigation": {
+  "objectives": "Show how the platform handles a concern for which only national data is available",
+  "place": "Nepal",
+  "reported_by": "Illustrative example written for this repository, not a real report",
+  "reported_concern": "Few pregnant women attend antenatal care check-ups and many deliver at home",
+  "target_population": "Pregnant women and recent mothers",
+  "title": "Example: low antenatal care attendance"
+ },
+ "model": "No analytical model configured",
+ "model_ready": false,
+ "pipeline_version": "1",
+ "schema": 1,
+ "slug": "example-antenatal-care",
+ "stages": {
+  "community_profile": {
+   "blocked_by": [],
+   "mode": "structured-only",
+   "note": "No analytical model is configured, so this run contains structured checks only: coverage, gaps, evidence inventory and retrieval. Sign in to Claude to generate the analysis; no API key is needed (see README).",
+   "output": {
+    "analysis": null,
+    "checks": {
+     "flags": [],
+     "gaps": [
+      "Geography and boundaries",
+      "Population and demographics",
+      "Socioeconomic conditions",
+      "Education and literacy",
+      "Employment and livelihoods",
+      "Migration",
+      "Healthcare access",
+      "Health infrastructure and workforce",
+      "Cultural practices and norms",
+      "Languages and communication",
+      "Community institutions",
+      "Local governance",
+      "Environment",
+      "Vulnerable and underserved groups"
+     ],
+     "slots": [
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "geography",
+       "label": "Geography and boundaries",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "demographics",
+       "label": "Population and demographics",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "socioeconomic",
+       "label": "Socioeconomic conditions",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "education",
+       "label": "Education and literacy",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "livelihoods",
+       "label": "Employment and livelihoods",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "migration",
+       "label": "Migration",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "health_access",
+       "label": "Healthcare access",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "health_infrastructure",
+       "label": "Health infrastructure and workforce",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "culture",
+       "label": "Cultural practices and norms",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "language",
+       "label": "Languages and communication",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "institutions",
+       "label": "Community institutions",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "governance",
+       "label": "Local governance",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "environment",
+       "label": "Environment",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "vulnerable_groups",
+       "label": "Vulnerable and underserved groups",
+       "refs": [],
+       "status": "nothing recorded"
+      }
+     ]
+    },
+    "meta": {},
+    "verification": []
+   },
+   "status": "partial"
+  },
+  "contextual_analysis": {
+   "blocked_by": [],
+   "mode": "structured-only",
+   "note": "No analytical model is configured, so this run contains structured checks only: coverage, gaps, evidence inventory and retrieval. Sign in to Claude to generate the analysis; no API key is needed (see README).",
+   "output": {
+    "analysis": null,
+    "checks": {
+     "flags": [],
+     "history": [
+      {
+       "as_of": "",
+       "details": {},
+       "provenance": "missing",
+       "ref": "F1",
+       "statement": "Worked example: no programme search has been done, because no real community is described. In a real investigation, record each previous intervention here, or where you looked if you found none."
+      }
+     ],
+     "slots": [
+      {
+       "by_provenance": {
+        "missing": 1
+       },
+       "count": 0,
+       "key": "history",
+       "label": "Previous interventions",
+       "refs": [
+        "F1"
+       ],
+       "status": "recorded as unknown"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "sociocultural",
+       "label": "Sociocultural factors",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "behavioural",
+       "label": "Behavioural factors",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "governance",
+       "label": "Policy and governance",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "economic",
+       "label": "Economic factors",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "environmental",
+       "label": "Environmental and geographic factors",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "health_system",
+       "label": "Health system factors",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "current_events",
+       "label": "Recent developments",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "stakeholders",
+       "label": "Stakeholders",
+       "refs": [],
+       "status": "nothing recorded"
+      }
+     ]
+    },
+    "meta": {},
+    "verification": []
+   },
+   "status": "partial"
+  },
+  "evaluation": {
+   "blocked_by": [],
+   "mode": "structured-only",
+   "note": "No analytical model is configured, so this run contains structured checks only: coverage, gaps, evidence inventory and retrieval. Sign in to Claude to generate the analysis; no API key is needed (see README).",
+   "output": {
+    "analysis": null,
+    "checks": {
+     "baselines_recorded": 0,
+     "flags": [
+      "No baseline values are recorded. Without a baseline, change cannot be measured."
+     ],
+     "interventions": [],
+     "slots": [
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "baseline",
+       "label": "Baseline values",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "data_systems",
+       "label": "Existing data systems",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "me_resources",
+       "label": "Monitoring and evaluation resources",
+       "refs": [],
+       "status": "nothing recorded"
+      }
+     ]
+    },
+    "meta": {},
+    "verification": []
+   },
+   "status": "partial"
+  },
+  "evidence_review": {
+   "blocked_by": [],
+   "mode": "structured-only",
+   "note": "No analytical model is configured, so this run contains structured checks only: coverage, gaps, evidence inventory and retrieval. Sign in to Claude to generate the analysis; no API key is needed (see README).",
+   "output": {
+    "analysis": null,
+    "checks": {
+     "corpus": {
+      "total": 13956,
+      "year_max": 2026,
+      "year_min": 1990
+     },
+     "flags": [
+      "The library holds only automatically retrieved records. No local data or documents have been added."
+     ],
+     "inventory": {
+      "by_kind": {
+       "published_research": 10,
+       "secondary_data": 6
+      },
+      "by_scope": {
+       "national": 6,
+       "unknown": 10
+      },
+      "checked_by_person": 0,
+      "measured_local": [],
+      "measured_local_checked": [],
+      "measured_wider": [
+       "E1",
+       "E2",
+       "E3",
+       "E4",
+       "E5",
+       "E6",
+       "E7",
+       "E8",
+       "E9",
+       "E10",
+       "E11",
+       "E12",
+       "E13",
+       "E14",
+       "E15",
+       "E16"
+      ],
+      "testimony": [],
+      "total": 16
+     },
+     "query_terms": [
+      "pregnant",
+      "women",
+      "attend",
+      "antenatal",
+      "care",
+      "check-ups",
+      "many",
+      "deliver",
+      "home",
+      "recent",
+      "mothers",
+      "prenatal"
+     ],
+     "retrieved": [
+      {
+       "key": "MED:20594340",
+       "kind": "literature",
+       "new": true,
+       "ref": "E1",
+       "source": "Europe PMC (MEDLINE)",
+       "title": "The role of mothers-in-law in antenatal care decision-making in Nepal: a qualitative study.",
+       "url": "https://europepmc.org/article/MED/20594340",
+       "year": 2010,
+       "year_end": 2010
+      },
+      {
+       "key": "MED:24139382",
+       "kind": "literature",
+       "new": true,
+       "ref": "E2",
+       "source": "Europe PMC (MEDLINE)",
+       "title": "Determinants of facility delivery after implementation of safer mother programme in Nepal: a prospective cohort study.",
+       "url": "https://europepmc.org/article/MED/24139382",
+       "year": 2013,
+       "year_end": 2013
+      },
+      {
+       "key": "MED:29578383",
+       "kind": "literature",
+       "new": true,
+       "ref": "E3",
+       "source": "Europe PMC (MEDLINE)",
+       "title": "Prevalence and associated factors of domestic violence among pregnant women attending routine antenatal care in Nepal.",
+       "url": "https://europepmc.org/article/MED/29578383",
+       "year": 2018,
+       "year_end": 2018
+      },
+      {
+       "key": "MED:33934145",
+       "kind": "literature",
+       "new": true,
+       "ref": "E4",
+       "source": "Europe PMC (MEDLINE)",
+       "title": "Domestic and Family Violence and its Association with Mental Health Among Pregnant Women Attending Antenatal Care in a Tertiary Hospital of Eastern Nepal.",
+       "url": "https://europepmc.org/article/MED/33934145",
+       "year": 2021,
+       "year_end": 2021
+      },
+      {
+       "key": "MED:24587145",
+       "kind": "literature",
+       "new": true,
+       "ref": "E5",
+       "source": "Europe PMC (MEDLINE)",
+       "title": "Poor thermal care practices among home births in Nepal: further analysis of Nepal Demographic and Health Survey 2011.",
+       "url": "https://europepmc.org/article/MED/24587145",
+       "year": 2014,
+       "year_end": 2014
+      },
+      {
+       "key": "MED:36920992",
+       "kind": "literature",
+       "new": true,
+       "ref": "E6",
+       "source": "Europe PMC (MEDLINE)",
+       "title": "Pregnant women's awareness, perception, and acceptability of COVID-19 vaccine attending antenatal clinics in Bharatpur, Nepal.",
+       "url": "https://europepmc.org/article/MED/36920992",
+       "year": 2023,
+       "year_end": 2023
+      },
+      {
+       "key": "MED:26979612",
+       "kind": "literature",
+       "new": true,
+       "ref": "E7",
+       "source": "Europe PMC (MEDLINE)",
+       "title": "Women's Autonomy and Skilled Attendance During Pregnancy and Delivery in Nepal.",
+       "url": "https://europepmc.org/article/MED/26979612",
+       "year": 2016,
+       "year_end": 2016
+      },
+      {
+       "key": "MED:41499561",
+       "kind": "literature",
+       "new": true,
+       "ref": "E8",
+       "source": "Europe PMC (MEDLINE)",
+       "title": "Birth preparedness and complication readiness knowledge, practices and its associated factors among recently delivered women: A cross-sectional study in Bharatpur, Chitwan, Nepal.",
+       "url": "https://europepmc.org/article/MED/41499561",
+       "year": 2026,
+       "year_end": 2026
+      },
+      {
+       "key": "MED:29859084",
+       "kind": "literature",
+       "new": true,
+       "ref": "E9",
+       "source": "Europe PMC (MEDLINE)",
+       "title": "Oral health knowledge, behavior, and care seeking among pregnant and recently-delivered women in rural Nepal: a qualitative study.",
+       "url": "https://europepmc.org/article/MED/29859084",
+       "year": 2018,
+       "year_end": 2018
+      },
+      {
+       "key": "MED:31640770",
+       "kind": "literature",
+       "new": true,
+       "ref": "E10",
+       "source": "Europe PMC (MEDLINE)",
+       "title": "The power of peers: an effectiveness evaluation of a cluster-controlled trial of group antenatal care in rural Nepal.",
+       "url": "https://europepmc.org/article/MED/31640770",
+       "year": 2019,
+       "year_end": 2019
+      },
+      {
+       "key": "worldbank:SH.STA.ANVC.ZS",
+       "kind": "indicator",
+       "new": true,
+       "ref": "E11",
+       "source": "World Bank Open Data",
+       "title": "Pregnant women receiving prenatal care (%)",
+       "url": "https://data.worldbank.org/indicator/SH.STA.ANVC.ZS?locations=NP",
+       "year": 1991,
+       "year_end": 2019
+      },
+      {
+       "key": "dhs:RH_MIMH_M_ANM",
+       "kind": "indicator",
+       "new": true,
+       "ref": "E12",
+       "source": "The DHS Program",
+       "title": "Reported that the child's mother had any antenatal check-ups during the pregnancy with the child",
+       "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_MIMH_M_ANM",
+       "year": 2006,
+       "year_end": 2022
+      },
+      {
+       "key": "dhs:RH_MIMH_M_PDA",
+       "kind": "indicator",
+       "new": true,
+       "ref": "E13",
+       "source": "The DHS Program",
+       "title": "Ever present during any antenatal check-up",
+       "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_MIMH_M_PDA",
+       "year": 2006,
+       "year_end": 2022
+      },
+      {
+       "key": "dhs:RH_ANCP_W_TBA",
+       "kind": "indicator",
+       "new": true,
+       "ref": "E14",
+       "source": "The DHS Program",
+       "title": "Antenatal care provider: Traditional birth attendant",
+       "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCP_W_TBA",
+       "year": 1996,
+       "year_end": 2022
+      },
+      {
+       "key": "dhs:RH_ANCP_W_NON",
+       "kind": "indicator",
+       "new": true,
+       "ref": "E15",
+       "source": "The DHS Program",
+       "title": "No antenatal care",
+       "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCP_W_NON",
+       "year": 1996,
+       "year_end": 2022
+      },
+      {
+       "key": "worldbank:SH.STA.BRTC.ZS",
+       "kind": "indicator",
+       "new": true,
+       "ref": "E16",
+       "source": "World Bank Open Data",
+       "title": "Births attended by skilled health staff (% of total)",
+       "url": "https://data.worldbank.org/indicator/SH.STA.BRTC.ZS?locations=NP",
+       "year": 1991,
+       "year_end": 2019
+      }
+     ],
+     "slots": [
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "search_focus",
+       "label": "Search focus",
+       "refs": [],
+       "status": "nothing recorded"
+      }
+     ]
+    },
+    "meta": {},
+    "verification": []
+   },
+   "status": "partial"
+  },
+  "intervention_curation": {
+   "blocked_by": [],
+   "mode": "structured-only",
+   "note": "No analytical model is configured, so this run contains structured checks only: coverage, gaps, evidence inventory and retrieval. Sign in to Claude to generate the analysis; no API key is needed (see README).",
+   "output": {
+    "analysis": null,
+    "checks": {
+     "criteria": [
+      "Expected health impact",
+      "Strength of scientific evidence",
+      "Community acceptance",
+      "Cultural compatibility",
+      "Financial feasibility",
+      "Technical feasibility",
+      "Institutional readiness",
+      "Political and administrative feasibility",
+      "Equity and accessibility",
+      "Scalability",
+      "Sustainability",
+      "Implementation risk (high = risky)"
+     ],
+     "flags": [
+      "The problem has not been validated for this community. Treat anything below as conditional on validation; the first step is the investigation that would settle it.",
+      "No community voice was recorded in the needs assessment. Community acceptance cannot be rated."
+     ],
+     "slots": [
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "candidate",
+       "label": "Candidate interventions",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "constraints",
+       "label": "Resources and constraints",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "community_preferences",
+       "label": "Community preferences",
+       "refs": [],
+       "status": "nothing recorded"
+      }
+     ],
+     "structured_only_stages": [
+      "Community Profile",
+      "Problem Validation",
+      "Needs Assessment",
+      "Contextual Analysis",
+      "Evidence Review"
+     ],
+     "unavailable_stages": [],
+     "validation_verdict": null,
+     "verdict_ceiling": "insufficient_evidence"
+    },
+    "meta": {},
+    "verification": []
+   },
+   "status": "partial"
+  },
+  "needs_assessment": {
+   "blocked_by": [],
+   "mode": "structured-only",
+   "note": "No analytical model is configured, so this run contains structured checks only: coverage, gaps, evidence inventory and retrieval. Sign in to Claude to generate the analysis; no API key is needed (see README).",
+   "output": {
+    "analysis": null,
+    "checks": {
+     "community_voice_recorded": false,
+     "flags": [
+      "No community voice is recorded: every need so far is defined by institutions. Secondary data cannot establish the actual need; consult the community before designing anything.",
+      "No benchmark comparison is recorded (normative or comparative need)."
+     ],
+     "slots": [
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "observed",
+       "label": "Observed needs",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "expressed",
+       "label": "Expressed needs",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "felt",
+       "label": "Felt needs and community perceptions",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "normative",
+       "label": "Normative needs",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "comparative",
+       "label": "Comparative needs",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "barriers",
+       "label": "Known access barriers",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "community_priorities",
+       "label": "Community priorities",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "institutional_priorities",
+       "label": "Institutional priorities",
+       "refs": [],
+       "status": "nothing recorded"
+      }
+     ]
+    },
+    "meta": {},
+    "verification": []
+   },
+   "status": "partial"
+  },
+  "problem_validation": {
+   "blocked_by": [],
+   "mode": "structured-only",
+   "note": "No analytical model is configured, so this run contains structured checks only: coverage, gaps, evidence inventory and retrieval. Sign in to Claude to generate the analysis; no API key is needed (see README).",
+   "output": {
+    "analysis": null,
+    "checks": {
+     "ceiling_reason": "Nothing has been recorded that bears on whether the problem exists here.",
+     "flags": [
+      "10 of 10 validation questions have nothing recorded."
+     ],
+     "inventory": {
+      "by_kind": {},
+      "by_scope": {},
+      "checked_by_person": 0,
+      "measured_local": [],
+      "measured_local_checked": [],
+      "measured_wider": [],
+      "testimony": [],
+      "total": 0
+     },
+     "national_context": [
+      {
+       "key": "worldbank:SH.STA.ANVC.ZS",
+       "note": "",
+       "source": "World Bank Open Data",
+       "title": "Pregnant women receiving prenatal care (%)",
+       "trend": {
+        "direction": "increasing",
+        "first_value": 15.4,
+        "first_year": 1991,
+        "last_value": 88.8,
+        "last_year": 2019,
+        "points": 10
+       },
+       "url": "https://data.worldbank.org/indicator/SH.STA.ANVC.ZS?locations=NP"
+      },
+      {
+       "key": "dhs:RH_MIMH_M_ANM",
+       "note": "",
+       "source": "The DHS Program",
+       "title": "Reported that the child's mother had any antenatal check-ups during the pregnancy with the child",
+       "trend": {
+        "direction": "increasing",
+        "first_value": 50.9,
+        "first_year": 2006,
+        "last_value": 95,
+        "last_year": 2022,
+        "points": 4
+       },
+       "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_MIMH_M_ANM"
+      },
+      {
+       "key": "dhs:RH_MIMH_M_PDA",
+       "note": "",
+       "source": "The DHS Program",
+       "title": "Ever present during any antenatal check-up",
+       "trend": {
+        "direction": "increasing",
+        "first_value": 41,
+        "first_year": 2006,
+        "last_value": 72,
+        "last_year": 2022,
+        "points": 4
+       },
+       "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_MIMH_M_PDA"
+      },
+      {
+       "key": "dhs:RH_ANCP_W_TBA",
+       "note": "Three years preceding the survey",
+       "source": "The DHS Program",
+       "title": "Antenatal care provider: Traditional birth attendant",
+       "trend": {
+        "direction": "decreasing",
+        "first_value": 0.7,
+        "first_year": 1996,
+        "last_value": 0,
+        "last_year": 2022,
+        "points": 4
+       },
+       "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCP_W_TBA"
+      },
+      {
+       "key": "dhs:RH_ANCP_W_NON",
+       "note": "Three years preceding the survey",
+       "source": "The DHS Program",
+       "title": "No antenatal care",
+       "trend": {
+        "direction": "decreasing",
+        "first_value": 55,
+        "first_year": 1996,
+        "last_value": 2.6,
+        "last_year": 2022,
+        "points": 6
+       },
+       "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCP_W_NON"
+      },
+      {
+       "key": "dhs:RH_ANCP_W_DOC",
+       "note": "Three years preceding the survey",
+       "source": "The DHS Program",
+       "title": "Antenatal care provider: Doctor",
+       "trend": {
+        "direction": "increasing",
+        "first_value": 12.9,
+        "first_year": 1996,
+        "last_value": 54.9,
+        "last_year": 2022,
+        "points": 6
+       },
+       "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCP_W_DOC"
+      }
+     ],
+     "slots": [
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "what",
+       "label": "What exactly is the reported problem?",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "identified_by",
+       "label": "Who identified it?",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "who_affected",
+       "label": "Who is experiencing it?",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "how_widespread",
+       "label": "How widespread is it?",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "frequency",
+       "label": "How frequently does it occur?",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "severity",
+       "label": "How severe is it?",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "measured_evidence",
+       "label": "What measurable evidence exists?",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "systemic",
+       "label": "Isolated incident or systemic?",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "trend",
+       "label": "Increasing, decreasing or stable?",
+       "refs": [],
+       "status": "nothing recorded"
+      },
+      {
+       "by_provenance": {},
+       "count": 0,
+       "key": "contradicting",
+       "label": "What contradicts the initial assumption?",
+       "refs": [],
+       "status": "nothing recorded"
+      }
+     ],
+     "verdict_ceiling": "insufficient_evidence"
+    },
+    "meta": {},
+    "verdict": null,
+    "verification": []
+   },
+   "status": "partial"
+  }
+ }
+}

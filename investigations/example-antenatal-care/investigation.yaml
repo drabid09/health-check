@@ -1,0 +1,24 @@
+# WORKED EXAMPLE. It describes no real community and holds no local data.
+# It exists to show what the pipeline does when all it has is a reported concern and the national reference corpus:
+# it reports the gaps, shows national context, retrieves prior research, and declines to confirm the problem.
+# Copy the structure for a real investigation, or use the "Start an investigation" issue form.
+#
+# This repository and its site are public. Do not enter names or anything that identifies a person.
+example: true
+title: "Example: low antenatal care attendance"
+place:
+  country: Nepal
+reported_concern: Few pregnant women attend antenatal care check-ups and many deliver at home
+reported_by: Illustrative example written for this repository, not a real report
+target_population: Pregnant women and recent mothers
+objectives: Show how the platform handles a concern for which only national data is available
+
+evidence: []
+
+facts:
+  contextual_analysis:
+    history:
+      - statement: >-
+          Worked example: no programme search has been done, because no real community is described.
+          In a real investigation, record each previous intervention here, or where you looked if you found none.
+        how_known: missing

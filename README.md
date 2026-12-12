@@ -96,7 +96,22 @@ python -m chi.reference.harvest --iso3 NPL --dhs NP --name Nepal
 The `refresh reference data` GitHub Actions workflow runs the same command quarterly and pushes the
 result to a review branch.
 
-## Quick start
+## Run it on GitHub, with no install and no API key
+
+GitHub runs the pipeline and publishes the reports:
+
+- **Site:** https://drabid09.github.io/health-check/
+- **Start an investigation:** fill in the [investigation form](https://github.com/drabid09/health-check/issues/new?template=investigation.yml).
+  GitHub creates the investigation file, runs the seven stages, commits the results and updates the site.
+- **Add what you learn:** edit `investigations/<slug>/investigation.yaml` on GitHub and commit. It re-runs.
+
+Generated analysis uses a Claude subscription through the Claude Code tool rather than an API key.
+It needs one repository secret, set once with two commands; until then the automation publishes
+structured checks only. See [docs/AUTOMATION.md](docs/AUTOMATION.md).
+
+Everything on GitHub is public. Do not record anything that identifies a person.
+
+## Quick start (local app)
 
 ```bash
 git clone https://github.com/drabid09/health-check.git
@@ -108,15 +123,9 @@ python3 -m venv .venv
 
 Open http://127.0.0.1:8000. The search index is built from the corpus on first use.
 
-To enable generated analysis, sign in with the Anthropic CLI or set a key, then restart:
-
-```bash
-ant auth login
-```
-
-```bash
-export ANTHROPIC_API_KEY=...
-```
+To enable generated analysis locally without an API key, sign in to the Claude Code tool once
+(run `claude`, then `/login`) and restart the app. It is detected automatically. An
+`ANTHROPIC_API_KEY`, if you have one, takes precedence.
 
 Configuration is by environment variable or a local `.env` file. `.env.example` documents every
 setting. Run the tests with:
@@ -132,7 +141,8 @@ setting. Run the tests with:
 | Application | Python 3.9+, FastAPI, Jinja2 server-rendered dashboard, no front-end build step |
 | Storage | SQLAlchemy; SQLite by default, PostgreSQL by connection string |
 | Retrieval | SQLite FTS5 (BM25, Porter stemming) over the version-controlled corpus |
-| Analysis | Claude API via the Anthropic SDK, structured outputs, pluggable provider interface |
+| Analysis | Claude, through the Claude Code sign-in (no API key) or the Claude API; pluggable provider interface |
+| Automation | GitHub Actions runs investigations from files and deploys a static site to GitHub Pages |
 | Charts | server-rendered SVG from source series |
 | CI | GitHub Actions: tests on Python 3.12 and 3.13; scheduled corpus refresh |
 
@@ -142,8 +152,9 @@ services. `docs/ARCHITECTURE.md` explains each trade-off and what moving to the 
 
 ## Known limitations
 
-- **The Claude integration is untested against the live API.** It is covered by tests with a
-  stand-in provider only. Verify one stage with real credentials before relying on it.
+- **Generated analysis has not yet run against a live model.** Neither route (Claude Code sign-in or
+  API key) had credentials during development, so both are covered by stand-in tests only. Check
+  the first real run carefully.
 - The corpus is national and regional. Local data must be added by the people running an investigation.
 - Retrieval is keyword-based. It handles spelling variants and a few standard equivalents, and misses other synonyms.
 - Previous interventions, policies and recent developments are entered by hand. There is no web
@@ -152,13 +163,15 @@ services. `docs/ARCHITECTURE.md` explains each trade-off and what moving to the 
 - Uploads are plain text only. The report exports to PDF through the browser's print dialog.
 - Access control is one optional shared token. There are no accounts or roles. Do not expose the
   app to a network without `CHI_ACCESS_TOKEN` and TLS, and do not enter identifiable individuals.
-- The app is a Python server. GitHub hosts the code, the corpus and the automation, but GitHub
-  Pages cannot run it; see `docs/DEPLOYMENT.md`.
+- The published site is read-only reports. The interactive app (forms, evidence library, review
+  sign-off, reference search) is a Python server and runs locally or on a server; see `docs/DEPLOYMENT.md`.
+- GitHub's own keyless model service was retired in July 2026, so GitHub alone cannot supply a model.
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
+| `docs/AUTOMATION.md` | running on GitHub: the form, the workflow, the investigation file, turning on analysis |
 | `docs/ARCHITECTURE.md` | repository assessment, components, data model, safeguards, agent design, API, trade-offs |
 | `docs/REFERENCE_DATA.md` | corpus sources, structure, terms of use, how to refresh |
 | `docs/SECURITY_AND_PRIVACY.md` | what leaves the machine, personal data, prompt injection, access control, gaps |

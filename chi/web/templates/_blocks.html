@@ -1,7 +1,9 @@
 {# Display blocks. Imported "with context" so macros can see inv, fact_map and ref_prefix. #}
 
 {% macro reflink(ref) -%}
-  {%- if ref.startswith("E") and inv is defined and inv -%}
+  {%- if ref.startswith("E") and static is defined and static -%}
+    <a class="ref" href="#ref-{{ ref }}">{{ ref }}</a>
+  {%- elif ref.startswith("E") and inv is defined and inv -%}
     <a class="ref" href="/investigations/{{ inv.id }}/evidence#{{ ref }}">{{ ref }}</a>
   {%- elif ref.startswith("F") and fact_map is defined and fact_map.get(ref) -%}
     <abbr class="ref" title="{{ fact_map[ref].statement }}">{{ ref }}</abbr>
@@ -83,7 +85,7 @@
     <div class="cards">
     {% for i in b["items"] %}
       <article class="card">
-        <h4><a href="/reference/doc/{{ i.key }}">{{ i.title }}</a></h4>
+        <h4><a href="{{ i.url if (static is defined and static) else '/reference/doc/' ~ i.key }}">{{ i.title }}</a></h4>
         <p class="sub">{{ i.source }}{% if i.note %} · {{ i.note }}{% endif %} · national</p>
         {% if i.svg %}{{ i.svg }}{% endif %}
         <p class="sub">{{ fmt(i.trend.first_value) }} ({{ i.trend.first_year }}) to {{ fmt(i.trend.last_value) }} ({{ i.trend.last_year }}): {{ i.trend.direction }} over {{ i.trend.points }} data points.</p>
@@ -129,7 +131,7 @@
     <p class="note">{{ b.note }}</p>
     {% if b["items"] %}
     <div class="scroll"><table class="grid"><thead><tr><th>Ref</th><th>Record</th><th>Source</th><th>Years</th></tr></thead><tbody>
-    {% for x in b["items"] %}<tr><td>{{ reflink(x.ref) }}</td><td><a href="/reference/doc/{{ x.key }}">{{ x.title }}</a></td><td>{{ x.source }}</td><td>{{ x.year }}{% if x.year_end and x.year_end != x.year %}–{{ x.year_end }}{% endif %}</td></tr>{% endfor %}
+    {% for x in b["items"] %}<tr><td>{{ reflink(x.ref) }}</td><td><a href="{{ x.url if (static is defined and static) else '/reference/doc/' ~ x.key }}">{{ x.title }}</a></td><td>{{ x.source }}</td><td>{{ x.year }}{% if x.year_end and x.year_end != x.year %}–{{ x.year_end }}{% endif %}</td></tr>{% endfor %}
     </tbody></table></div>{% endif %}
 
   {% elif b.type == "interventions" %}

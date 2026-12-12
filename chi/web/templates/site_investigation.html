@@ -1,0 +1,49 @@
+{% extends "site_base.html" %}
+{% from "_blocks.html" import block with context %}
+{% block title %}{{ title if not error else record.slug }} · Community Health Intelligence{% endblock %}
+{% block main %}
+{% if error %}
+<header class="page-head"><p class="eyebrow">Investigation</p><h1>{{ record.slug }}</h1></header>
+<div class="notice n-warn"><span class="n-icon" aria-hidden="true">!</span><span>{{ error }}</span></div>
+<p><a href="https://github.com/{{ repo }}/blob/main/investigations/{{ record.slug }}/investigation.yaml">Open the investigation file</a></p>
+{% else %}
+<article class="report">
+  <header class="page-head hero">
+    <p class="eyebrow">Investigation report · {{ place }}</p>
+    <h1>{{ title }} {% if record.example %}<span class="badge">Worked example</span>{% endif %}</h1>
+    <p class="lede">{{ investigation.reported_concern }}</p>
+    <p class="sub">Updated {{ record.generated }} · {{ record.model if record.model_ready else "No analytical model was available for this run: structured checks and retrieval only" }} · Population-level decision support, not medical advice.</p>
+    <p class="no-print">
+      <a class="btn primary" href="https://github.com/{{ repo }}/edit/main/investigations/{{ record.slug }}/investigation.yaml">Add what you know</a>
+      <button class="btn" onclick="window.print()">Print or save as PDF</button>
+    </p>
+  </header>
+  {% if record.example %}<div class="notice n-info"><span class="n-icon" aria-hidden="true">i</span><span>This is a worked example to show how the pipeline behaves. It describes no real community and contains no local data.</span></div>{% endif %}
+
+  <section class="panel">
+    <h2>Pipeline</h2>
+    <ol class="pipeline">
+      {% for s in statuses %}
+      <li class="step s-{{ s.status or 'none' }}">
+        <div class="step-n">{{ loop.index }}</div>
+        <div class="step-body">
+          <h3>{{ s.title }}</h3>
+          <p class="sub"><span class="status st-{{ s.status or 'none' }}">{{ STATUS_LABELS[s.status] }}</span>
+            {% if s.blocked_by %}<span>{{ s.blocked_by | join(" ") }}</span>{% endif %}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <nav class="panel toc no-print" aria-label="Report sections"><h2>Report</h2><ol>{% for s in sections %}<li><a href="#s{{ s.number }}">{{ s.title }}</a></li>{% endfor %}</ol></nav>
+  {% for s in sections %}
+  <section class="panel report-section" id="s{{ s.number }}">
+    <h2><span class="num-badge">{{ s.number }}</span> {{ s.title }}</h2>
+    {% for b in s.blocks %}{{ block(b) }}{% endfor %}
+    {% if s.empty_reason %}<p class="none">{{ s.empty_reason }}</p>{% endif %}
+  </section>
+  {% endfor %}
+</article>
+{% endif %}
+{% endblock %}

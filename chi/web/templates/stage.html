@@ -32,6 +32,8 @@
       {% endfor %}
     </ul>
     {% endif %}
+    <details class="adder" {% if loop.first and not facts %}open{% endif %}>
+    <summary>Add a statement</summary>
     <form class="add" method="post" action="/investigations/{{ inv.id }}/facts">
       <input type="hidden" name="section" value="{{ section }}"><input type="hidden" name="key" value="{{ key }}">
       <label class="wide">Statement <textarea name="statement" rows="2" required></textarea></label>
@@ -47,6 +49,7 @@
       <label>Source <select name="evidence_id"><option value="">None attached</option>{% for e in evidence %}<option value="{{ e.id }}">{{ e.ref }} · {{ e.title[:60] }}</option>{% endfor %}</select></label>
       <button class="btn" type="submit">Record</button>
     </form>
+    </details>
   </details>
   {% endfor %}
 </section>

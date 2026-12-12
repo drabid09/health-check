@@ -11,3 +11,6 @@ var/
 .env
 .claude/
 .DS_Store
+
+# built static site
+_site/

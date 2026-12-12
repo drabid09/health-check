@@ -8,8 +8,12 @@ Add a provider by subclassing Provider and registering it in get_provider().
 When no provider is configured the platform still runs: stages produce their
 structured checks and say plainly that no model analysis was generated.
 """
+import json
 import os
 import re
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 
 from ..config import settings
@@ -132,13 +136,108 @@ class AnthropicProvider(Provider):
         return parsed.model_dump(), meta
 
 
+class ClaudeCodeProvider(Provider):
+    """Claude through the Claude Code command-line tool, signed in with a Claude subscription. No API key.
+
+    Locally the tool uses its own sign-in (`claude`, then /login). In automation it reads a long-lived
+    token from CLAUDE_CODE_OAUTH_TOKEN, created once with `claude setup-token`.
+
+    The tool is an agent, so it is locked down for this use: every built-in tool is disabled, no MCP
+    servers, skills or settings are loaded, nothing is saved, and it runs in an empty directory. It can
+    only read the prompt and return text.
+    """
+    name = "claude_code"
+
+    def __init__(self, binary=None):
+        self.binary = binary or os.environ.get("CHI_CLAUDE_CODE_BIN", "claude")
+        self._ready = None
+
+    def _env(self):
+        # Start from a clean environment so a parent Claude Code session's settings are not inherited.
+        keep = ("HOME", "PATH", "USER", "LANG", "LC_ALL", "TMPDIR", "CLAUDE_CODE_OAUTH_TOKEN", "HTTPS_PROXY", "NO_PROXY",
+                "SSL_CERT_FILE", "NODE_EXTRA_CA_CERTS")
+        return {k: os.environ[k] for k in keep if os.environ.get(k)}
+
+    def available(self):
+        if self._ready is None:
+            self._ready = False
+            if shutil.which(self.binary):
+                if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+                    self._ready = True
+                else:
+                    try:
+                        out = subprocess.run([self.binary, "auth", "status"], capture_output=True, text=True, timeout=30, env=self._env())
+                        self._ready = bool(json.loads(out.stdout or "{}").get("loggedIn"))
+                    except Exception:
+                        self._ready = False
+        return self._ready
+
+    def describe(self):
+        return "Claude via Claude Code sign-in (%s, effort %s)" % (settings.claude_code_model, settings.llm_effort)
+
+    def generate(self, system, user, schema):
+        redactions = 0
+        if settings.llm_redact_identifiers:
+            user, redactions = redact(user)
+        cmd = [self.binary, "-p", "--output-format", "json", "--json-schema", json.dumps(schema.model_json_schema()),
+               "--system-prompt", system, "--tools", "", "--strict-mcp-config", "--setting-sources", "",
+               "--disable-slash-commands", "--no-session-persistence",
+               "--model", settings.claude_code_model, "--effort", settings.llm_effort]
+        with tempfile.TemporaryDirectory(prefix="chi-claude-") as empty:
+            try:
+                proc = subprocess.run(cmd, input=user, capture_output=True, text=True, cwd=empty, env=self._env(),
+                                      timeout=settings.claude_code_timeout)
+            except subprocess.TimeoutExpired as exc:
+                raise ProviderError("Claude Code did not answer within %d seconds." % settings.claude_code_timeout) from exc
+            except OSError as exc:
+                raise ProviderError("Could not run the Claude Code tool: %s" % exc) from exc
+        start, end = proc.stdout.find("{"), proc.stdout.rfind("}")
+        try:
+            result = json.loads(proc.stdout[start:end + 1])
+        except ValueError as exc:
+            raise ProviderError("Claude Code returned no readable result: %s" % (proc.stderr or proc.stdout)[:300]) from exc
+        if result.get("is_error"):
+            message = str(result.get("result") or result.get("terminal_reason") or "unknown error")
+            if "authenticate" in message.lower() or "login" in message.lower():
+                message += " Sign in with `claude` then /login, or set CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`."
+            raise ProviderError("Claude Code reported an error: %s" % message[:400])
+        data = result.get("structured_output")
+        if not isinstance(data, dict):
+            text = str(result.get("result") or "").strip()
+            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)      # tolerate a fenced JSON answer
+            try:
+                data = json.loads(text)
+            except ValueError as exc:
+                raise ProviderError("Claude Code did not return structured output.") from exc
+        try:
+            parsed = schema.model_validate(data)
+        except Exception as exc:
+            raise ProviderError("The model's output did not match the expected structure: %s" % str(exc)[:300]) from exc
+        models = list((result.get("modelUsage") or {}).keys())
+        usage = result.get("usage") or {}
+        return parsed.model_dump(), {
+            "provider": self.name, "model": ", ".join(models) or settings.claude_code_model, "redactions": redactions,
+            "input_tokens": usage.get("input_tokens"), "output_tokens": usage.get("output_tokens"),
+        }
+
+
 _provider = None
 
 
 def get_provider():
     global _provider
     if _provider is None:
-        _provider = AnthropicProvider() if settings.llm_provider == "anthropic" else Provider()
+        choice = settings.llm_provider
+        if choice == "auto":
+            # An API key if there is one; otherwise the Claude Code sign-in; otherwise structured checks only.
+            api, cli = AnthropicProvider(), ClaudeCodeProvider()
+            _provider = api if api.available() else (cli if cli.available() else Provider())
+        elif choice == "anthropic":
+            _provider = AnthropicProvider()
+        elif choice == "claude_code":
+            _provider = ClaudeCodeProvider()
+        else:
+            _provider = Provider()
     return _provider
 
 

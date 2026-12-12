@@ -176,12 +176,7 @@ def stage_page(request: Request, inv_id: int, stage_key: str):
     facts = engine.facts_for(db, inv.id, SECTION_OF[stage_key])
     evidence = db.query(Evidence).filter_by(investigation_id=inv.id).order_by(Evidence.id).all()
     blocks = render.stage_blocks(stage_key, run.output) if run is not None and run.status in ("complete", "partial") else []
-    for b in blocks:
-        if b["type"] == "national_context":
-            for item in b["items"]:
-                doc = ref_index.get(item["key"])
-                pts, _ = ref_index.plain_series(dict(doc["meta"], source=doc["source"], geo_level=doc["geo_level"])) if doc else (None, "")
-                item["svg"] = Markup(charts.line_chart(pts, item["title"], height=200)) if pts else ""
+    charts.attach_charts(blocks)
     reviews = db.query(Review).filter_by(investigation_id=inv.id, stage=stage_key).order_by(Review.id).all()
     out = page(request, "stage.html", stage=STAGES[stage_key], run=run, facts=facts, evidence=evidence, blocks=blocks,
                tally=render.finding_tally(run.output) if run is not None else {}, reviews=reviews, active=stage_key,

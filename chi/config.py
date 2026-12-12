@@ -31,7 +31,9 @@ class Settings:
     reference_dir: Path
     index_path: Path
     country: str
-    llm_provider: str          # "anthropic" | "none"
+    llm_provider: str          # "auto" | "anthropic" | "claude_code" | "none"
+    claude_code_model: str
+    claude_code_timeout: int
     llm_model: str
     llm_effort: str
     llm_max_tokens: int
@@ -50,7 +52,9 @@ def load_settings():
         reference_dir=Path(os.environ.get("CHI_REFERENCE_DIR", ROOT / "data" / "reference")),
         index_path=Path(os.environ.get("CHI_INDEX_PATH", var / "reference_index.sqlite")),
         country=os.environ.get("CHI_COUNTRY", "NPL"),
-        llm_provider=os.environ.get("CHI_LLM_PROVIDER", "anthropic").lower(),
+        llm_provider=os.environ.get("CHI_LLM_PROVIDER", "auto").lower(),
+        claude_code_model=os.environ.get("CHI_CLAUDE_CODE_MODEL", "opus"),
+        claude_code_timeout=int(os.environ.get("CHI_CLAUDE_CODE_TIMEOUT", "900")),
         llm_model=os.environ.get("CHI_LLM_MODEL", "claude-opus-5-5"),
         llm_effort=os.environ.get("CHI_LLM_EFFORT", "high"),
         llm_max_tokens=int(os.environ.get("CHI_LLM_MAX_TOKENS", "32000")),

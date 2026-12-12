@@ -12,14 +12,14 @@ Status of the ten development phases. "Done" means implemented and covered by te
 | 6 | Root cause analysis and holistic synthesis | Partly: root causes and interactions in stage 4; no diagrams |
 | 7 | Intervention curation and prevention intelligence | Done (stage 6); prevention is an approach tag, not a separate module |
 | 8 | Monitoring, evaluation and reporting | Done (stage 7, 21-section report) |
-| 9 | Advanced agent orchestration and integrations | Not started |
+| 9 | Advanced agent orchestration and integrations | Partly: GitHub automation (form intake, pipeline runs, Pages site) done; agents not started |
 | 10 | Security, testing, deployment, documentation | Partly: tests, CI, docs done; see security gaps below |
 
 ## Not verified
 
-- **The Claude integration has not been exercised against the live API.** It was written against
-  the SDK's documented interface and is tested with a stand-in provider. Run one stage with real
-  credentials before relying on it; large schemas (stage 6) are the most likely place for a fix.
+- **Generated analysis has not run against a live model.** Both routes (the Claude Code sign-in and
+  the Claude API) are tested with stand-ins only, because no credentials were available. Check the
+  first real run; large schemas (stage 6) are the most likely place for a fix.
 - The Dockerfile has not been built.
 
 ## Next

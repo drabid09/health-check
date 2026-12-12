@@ -1,0 +1,56 @@
+{% extends "site_base.html" %}
+{% block main %}
+<header class="page-head hero">
+  <p class="eyebrow">Public health decision support</p>
+  <h1>Understand the community. Validate the need. Then curate the intervention.</h1>
+  <p class="lede">Each investigation runs through seven stages on GitHub. A reported concern is treated as a claim to test, and intervention alternatives stay locked until the earlier analysis exists.</p>
+  <a class="btn primary" href="https://github.com/{{ repo }}/issues/new?template=investigation.yml">Start an investigation</a>
+</header>
+
+<section class="panel">
+  <h2>Investigations</h2>
+  {% if cards %}
+  <ul class="inv-list">
+    {% for c in cards %}
+    <li class="inv-card">
+      <h3><a href="{{ c.slug }}/index.html">{{ c.title }}</a> {% if c.example %}<span class="badge">Worked example</span>{% endif %}</h3>
+      {% if c.error %}
+        <p class="warn-text">{{ c.error }}</p>
+      {% else %}
+        <p>{{ c.concern }}</p>
+        <p class="sub"><span>{{ c.place }}</span>
+          <span class="pips" aria-label="Stage status">{% for s in c.statuses %}<span class="dot s-{{ s.status or 'none' }}" title="{{ s.title }}: {{ STATUS_LABELS[s.status] }}"></span>{% endfor %}</span>
+          <span>Verdict: {{ VERDICTS.get(c.verdict, "not assessed") }}</span>
+          <span>{{ "Generated analysis included" if c.model_ready else "Structured checks only" }}</span>
+          <span>Updated {{ c.generated }}</span></p>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="none">No investigations yet.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>How it runs</h2>
+  <ol class="steps3">
+    <li><strong>Open the form</strong>Describe the place, the concern as it was reported, and who reported it. GitHub creates the investigation file.</li>
+    <li><strong>GitHub runs the pipeline</strong>Seven stages, in order, against the reference corpus. Results are committed next to the file.</li>
+    <li><strong>The report is published here</strong>Add what you learn to the file and commit. The pipeline re-runs and this site updates.</li>
+  </ol>
+  <p class="hint" style="margin-top:14px">This site and its repository are public. Investigations must not contain names or anything else that identifies a person.</p>
+</section>
+
+<section class="panel">
+  <h2>Reference corpus</h2>
+  {% if corpus.total %}
+  <p>{{ "{:,}".format(corpus.total) }} documents for {{ corpus.manifest.get("country_name", "the configured country") }}, {{ corpus.year_min }}–{{ corpus.year_max }}, harvested {{ corpus.manifest.get("updated", "") }} from public sources. National and regional context, never a stand-in for local data.</p>
+  <div class="scroll"><table class="grid">
+    <thead><tr><th>Source</th><th>Type</th><th class="num">Documents</th><th>Years</th></tr></thead>
+    <tbody>{% for g in corpus.groups %}<tr><td>{{ g.label }}</td><td>{{ "Indicator series" if g.kind == "indicator" else "Published literature" }}</td><td class="num">{{ "{:,}".format(g.n) }}</td><td>{{ g.y0 }}–{{ g.y1 }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p><a href="https://github.com/{{ repo }}/tree/main/data/reference">Browse the corpus files</a></p>
+  {% endif %}
+</section>
+{% endblock %}

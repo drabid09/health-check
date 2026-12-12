@@ -1,0 +1,71 @@
+name: Start an investigation
+description: Report a public health concern in a specific community. GitHub creates the investigation, runs the pipeline and publishes the report.
+title: "Investigation: "
+labels: ["investigation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Record the concern in the reporter's own terms. It is treated as a claim to investigate, not as an established need.
+
+        **This repository and its site are public.** Do not enter names or anything else that identifies a person.
+  - type: textarea
+    id: concern
+    attributes:
+      label: Reported public health concern
+      placeholder: e.g. Few women in the ward attend antenatal check-ups at the health post
+    validations:
+      required: true
+  - type: input
+    id: reported_by
+    attributes:
+      label: Who reported or identified it?
+      placeholder: e.g. Municipal health section, from HMIS returns
+  - type: input
+    id: target_population
+    attributes:
+      label: Target population
+      placeholder: e.g. Pregnant women and mothers of children under two
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      value: Nepal
+  - type: input
+    id: province
+    attributes:
+      label: Province / state
+  - type: input
+    id: district
+    attributes:
+      label: District
+  - type: input
+    id: municipality
+    attributes:
+      label: Municipality
+  - type: input
+    id: community
+    attributes:
+      label: Ward or community
+  - type: textarea
+    id: objectives
+    attributes:
+      label: Research objectives
+      placeholder: What decision will this investigation inform?
+  - type: textarea
+    id: history
+    attributes:
+      label: Previous interventions tried here
+      description: One per line. Include failed and discontinued ones. Intervention alternatives stay locked until this is answered here or below.
+  - type: textarea
+    id: history_none
+    attributes:
+      label: If none are known, where did you look?
+      placeholder: e.g. Municipal annual reports 2016-2025 and the DoHS annual reports
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you submit
+      options:
+        - label: Nothing here identifies an individual person, and I understand it will be published.
+          required: true
