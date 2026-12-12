@@ -13,12 +13,12 @@ WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
 
 def test_every_workflow_is_valid_and_never_interpolates_untrusted_text_into_a_shell():
     assert {w.name for w in WORKFLOWS} == {"ask.yml", "ci.yml", "harvest-literature.yml", "investigations.yml", "refresh-reference-data.yml",
-                                           "resolve-gap.yml", "selfcheck.yml"}
+                                           "resolve-gap.yml", "selfcheck.yml", "watchdog.yml"}
     for w in WORKFLOWS:
         doc = yaml.safe_load(w.read_text())
         assert doc["jobs"], w.name
         for job in doc["jobs"].values():
-            assert "timeout-minutes" in job or job.get("uses") or w.name == "ci.yml" or set(job) >= {"needs"}, "%s: a job has no timeout" % w.name
+            assert "timeout-minutes" in job, "%s: a job has no timeout" % w.name
             for step in job.get("steps", []):
                 run = step.get("run") or ""
                 # issue titles and bodies are attacker-controlled text: they must reach scripts through env, never inline
@@ -26,16 +26,36 @@ def test_every_workflow_is_valid_and_never_interpolates_untrusted_text_into_a_sh
                 assert not re.search(r"\$\{\{\s*inputs\.", run), "%s: %s" % (w.name, step.get("name"))
 
 
+def test_no_run_is_cancelled_for_waiting_its_turn():
+    """GitHub cancels a waiting run when another joins its group unless the group says `queue: max`."""
+    for w in WORKFLOWS:
+        doc = yaml.safe_load(w.read_text())
+        groups = [doc.get("concurrency")] + [j.get("concurrency") for j in doc["jobs"].values()]
+        for c in [g for g in groups if g]:
+            assert c["cancel-in-progress"] is False, w.name
+            assert c.get("queue") == "max" or w.name == "watchdog.yml", "%s: a waiting run could be cancelled" % w.name
+    inv = yaml.safe_load((ROOT / ".github" / "workflows" / "investigations.yml").read_text())
+    assert inv["concurrency"]["group"] == "investigations"          # one at a time, so two runs never write the same results
+
+
+def test_workflows_install_pinned_versions_through_the_shared_setup():
+    action = yaml.safe_load((ROOT / ".github" / "actions" / "setup" / "action.yml").read_text())
+    text = json.dumps(action)
+    assert "-c constraints.txt" in text and ".github/claude-code-version" in text and "retry" in text
+    assert re.fullmatch(r"\d+\.\d+\.\d+", (ROOT / ".github" / "claude-code-version").read_text().strip())
+    pins = [l for l in (ROOT / "constraints.txt").read_text().splitlines() if l and not l.startswith("#")]
+    assert all("==" in l for l in pins) and {"pydantic", "fastapi", "sqlalchemy", "pyyaml", "pytest"} <= {l.split("==")[0] for l in pins}
+    for w in WORKFLOWS:
+        raw = w.read_text()
+        assert "npm install -g @anthropic-ai/claude-code\n" not in raw and "pip install ." not in raw, "%s installs an unpinned version" % w.name
+        assert "git push" not in raw, "%s pushes without the shared script" % w.name
+
+
 def test_issue_triggered_workflows_only_act_for_people_with_repository_access():
     for name in ("ask.yml", "investigations.yml"):
         doc = yaml.safe_load((ROOT / ".github" / "workflows" / name).read_text())
         job = next(iter(doc["jobs"].values()))
         assert "author_association" in job["if"] and "COLLABORATOR" in job["if"], name
-
-
-def test_a_queued_investigation_cannot_be_cancelled_by_a_later_push():
-    doc = yaml.safe_load((ROOT / ".github" / "workflows" / "investigations.yml").read_text())
-    assert "github.event.issue.number" in doc["concurrency"]["group"] and doc["concurrency"]["cancel-in-progress"] is False
 
 
 def test_an_outage_does_not_shrink_the_indicator_data(tmp_path):
@@ -147,3 +167,4 @@ def test_no_matching_indicator_adds_nothing(monkeypatch, tmp_path):
 def test_a_gap_task_stays_open_when_people_are_still_needed():
     text = (ROOT / ".github" / "workflows" / "resolve-gap.yml").read_text()
     assert '[ "$FOUND" = "true" ] && [ "$NEEDS_PEOPLE" != "true" ]' in text and "--add-label needs-human" in text
+    assert "--add-label search-pending" in text                    # a source that was down is searched again, not handed to a person

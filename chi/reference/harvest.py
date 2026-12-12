@@ -20,6 +20,7 @@ import concurrent.futures
 import datetime as dt
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -118,34 +119,62 @@ def get_json(url, params=None, retries=5, timeout=120):
 
 
 def write_jsonl(path, rows):
+    """Write the whole file or none of it, so a run stopped part-way never leaves half a file behind."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as fh:
+    tmp = path.with_name(path.name + ".tmp")
+    with tmp.open("w", encoding="utf-8") as fh:
         for row in rows:
             fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+    os.replace(str(tmp), str(path))
+
+
+def read_jsonl(path):
+    out = []
+    if path.exists():
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            if line.strip():
+                try:
+                    out.append(json.loads(line))
+                except ValueError:
+                    pass
+    return out
 
 
 PERMANENT = ("no data returned", "all values null for this country", "no rows for this country")
 
 
 def keep_previous(path, rows, missing, order):
-    """An outage at the source must not shrink the corpus. A series that failed for a transient reason keeps the
-    copy already on disk, and the manifest says so."""
+    """A refresh must not shrink the corpus. Two kinds of series keep the copy already on disk:
+    one whose request failed for a transient reason (the manifest says so), and one that is not on the
+    standard list at all, because the gap search added it for a question."""
     if not path.exists():
         return rows, missing
     have = {r["code"] for r in rows}
     transient = {m["code"] for m in missing if m["reason"] not in PERMANENT}
-    kept = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            old = json.loads(line)
-            if old["code"] in transient and old["code"] not in have:
-                kept.append(old)
-    kept_codes = {k["code"]: k.get("retrieved", "earlier") for k in kept}
+    listed = set(order)
+    kept = [old for old in read_jsonl(path)
+            if old.get("code") not in have and (old.get("code") in transient or old.get("code") not in listed)]
+    seen, unique = set(), []
+    for old in kept:                                    # a code held twice on disk is kept once
+        if old["code"] not in seen:
+            seen.add(old["code"])
+            unique.append(old)
+    kept_codes = {k["code"]: k.get("retrieved", "earlier") for k in unique}
     for m in missing:
         if m["code"] in kept_codes:
             m["reason"] = "not refreshed this run (%s); kept the copy retrieved %s" % (m["reason"][:80], kept_codes[m["code"]])
     position = {code: i for i, code in enumerate(order)}
-    return sorted(rows + kept, key=lambda r: position.get(r["code"], 10 ** 6)), missing
+    return sorted(rows + unique, key=lambda r: position.get(r["code"], 10 ** 6)), missing
+
+
+def not_smaller(path, rows, label, log, floor=0.8):
+    """For sources fetched as one block (DHS): if the new copy has lost a fifth or more of its series, the source
+    answered partially. Keep what is on disk and say so."""
+    old = read_jsonl(path)
+    if old and len(rows) < len(old) * floor:
+        log("  %s: the source returned %d series where %d are on file; kept the copy on file" % (label, len(rows), len(old)))
+        return old, True
+    return rows, False
 
 
 def year_span(rows):
@@ -399,7 +428,18 @@ def main(argv=None):
         manifest.setdefault("sources", {})[source] = entry
         manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
 
-    if "worldbank" in todo:
+    skipped = []
+
+    def attempt(source, fn):
+        """One source at a time: a source that is down is skipped with what is on file left as it was."""
+        try:
+            fn()
+        except Exception as exc:
+            skipped.append(source)
+            log("  %s: not refreshed this run (%s). What is on file is unchanged." % (source, str(exc)[:200]))
+            print("::warning::%s %s was not refreshed this run: %s" % (args.iso3, source, str(exc)[:160]))
+
+    def worldbank():
         log("World Bank")
         rows, missing = harvest_worldbank(args.iso3, args.start, end, today, log)
         rows, missing = keep_previous(out / "indicators" / "worldbank.jsonl", rows, missing, WORLD_BANK)
@@ -407,7 +447,8 @@ def main(argv=None):
         record("worldbank", {"retrieved": today, "series": len(rows), "years": year_span(rows),
                              "requested_but_unavailable": missing, "licence": LICENCES["worldbank"],
                              "api": "https://api.worldbank.org/v2/"})
-    if "who_gho" in todo:
+
+    def who_gho():
         log("WHO GHO")
         rows, missing = harvest_gho(args.iso3, args.start, today, log)
         rows, missing = keep_previous(out / "indicators" / "who_gho.jsonl", rows, missing, WHO_GHO)
@@ -415,15 +456,22 @@ def main(argv=None):
         record("who_gho", {"retrieved": today, "series": len(rows), "years": year_span(rows),
                            "requested_but_unavailable": missing, "licence": LICENCES["who_gho"],
                            "api": "https://ghoapi.azureedge.net/api/"})
-    if "dhs" in todo:
+
+    def dhs():
         log("DHS")
         nat, sub, missing = harvest_dhs(args.iso3, args.dhs, today, log, args.dhs_all_subnational)
+        nat, kept_nat = not_smaller(out / "indicators" / "dhs_national.jsonl", nat, "dhs national", log)
+        sub, kept_sub = not_smaller(out / "indicators" / "dhs_subnational.jsonl", sub, "dhs subnational", log)
         write_jsonl(out / "indicators" / "dhs_national.jsonl", nat)
         write_jsonl(out / "indicators" / "dhs_subnational.jsonl", sub)
         record("dhs", {"retrieved": today, "series": len(nat), "subnational_series": len(sub),
                        "years": year_span(nat), "surveys": sorted({o["survey"] for r in nat for o in r["observations"] if o.get("survey")}),
-                       "requested_but_unavailable": missing, "licence": LICENCES["dhs"],
+                       "requested_but_unavailable": missing, "kept_copy_on_file": kept_nat or kept_sub, "licence": LICENCES["dhs"],
                        "api": "https://api.dhsprogram.com/rest/dhs/"})
+
+    for source, fn in (("worldbank", worldbank), ("who_gho", who_gho), ("dhs", dhs)):
+        if source in todo:
+            attempt(source, fn)
     if "europepmc" in todo:
         log("Europe PMC")
         by_year, query, failed = harvest_europepmc(args.name, args.lit_start, end, today, log)
@@ -443,8 +491,9 @@ def main(argv=None):
             "abstract_withheld_not_openly_licensed": sum(1 for r in every if r["abstract_withheld"]),
             "licence": LICENCES["europepmc"], "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/",
         })
-    log("done: %s" % manifest_path)
+    log("done: %s%s" % (manifest_path, (" (not refreshed: %s)" % ", ".join(skipped)) if skipped else ""))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

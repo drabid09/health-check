@@ -1,0 +1,6 @@
+#!/bin/sh
+# Run the tests before anything is pushed, so a failing commit never reaches GitHub.
+# Enable once per clone:  git config core.hooksPath scripts/hooks
+root="$(git rev-parse --show-toplevel)"
+if [ -x "$root/.venv/bin/python" ]; then py="$root/.venv/bin/python"; else py="python3"; fi
+cd "$root" && "$py" -m pytest -q -x || { echo "Tests failed: nothing was pushed." >&2; exit 1; }

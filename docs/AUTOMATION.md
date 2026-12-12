@@ -179,23 +179,47 @@ python -m chi.site build --out _site
 
 ## Keeping the automation healthy
 
-| Workflow | When it runs | What it does | If it fails |
+The rule the workflows follow: **a run goes red only for a defect a person has to fix.** Anything that
+passes by itself is retried, and anything that cannot be done now is deferred and picked up later.
+
+| Workflow | When it runs | What it does | When something is in the way |
 |---|---|---|---|
-| `tests` | every push | runs the test suite, including checks on the workflow files themselves | the push shows a red mark |
-| `investigations` | a change to an investigation, the pipeline or a manifest; the investigation form; on demand | runs the pipeline, commits results, deploys the site | structured checks are still published; a warning appears on the run if Claude could not be reached |
-| `ask` | a `question` issue from someone with repository access | retrieves, answers, comments, records the answer | the issue gets a comment saying it failed, so the page stops waiting |
-| `resolve gap` | started by `ask` when part of an answer was missing | plans a search, adds PubMed records (for the primary country and worldwide reviews) and matching WHO indicators, re-answers, closes the task | the task stays open with a `needs-human` label and says what was tried |
-| `harvest literature` | daily | continues unfinished literature harvests, commits, rebuilds the site | one source failing does not lose the other's progress |
-| `refresh reference data` | quarterly | re-harvests indicator series for all six countries, commits them and rebuilds the site | a source outage keeps the previous copy of each series |
-| `self-check` | weekly, and on demand | tests the Claude token, the site, every workflow's last run, the investigations and the harvests | opens an "Automation check failed" issue with the report |
+| `tests` | every push | runs the test suite, including checks on the workflow files themselves | a failing test is a real defect: the push shows a red mark |
+| `investigations` | a change to an investigation, the pipeline or a manifest; the investigation form; on demand | runs the pipeline, commits results, deploys the site | runs wait in a queue, one at a time. If Claude cannot be reached, structured checks are published and the analysis is run again later |
+| `ask` | a `question` issue from someone with repository access; on demand for one issue | retrieves, answers, comments, records the answer | if Claude cannot be reached the answer is given from the data alone, labelled `answer-pending`, and written again when Claude is back |
+| `resolve gap` | started by `ask` when part of an answer was missing | plans a search, adds PubMed records (for the primary country and worldwide reviews) and matching WHO indicators, re-answers, closes the task | a source that is down: the task is labelled `search-pending` and searched again. Nothing at any source: `needs-human` |
+| `harvest literature` | daily | continues unfinished literature harvests, commits, rebuilds the site | a source that is down is skipped with a warning; progress is saved after every year |
+| `refresh reference data` | monthly | re-harvests indicator series for all six countries, commits them and rebuilds the site | a source or a series that fails keeps the copy on file |
+| `watchdog` | twice an hour | runs a failed or cancelled run once more; answers `answer-pending` questions again; repeats `search-pending` searches; re-runs investigations whose analysis failed; rebuilds the site if it fell behind | never fails; what it cannot do now it tries on the next round |
+| `self-check` | weekly, on demand, and early when answers stay owed | tests the Claude token, the site, every workflow's last run, the investigations and the harvests; tries the newest Claude tool and adopts it if it works | opens one issue, "Automation needs attention", and closes it when everything passes again |
+
+What makes this hold:
+
+- **Nothing is cancelled for waiting.** Every workflow that takes turns uses `queue: max`, so a run
+  waits for the one ahead of it. (GitHub otherwise cancels a waiting run when another arrives.)
+- **Pushes cannot collide.** Every workflow commits through `scripts/ci/push.sh`, which rebases onto
+  whatever landed first and tries again. Literature files merge as a union, so two runs adding
+  records to the same file both keep theirs.
+- **Versions are pinned.** Python packages install from `constraints.txt` and the Claude tool from
+  `.github/claude-code-version`. A new release cannot break a run by appearing. The weekly check
+  moves the Claude tool forward only after the new version has answered with the real token.
+- **Short blips are retried on the spot**: installs, calls to GitHub, a model call that timed out or
+  met an overloaded service, the Pages deployment.
+- **Longer outages are deferred, not failed.** The labels are the queue: `answer-pending` and
+  `search-pending` are the watchdog's list; `needs-human` is a person's.
+- **Files are written whole or not at all**, so a harvest stopped half-way leaves nothing broken.
+- **Tests run before every push** from a clone that has run `git config core.hooksPath scripts/hooks`.
 
 Open issues labelled `needs-human` are the automation's to-do list for people: things it looked for
 and could not find at any source it can reach, usually because they need local measurement, local
-records or asking the community.
+records or asking the community. After three days of trying something by itself, the watchdog also
+hands it over with this label.
 
-Things that need a person, about once a year or when the self-check says so:
+Things that need a person, about once a year or when the "Automation needs attention" issue says so:
 
 - **The Claude token expires after a year.** Run `python3 scripts/setup_claude_token.py` again.
+- **Claude's usage limit.** Answers asked while the plan's limit is reached are given from the data
+  and written properly once the limit resets. Nothing to do, but a very busy day means a wait.
 - **GitHub pauses scheduled workflows after 60 days without repository activity.** Any commit, or
   pressing "Enable workflow" on the Actions page, resumes them.
 

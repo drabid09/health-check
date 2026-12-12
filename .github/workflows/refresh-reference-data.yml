@@ -1,29 +1,37 @@
 name: refresh reference data
 # Re-harvests the indicator series for every country in the corpus, commits the result to main and rebuilds
-# the site. A series that a source fails to return keeps its previous copy, so an outage cannot remove data.
+# the site. A series, or a whole source, that fails to answer keeps its previous copy, so an outage cannot
+# remove data or fail the run; the next monthly run picks it up.
 # (Literature is added daily by the "harvest literature" workflow.)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 3 1 */3 *"   # quarterly
+    - cron: "0 5 1 * *"   # monthly
 permissions:
   contents: write
   actions: write
 concurrency:
   group: refresh-reference-data
   cancel-in-progress: false
+  queue: max
 jobs:
   harvest:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Nepal (World Bank, WHO, every DHS indicator with regional breakdowns)
+        timeout-minutes: 70
+        continue-on-error: true
         run: python -m chi.reference.harvest --iso3 NPL --dhs NP --name Nepal --only worldbank who_gho dhs --dhs-all-subnational
       - name: Comparison countries (World Bank, WHO)
+        timeout-minutes: 70
+        continue-on-error: true
         run: |
           python -m chi.reference.harvest --iso3 IND --dhs IA --name India --only worldbank who_gho
           python -m chi.reference.harvest --iso3 BGD --dhs BD --name Bangladesh --only worldbank who_gho
@@ -32,20 +40,11 @@ jobs:
           python -m chi.reference.harvest --iso3 GBR --dhs GB --name "United Kingdom" --only worldbank who_gho
       - name: Commit the refreshed series
         id: commit
-        run: |
-          if [ -z "$(git status --porcelain data/reference)" ]; then echo "No changes"; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/reference
-          git commit -m "Refresh indicator series $(date -u +%Y-%m-%d)"
-          for attempt in 1 2 3 4; do
-            if git pull --rebase origin main && git push origin HEAD:main; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-            git rebase --abort 2>/dev/null || true
-            sleep $((attempt * 10))
-          done
-          echo "::error::Could not push the refreshed series"; exit 1
+        run: scripts/ci/push.sh "Refresh indicator series $(date -u +%Y-%m-%d)" data/reference
       - name: Rebuild the site
         if: steps.commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run investigations.yml --repo "$GITHUB_REPOSITORY"
+        run: |
+          source scripts/ci/lib.sh
+          retry 4 gh workflow run investigations.yml --repo "$GITHUB_REPOSITORY" || echo "::warning::The site rebuild could not be started; the watchdog starts it."

@@ -1,0 +1,49 @@
+name: Set up the platform
+description: Python, the platform at pinned dependency versions, the search-index cache and, when asked, the Claude tool.
+inputs:
+  python-version:
+    description: Python version
+    default: "3.12"
+  dev:
+    description: "'true' to install the test dependencies as well"
+    default: "false"
+  index-cache:
+    description: "'true' to reuse the search index when the data has not changed"
+    default: "false"
+  claude:
+    description: "'true' to install the Claude tool (pass whether the token secret is set)"
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+        cache: pip
+        cache-dependency-path: |
+          pyproject.toml
+          constraints.txt
+    - name: Install the platform
+      shell: bash
+      env:
+        DEV: ${{ inputs.dev }}
+      run: |
+        source scripts/ci/lib.sh
+        if [ "$DEV" = "true" ]; then retry 4 pip install -q -c constraints.txt -e ".[dev]"; else retry 4 pip install -q -c constraints.txt .; fi
+    - name: Reuse the search index if the data has not changed
+      if: inputs.index-cache == 'true'
+      uses: actions/cache@v4
+      with:
+        path: var/reference_index.sqlite
+        key: reference-index-${{ hashFiles('data/reference/**/manifest.json', 'data/reference/**/_state.json', 'chi/reference/index.py') }}
+    - name: Install the Claude tool
+      if: inputs.claude == 'true'
+      shell: bash
+      run: |
+        source scripts/ci/lib.sh
+        # The version is pinned to one known to work; the weekly self-check adopts a newer one once it has proved itself.
+        version="$(tr -d ' \n' < .github/claude-code-version)"
+        retry 4 npm install -g --silent "@anthropic-ai/claude-code@$version" \
+          || retry 2 npm install -g --silent @anthropic-ai/claude-code \
+          || echo "::warning::The Claude tool could not be installed. This run continues without generated analysis and is retried automatically."
+        claude --version || true

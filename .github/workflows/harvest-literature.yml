@@ -2,7 +2,8 @@ name: harvest literature
 # Grows the reference corpus a little every day until every planned set is complete, then does nothing.
 #   PubMed   no daily cap; resumes any country that is unfinished
 #   OpenAlex roughly 13,000 records a day without a key (set an OPENALEX_API_KEY secret for ten times that)
-# New data is committed to main and the site is rebuilt.
+# New data is committed to main and the site is rebuilt. A source that is down today is skipped with a
+# warning; progress is saved after every year, so tomorrow's run continues from the same point.
 on:
   schedule:
     - cron: "30 1 * * *"
@@ -15,39 +16,45 @@ permissions:
 concurrency:
   group: harvest-literature
   cancel-in-progress: false
+  queue: max
 
 jobs:
   harvest:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Each source has its own time limit, well inside the job's, so the commit step below always runs.
       - name: PubMed
+        id: pubmed
         continue-on-error: true
+        timeout-minutes: 140
         run: python -m chi.reference.pubmed --plan
       - name: OpenAlex
+        id: openalex
         continue-on-error: true
+        timeout-minutes: 140
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python -m chi.reference.openalex --plan
+      - name: Say which source was skipped
+        if: steps.pubmed.outcome != 'success' || steps.openalex.outcome != 'success'
+        env:
+          PUBMED: ${{ steps.pubmed.outcome }}
+          OPENALEX: ${{ steps.openalex.outcome }}
+        run: echo "::warning::A source did not finish today (PubMed $PUBMED, OpenAlex $OPENALEX). Progress is saved; tomorrow's run continues."
       - name: Commit new records
         id: commit
-        run: |
-          if [ -z "$(git status --porcelain data/reference)" ]; then echo "Nothing new"; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/reference
-          git commit -m "Add harvested literature records"
-          for attempt in 1 2 3 4; do
-            if git pull --rebase origin main && git push origin HEAD:main; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-            sleep $((attempt * 10))
-          done
-          echo "::error::Could not push the harvested records"; exit 1
+        run: scripts/ci/push.sh "Add harvested literature records" data/reference
       - name: Rebuild the site
         if: steps.commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run investigations.yml --repo "$GITHUB_REPOSITORY"
+        run: |
+          source scripts/ci/lib.sh
+          retry 4 gh workflow run investigations.yml --repo "$GITHUB_REPOSITORY" || echo "::warning::The site rebuild could not be started; the watchdog starts it."

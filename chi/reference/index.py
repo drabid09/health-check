@@ -199,10 +199,17 @@ def country_names(reference_dir=None):
 
 
 def _lines(path):
-    with path.open(encoding="utf-8") as fh:
+    """Records in a JSON-lines file. A line that cannot be read (a write cut short) is skipped, not fatal:
+    the harvest that owns the file rewrites it on its next run."""
+    with path.open(encoding="utf-8", errors="replace") as fh:
         for line in fh:
             if line.strip():
-                yield json.loads(line)
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(rec, dict):
+                    yield rec
 
 
 def iter_corpus(country_dir, primary=True, seen=None):

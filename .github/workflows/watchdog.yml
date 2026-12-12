@@ -1,0 +1,38 @@
+name: watchdog
+# Keeps the automation moving without a person. Twice an hour it:
+#   - runs again, once, any run that failed or was cancelled in the last day
+#   - answers again the questions still owed a written answer (label "answer-pending"), for example after
+#     Claude's usage limit was reached or the service was down
+#   - runs again the searches that could not reach a source (label "search-pending"), and any search that
+#     never started
+#   - re-runs investigations whose generated analysis failed, and rebuilds the site if it has fallen behind
+# It never fails itself: anything it cannot do now it tries again next time. What it could not fix after
+# three days is handed to a person with the "needs-human" label.
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 50
+      - name: Look for anything that is stuck, and move it on
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python3 -m chi.watchdog | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::The watchdog could not finish this round; it runs again in half an hour."

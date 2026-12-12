@@ -25,7 +25,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from .openalex import allocate
+from .openalex import allocate, jsonl, write_atomic
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 TOOL = "community-health-intelligence"
@@ -86,7 +86,10 @@ def distinct_pmids(folder):
         with path.open(encoding="utf-8") as fh:
             for line in fh:
                 if line.strip():
-                    seen.add(json.loads(line)["pmid"])
+                    try:
+                        seen.add(json.loads(line)["pmid"])
+                    except (ValueError, KeyError, TypeError):
+                        pass                                  # a line cut short by a stopped run
     return seen
 
 
@@ -116,11 +119,10 @@ def top_up(iso3, name, cap, folder, state, today, log):
                         seen.add(rec["pmid"])
             if rows:
                 with (folder / ("%s.jsonl" % year)).open("a", encoding="utf-8") as fh:
-                    for row in rows:
-                        fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+                    fh.write(jsonl(rows))                 # one write, so a stopped run cannot leave half a record
                 state["years"][year] = state["years"].get(year, 0) + len(rows)
                 added += len(rows)
-            (folder / "_state.json").write_text(json.dumps(state, sort_keys=True))
+            write_atomic(folder / "_state.json", json.dumps(state, sort_keys=True))
         log("  %s: topped up by %d to %d distinct records" % (iso3, added, len(seen)))
         if not added:
             break
@@ -192,7 +194,7 @@ def harvest_country(iso3, name, cap, out_root, log):
             subset = cap is not None and count(term(name, public_health=True)) >= cap
             counts = {y: count(term(name, y, subset)) for y in range(1990, this_year + 1)}
             state.update({"available": total, "public_health_subset": subset, "plan": {str(y): n for y, n in allocate(counts, cap, 9999).items()}})
-            state_path.write_text(json.dumps(state, sort_keys=True))
+            write_atomic(state_path, json.dumps(state, sort_keys=True))
             log("  %s: %d at source; taking %d%s" % (iso3, total, sum(state["plan"].values()), " from the public-health subset" if subset else ""))
         for year in sorted(state["plan"], reverse=True):
             if year in state["years"]:
@@ -205,14 +207,12 @@ def harvest_country(iso3, name, cap, out_root, log):
                     if rec["title"]:
                         rec.update({"year": int(year), "country": iso3, "retrieved": today})
                         rows.append(rec)
-            with (folder / ("%s.jsonl" % year)).open("w", encoding="utf-8") as fh:
-                for row in rows:
-                    fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+            write_atomic(folder / ("%s.jsonl" % year), jsonl(rows))
             state["years"][year] = len(rows)
-            state_path.write_text(json.dumps(state, sort_keys=True))
+            write_atomic(state_path, json.dumps(state, sort_keys=True))
             log("  %s %s: %d (total %d)" % (iso3, year, len(rows), sum(state["years"].values())))
         state["done"] = True
-        state_path.write_text(json.dumps(state, sort_keys=True))
+        write_atomic(state_path, json.dumps(state, sort_keys=True))
     distinct = top_up(iso3, name, cap, folder, state, today, log) if cap else len(distinct_pmids(folder))
     path = Path(out_root) / iso3 / "manifest.json"
     manifest = json.loads(path.read_text()) if path.exists() else {}
@@ -230,7 +230,7 @@ def harvest_country(iso3, name, cap, out_root, log):
         "licence": "Bibliographic records from PubMed (NLM). Abstract text is not stored; it is read from PubMed when needed.",
         "api": EUTILS,
     }
-    path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    write_atomic(path, json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     return distinct
 
 

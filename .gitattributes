@@ -1,0 +1,3 @@
+# Literature files are append-only lists, one record per line. When two automation runs add records to the
+# same file at the same time, keep the lines from both instead of stopping on a conflict.
+data/reference/*/literature*/*.jsonl merge=union

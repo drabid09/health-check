@@ -381,6 +381,14 @@
           S.history[S.history.length - 1].a = gist(b).slice(0, 400);
         }).catch(function () { note.className = "notice n-info"; note.textContent = "The search for the missing part is still running or found nothing new. Task #" + a.gap_issue + " records the outcome; anything only people can supply stays listed there."; });
       }
+      else if (a.retry || a.failed) {
+        var owed = el("div", { class: "pending gap", role: "status" }, [el("span", { class: "mini-orb" }), el("span", { text: "Claude could not be reached just now. I keep trying in the background, and this answer updates itself when the written answer arrives." })]);
+        turn.appendChild(owed);
+        waitForAnswer(number, null, a.revision || 1, 3600).then(function (b) {
+          owed.remove(); var fresh = renderAnswer(b); box.replaceWith(fresh); box = fresh;
+          S.history[S.history.length - 1].a = gist(b).slice(0, 400);
+        }).catch(function () { owed.className = "notice n-info"; owed.textContent = "Still trying. The written answer will be in History when it arrives; nothing here needs you."; });
+      }
       followUps(q, a, turn);
     }).catch(fail);
   }

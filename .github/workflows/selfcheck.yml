@@ -1,7 +1,11 @@
 name: self-check
 # Once a week (and on demand) checks that the automation is healthy: the Claude token still works, the
 # site is being served and matches the repository, every workflow's last run passed, and the data
-# harvests are complete or progressing. If anything is wrong it opens an issue saying what.
+# harvests are complete or progressing.
+#
+# If something needs a person it opens one issue, "Automation needs attention", saying what and how to fix
+# it, and closes that issue by itself once everything passes again. The issue is the alarm: this run only
+# fails if it could not check or could not report.
 on:
   schedule:
     - cron: "0 2 * * 1"
@@ -12,27 +16,29 @@ permissions:
   issues: write
   actions: read
 
+concurrency:
+  group: self-check
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-          cache: pip
-      - run: pip install .
-      - name: Install the Claude tool if a token is configured
-        env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        run: if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g @anthropic-ai/claude-code; fi
+          ref: main
+      - uses: ./.github/actions/setup
+        with:
+          claude: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
       - name: Last run of each workflow
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           : > workflow-status.txt
-          for wf in ci.yml investigations.yml ask.yml resolve-gap.yml harvest-literature.yml refresh-reference-data.yml; do
+          for wf in ci.yml investigations.yml ask.yml resolve-gap.yml harvest-literature.yml refresh-reference-data.yml watchdog.yml; do
             line="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$wf" --status completed --limit 10 --json conclusion,createdAt,url --jq '[.[] | select(.conclusion != "skipped" and .conclusion != "cancelled")][0] | "\(.conclusion) \(.createdAt) \(.url)"' 2>/dev/null || true)"
             echo "$wf ${line:-never-run}" >> workflow-status.txt
           done
@@ -44,15 +50,59 @@ jobs:
           CHI_CLAUDE_CODE_MODEL: haiku
           CHI_LLM_EFFORT: low
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-        run: python -m chi.selfcheck --workflows workflow-status.txt --report report.md | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Open an issue if something is wrong
-        if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          [ -f report.md ] || echo "The self-check itself could not run. See $RUN_URL" > report.md
+          set -o pipefail
+          status=0
+          python -m chi.selfcheck --workflows workflow-status.txt --report report.md | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
+          # 0 = healthy, 1 = something needs a person (reported below), anything else = the check itself broke
+          if [ "$status" = 0 ]; then echo "healthy=true" >> "$GITHUB_OUTPUT"
+          elif [ "$status" = 1 ] && [ -s report.md ]; then echo "healthy=false" >> "$GITHUB_OUTPUT"
+          else exit "$status"; fi
+      - name: Open or update the issue when something needs a person
+        if: steps.check.outputs.healthy == 'false'
+        run: |
+          source scripts/ci/lib.sh
           printf '\n\nRun: %s\n' "$RUN_URL" >> report.md
-          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "Automation check failed"' --json number --jq '.[0].number')"
-          if [ -n "$existing" ]; then gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body-file report.md
-          else gh issue create --repo "$GITHUB_REPOSITORY" --title "Automation check failed" --body-file report.md; fi
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "Automation needs attention"' --json number --jq '.[0].number')"
+          if [ -n "$existing" ]; then retry 4 gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body-file report.md
+          else retry 4 gh issue create --repo "$GITHUB_REPOSITORY" --title "Automation needs attention" --body-file report.md; fi
+          echo "::warning::Something needs a person. See the issue \"Automation needs attention\"."
+      - name: Close the issue once everything passes again
+        if: steps.check.outputs.healthy == 'true'
+        run: |
+          for n in $(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "Automation needs attention"' --json number --jq '.[].number' 2>/dev/null); do
+            gh issue close "$n" --repo "$GITHUB_REPOSITORY" --reason completed --comment "Everything passes again. Run: $RUN_URL" || true
+          done
+
+  # The Claude tool is pinned to a version known to work. This tries the newest one against the real token
+  # and adopts it only if it answers, so the pin never grows stale and a bad release never reaches a run.
+  claude-tool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: ./.github/actions/setup
+      - name: Try the newest Claude tool and adopt it if it works
+        continue-on-error: true
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CHI_CLAUDE_CODE_MODEL: haiku
+          CHI_LLM_EFFORT: low
+        run: |
+          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "No Claude token is set; nothing to try."; exit 0; }
+          source scripts/ci/lib.sh
+          pinned="$(tr -d ' \n' < .github/claude-code-version)"
+          newest="$(npm view @anthropic-ai/claude-code version 2>/dev/null || true)"
+          if [ -z "$newest" ] || [ "$newest" = "$pinned" ]; then echo "Pinned version $pinned is the newest."; exit 0; fi
+          retry 3 npm install -g --silent "@anthropic-ai/claude-code@$newest" || { echo "Could not install $newest; staying on $pinned."; exit 0; }
+          if python -m chi.selfcheck --token-only; then
+            printf '%s\n' "$newest" > .github/claude-code-version
+            scripts/ci/push.sh "Adopt Claude tool $newest after it passed the weekly check" .github/claude-code-version
+            echo "Adopted $newest (was $pinned)." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Claude tool $newest did not pass the check; staying on $pinned."
+          fi

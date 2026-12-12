@@ -3,6 +3,8 @@ name: resolve gap
 # It plans a search, looks in PubMed and the WHO Global Health Observatory, adds what it finds to the
 # repository, answers the question again, and closes the task. If the sources it can reach have nothing, or
 # part of what is missing can only come from people, the task stays open with a "needs-human" label.
+# If a source could not be reached at all, the task is labelled "search-pending" and the watchdog runs the
+# search again later.
 on:
   workflow_dispatch:
     inputs:
@@ -21,6 +23,7 @@ permissions:
 concurrency:
   group: resolve-gap-${{ inputs.question_issue }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   resolve:
@@ -30,19 +33,14 @@ jobs:
       QUESTION_ISSUE: ${{ inputs.question_issue }}
       GAP_ISSUE: ${{ inputs.gap_issue }}
       GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: ./.github/actions/setup
         with:
-          python-version: "3.12"
-          cache: pip
-      - run: pip install .
-      - name: Install the Claude tool if a token is configured
-        env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        run: if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g @anthropic-ai/claude-code; fi
+          claude: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
       - name: Look for the missing data
         id: gaps
         env:
@@ -50,17 +48,14 @@ jobs:
           CHI_CLAUDE_CODE_MODEL: haiku
           CHI_LLM_EFFORT: low
           SUMMARY_FILE: ${{ runner.temp }}/gap-summary.md
-        run: python -m chi.gaps resolve | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          python -m chi.gaps resolve | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit what was found
         if: steps.gaps.outputs.found == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/reference
-          git commit -m "Add data found for question #$QUESTION_ISSUE" || exit 0
-          for attempt in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((attempt * 5)); done
-          echo "::error::Could not push the new data"; exit 1
+        run: scripts/ci/push.sh "Add data found for question #$QUESTION_ISSUE" data/reference
       - name: Answer the question again with the new data
+        id: again
         if: steps.gaps.outputs.found == 'true'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -69,30 +64,50 @@ jobs:
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           COMMENT_FILE: ${{ runner.temp }}/answer.md
         run: |
+          source scripts/ci/lib.sh
           python -m chi.ask reanswer
-          gh issue comment "$QUESTION_ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$COMMENT_FILE"
-          git add answers
-          git commit -m "Update the answer to question #$QUESTION_ISSUE" || exit 0
-          for attempt in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((attempt * 5)); done
-          exit 1
-      - name: Close the task, or mark what needs a person
+          if grep -q '^post=true' "$GITHUB_OUTPUT"; then
+            retry 4 gh issue comment "$QUESTION_ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$COMMENT_FILE"
+          fi
+          if grep -q '^pending=true' "$GITHUB_OUTPUT"; then
+            retry 3 gh issue edit "$QUESTION_ISSUE" --repo "$GITHUB_REPOSITORY" --add-label answer-pending || true
+          fi
+          scripts/ci/push.sh "Update the answer to question #$QUESTION_ISSUE" answers
+      - name: Close the task, or mark what is still owed
         if: always()
         env:
           FOUND: ${{ steps.gaps.outputs.found }}
           NEEDS_PEOPLE: ${{ steps.gaps.outputs.needs_people }}
+          UNREACHABLE: ${{ steps.gaps.outputs.unreachable }}
+          SEARCHED: ${{ steps.gaps.outcome }}
           SUMMARY_FILE: ${{ runner.temp }}/gap-summary.md
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          [ -f "$SUMMARY_FILE" ] || echo "The search could not be completed. Run log: $RUN_URL" > "$SUMMARY_FILE"
-          gh issue comment "$GAP_ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$SUMMARY_FILE"
+          source scripts/ci/lib.sh
+          repo="$GITHUB_REPOSITORY"
+          labels="$(gh issue view "$GAP_ISSUE" --repo "$repo" --json labels --jq '[.labels[].name] | join(",")' 2>/dev/null || true)"
+          if [ "$SEARCHED" != "success" ] || [ "$UNREACHABLE" = "true" ]; then
+            # A source was down or the search itself broke. Say so once, and leave it for the watchdog to run again.
+            case ",$labels," in
+              *,search-pending,*) ;;
+              *) [ -f "$SUMMARY_FILE" ] || echo "The search could not be completed this time. It is run again automatically. Run log: $RUN_URL" > "$SUMMARY_FILE"
+                 retry 3 gh issue comment "$GAP_ISSUE" --repo "$repo" --body-file "$SUMMARY_FILE" || true ;;
+            esac
+            gh issue reopen "$GAP_ISSUE" --repo "$repo" 2>/dev/null || true
+            retry 3 gh issue edit "$GAP_ISSUE" --repo "$repo" --add-label search-pending || true
+            exit 0
+          fi
+          retry 4 gh issue comment "$GAP_ISSUE" --repo "$repo" --body-file "$SUMMARY_FILE" || true
+          gh issue edit "$GAP_ISSUE" --repo "$repo" --remove-label search-pending 2>/dev/null || true
           # Closed only when data was added and nothing is left for people. Otherwise it stays open, labelled,
           # as the list of what a person needs to supply.
           if [ "$FOUND" = "true" ] && [ "$NEEDS_PEOPLE" != "true" ]; then
-            gh issue close "$GAP_ISSUE" --repo "$GITHUB_REPOSITORY" --reason completed --comment "Data was added and question #$QUESTION_ISSUE has been answered again."
+            retry 3 gh issue close "$GAP_ISSUE" --repo "$repo" --reason completed --comment "Data was added and question #$QUESTION_ISSUE has been answered again." || true
           else
-            gh issue reopen "$GAP_ISSUE" --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
-            gh issue edit "$GAP_ISSUE" --repo "$GITHUB_REPOSITORY" --add-label needs-human
+            gh issue reopen "$GAP_ISSUE" --repo "$repo" 2>/dev/null || true
+            retry 3 gh issue edit "$GAP_ISSUE" --repo "$repo" --add-label needs-human || true
           fi
       - name: Rebuild the site with the new data
         if: steps.gaps.outputs.found == 'true'
-        run: gh workflow run investigations.yml --repo "$GITHUB_REPOSITORY"
+        run: |
+          source scripts/ci/lib.sh
+          retry 4 gh workflow run investigations.yml --repo "$GITHUB_REPOSITORY" || echo "::warning::The site rebuild could not be started; the watchdog starts it."

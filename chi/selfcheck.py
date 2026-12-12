@@ -2,8 +2,10 @@
 
     python -m chi.selfcheck [--workflows FILE] [--report FILE]
 
-Exit status 0 when nothing has failed (warnings are allowed), 1 otherwise. The weekly workflow
-opens an issue with the report when this fails.
+Exit status 0 when nothing has failed (warnings are allowed), 1 when something needs a person. The weekly
+workflow opens one issue with the report in that case, and closes it when everything passes again.
+
+    python -m chi.selfcheck --token-only      # only test that Claude answers; used before adopting a new tool version
 """
 import argparse
 import json
@@ -12,7 +14,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-from . import batch
+from . import batch, watchdog
 from .config import ROOT, settings
 
 OK, WARN, FAIL = "OK", "Warning", "FAILED"
@@ -85,14 +87,20 @@ def check_investigations(root=None):
         except ValueError:
             out.append((FAIL, "%s: output/run.json is not valid JSON." % spec.parent.name))
             continue
-        if rec.get("error"):
+        if rec.get("error") and watchdog.owed_reason(rec):
+            out.append((WARN, "%s: %s" % (spec.parent.name, rec["error"])))
+        elif rec.get("error"):
             out.append((FAIL, "%s: %s" % (spec.parent.name, rec["error"])))
         elif any(st.get("status") == "failed" for st in rec.get("stages", {}).values()):
             out.append((FAIL, "%s: a pipeline stage failed." % spec.parent.name))
         else:
             n_ok += 1
+    retrying = watchdog.owed_investigations(root)
     for slug, note in batch.model_failures(root).items():
-        out.append((FAIL, "%s: generated analysis failed in its last run. %s" % (slug, note[:200])))
+        if slug in retrying:
+            out.append((WARN, "%s: generated analysis failed in its last run and is being run again automatically. %s" % (slug, note[:160])))
+        else:
+            out.append((FAIL, "%s: generated analysis still fails after %d automatic attempts. %s" % (slug, watchdog.MAX_MODEL_RETRIES, note[:160])))
     out.append((OK, "%d of %d investigation(s) ran cleanly." % (n_ok, len(specs))))
     return out
 
@@ -162,7 +170,12 @@ def main(argv=None):
     ap.add_argument("--workflows")
     ap.add_argument("--report")
     ap.add_argument("--no-token", action="store_true", help="skip the live Claude check")
+    ap.add_argument("--token-only", action="store_true", help="only the live Claude check; exit 0 if Claude answers")
     args = ap.parse_args(argv)
+    if args.token_only:
+        status, message = check_token()
+        print("%s: %s" % (status, message))
+        return 0 if status == OK else 1
     text, failed = render(run_checks(os.environ.get("SITE_URL"), args.workflows, not args.no_token))
     print(text)
     if args.report:

@@ -15,6 +15,7 @@ on:
       - "chi/**"
       - "data/reference/**/manifest.json"
       - ".github/workflows/investigations.yml"
+      - ".github/actions/setup/**"
   issues:
     types: [opened, edited]
   workflow_dispatch:
@@ -27,11 +28,12 @@ on:
 permissions:
   contents: read
 
-# GitHub keeps only one waiting run per group and cancels the rest. Each issue therefore gets its own
-# group, so a newly submitted investigation can never be cancelled by a later push; pushes share one.
+# One run at a time, in the order they were asked for. "queue: max" lets every other run wait its turn
+# (up to 100) instead of being cancelled, which is what GitHub does to waiting runs by default.
 concurrency:
-  group: investigations-${{ github.event_name == 'issues' && github.event.issue.number || 'main' }}
+  group: investigations
   cancel-in-progress: false
+  queue: max
 
 jobs:
   run:
@@ -43,7 +45,7 @@ jobs:
       (contains(github.event.issue.labels.*.name, 'investigation') &&
        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     permissions:
       contents: write
       issues: write
@@ -51,29 +53,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: ./.github/actions/setup
         with:
-          python-version: "3.12"
-      - run: pip install .
-      - name: Reuse the search index if the data has not changed
-        uses: actions/cache@v4
-        with:
-          path: var/reference_index.sqlite
-          key: reference-index-${{ hashFiles('data/reference/**/manifest.json', 'data/reference/**/_state.json', 'chi/reference/index.py') }}
+          index-cache: "true"
+          claude: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
 
-      - name: Enable generated analysis if a Claude token is configured
+      - name: Say whether generated analysis is on
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          HAS_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
         run: |
-          if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
-            npm install -g @anthropic-ai/claude-code
-            echo "Generated analysis: on (Claude sign-in token)." >> "$GITHUB_STEP_SUMMARY"
-          elif [ -n "$ANTHROPIC_API_KEY" ]; then
-            echo "Generated analysis: on (API key)." >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "Generated analysis: off. No CLAUDE_CODE_OAUTH_TOKEN secret is set, so this run produces structured checks and retrieval only. See docs/AUTOMATION.md." >> "$GITHUB_STEP_SUMMARY"
-          fi
+          if [ "$HAS_TOKEN" = "true" ]; then echo "Generated analysis: on (Claude sign-in token)." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$HAS_KEY" = "true" ]; then echo "Generated analysis: on (API key)." >> "$GITHUB_STEP_SUMMARY"
+          else echo "Generated analysis: off. No CLAUDE_CODE_OAUTH_TOKEN secret is set, so this run produces structured checks and retrieval only. See docs/AUTOMATION.md." >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: Create the investigation from the issue form
         id: intake
@@ -82,26 +74,31 @@ jobs:
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          slug="$(python -m chi.batch from-issue)"
-          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+          # A form that cannot be read is answered on the issue, not treated as a broken run.
+          if slug="$(python -m chi.batch from-issue 2> intake-error.txt)"; then
+            echo "slug=$slug" >> "$GITHUB_OUTPUT"
+          else
+            cat intake-error.txt
+            source scripts/ci/lib.sh
+            retry 3 gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body "This could not be turned into an investigation: $(sed 's/^error: //' intake-error.txt | head -c 500)
+
+          Edit the issue to fix it and the automation tries again." || true
+          fi
+          rm -f intake-error.txt
 
       - name: Run the pipeline
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           FORCE: ${{ inputs.force && '--force' || '' }}
-        run: python -m chi.batch run $FORCE | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          python -m chi.batch run $FORCE | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Commit the investigation file and results
-        run: |
-          if [ -z "$(git status --porcelain investigations)" ]; then echo "Nothing to commit"; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add investigations
-          git commit -m "Update investigation results"
-          for attempt in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((attempt * 5)); done
-          echo "::error::Could not push the results after four attempts"; exit 1
+        run: scripts/ci/push.sh "Update investigation results" investigations
 
       - name: Build the site
         env:
@@ -121,25 +118,31 @@ jobs:
           OWNER: ${{ github.repository_owner }}
           REPO_NAME: ${{ github.event.repository.name }}
         run: |
-          gh issue comment "$NUMBER" --repo "$OWNER/$REPO_NAME" --body "The investigation was created and the pipeline has run.
+          source scripts/ci/lib.sh
+          retry 4 gh issue comment "$NUMBER" --repo "$OWNER/$REPO_NAME" --body "The investigation was created and the pipeline has run.
 
           - Report: https://$OWNER.github.io/$REPO_NAME/$SLUG/
           - Add what you learn (facts, evidence, previous interventions): https://github.com/$OWNER/$REPO_NAME/edit/main/investigations/$SLUG/investigation.yaml
 
-          Each commit to that file re-runs the pipeline and updates the report. The site can take a minute to refresh."
+          Each commit to that file re-runs the pipeline and updates the report. The site can take a minute to refresh." || true
 
   deploy:
     needs: run
     runs-on: ubuntu-latest
-    concurrency:
-      group: pages-deploy
-      cancel-in-progress: false
+    timeout-minutes: 20
     permissions:
       pages: write
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.first.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
+      # Publishing to Pages now and then fails for a moment on GitHub's side; one more try settles it.
+      - id: first
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.first.outcome == 'failure'
+        run: sleep 45
       - id: deployment
+        if: steps.first.outcome == 'failure'
         uses: actions/deploy-pages@v4

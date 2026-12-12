@@ -49,6 +49,18 @@ class DailyLimit(Exception):
     pass
 
 
+def write_atomic(path, text):
+    """Write the whole file or none of it, so a run stopped part-way never leaves half a file behind."""
+    path = Path(path)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(str(tmp), str(path))
+
+
+def jsonl(rows):
+    return "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows)
+
+
 def fetch(params):
     if os.environ.get("OPENALEX_API_KEY"):
         params = dict(params, api_key=os.environ["OPENALEX_API_KEY"])
@@ -133,7 +145,7 @@ def harvest_country(iso3, name, caps, out_root, log, max_requests=None):
     used = 0
 
     def save():
-        state_path.write_text(json.dumps(state, sort_keys=True))
+        write_atomic(state_path, json.dumps(state, sort_keys=True))
 
     try:
         for set_name, cap in caps.items():
@@ -167,9 +179,7 @@ def harvest_country(iso3, name, caps, out_root, log, max_requests=None):
                         break
                     page += 1
                 rows = rows[:want]
-                with (folder / ("%s-%s.jsonl" % (set_name, year))).open("w", encoding="utf-8") as fh:
-                    for row in rows:
-                        fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+                write_atomic(folder / ("%s-%s.jsonl" % (set_name, year)), jsonl(rows))
                 st["years"][year] = len(rows)
                 st["count"] = sum(st["years"].values())
                 save()
@@ -197,7 +207,7 @@ def _manifest(country_dir, iso3, name, state, today):
         "licence": "OpenAlex metadata is CC0. Abstract text is stored only where the work has a Creative Commons or public-domain licence, recorded per record.",
         "api": "https://api.openalex.org/",
     }
-    path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    write_atomic(path, json.dumps(manifest, indent=2, sort_keys=True) + "\n")
 
 
 def main(argv=None):

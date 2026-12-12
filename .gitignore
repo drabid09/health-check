@@ -14,3 +14,6 @@ var/
 
 # built static site
 _site/
+
+# half-written files from a harvest that was stopped
+*.tmp

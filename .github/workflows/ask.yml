@@ -3,84 +3,91 @@ name: ask
 # Retrieval runs over the reference corpus and the investigations in this repository; Claude writes a
 # cited answer when CLAUDE_CODE_OAUTH_TOKEN is set. The answer is committed to answers/<issue>.json and
 # posted on the issue, where the website picks it up.
+#
+# If Claude cannot be reached (an outage, or the plan's usage limit), the question is still answered from
+# the data alone, marked "answer-pending", and answered again automatically by the watchdog once Claude is
+# back. A manual run with an issue number does the same on demand.
 on:
   issues:
     types: [opened]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Number of a question issue to answer again
+        required: true
 
 permissions:
   contents: read
+
+concurrency:
+  group: ask-${{ github.event.issue.number || inputs.issue }}
+  cancel-in-progress: false
+  queue: max
 
 jobs:
   answer:
     # Only for the "question" label, and only from people with access to this repository.
     if: >-
-      contains(github.event.issue.labels.*.name, 'question') &&
-      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+      github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.issue.labels.*.name, 'question') &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: write
       issues: write
       actions: write          # to start the gap-resolving workflow
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ github.event.issue.number || inputs.issue }}
+      ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue }}
+      ISSUE_TITLE: ${{ github.event.issue.title }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: ./.github/actions/setup
         with:
-          python-version: "3.12"
-          cache: pip
-      - run: pip install .
-      - name: Reuse the search index if the data has not changed
-        uses: actions/cache@v4
-        with:
-          path: var/reference_index.sqlite
-          key: reference-index-${{ hashFiles('data/reference/**/manifest.json', 'data/reference/**/_state.json', 'chi/reference/index.py') }}
-      - name: Install the Claude tool if a token is configured
-        env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        run: if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g @anthropic-ai/claude-code; fi
+          index-cache: "true"
+          claude: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
       - name: Answer
+        id: answer
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CHI_LLM_EFFORT: ${{ contains(github.event.issue.labels.*.name, 'analysis') && 'high' || 'medium' }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
           ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
-          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           COMMENT_FILE: ${{ runner.temp }}/answer.md
           CHI_OPEN_GAPS: "1"      # open a task for anything that could not be answered, and go looking for it
-          GH_TOKEN: ${{ github.token }}
-        run: python -m chi.ask from-issue
+          MODE: ${{ github.event_name == 'workflow_dispatch' && 'retry' || 'from-issue' }}
+        run: python -m chi.ask "$MODE"
       - name: Post the answer on the issue
+        if: steps.answer.outputs.post == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
-          NUMBER: ${{ github.event.issue.number }}
           COMMENT_FILE: ${{ runner.temp }}/answer.md
+          PENDING: ${{ steps.answer.outputs.pending }}
         run: |
-          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$COMMENT_FILE"
-          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason completed
+          source scripts/ci/lib.sh
+          retry 4 gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$COMMENT_FILE"
+          retry 4 gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason completed || true
+          # "answer-pending" is the watchdog's list of answers still owed a written analysis.
+          if [ "$PENDING" = "true" ]; then
+            retry 3 gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --add-label answer-pending || true
+          else
+            gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label answer-pending 2>/dev/null || true
+          fi
       - name: Tell the page if answering failed
         if: failure()
         env:
-          GH_TOKEN: ${{ github.token }}
-          NUMBER: ${{ github.event.issue.number }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_BODY: ${{ github.event.issue.body }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           COMMENT_FILE: ${{ runner.temp }}/failed.md
         run: |
-          python -m chi.ask failed || printf 'The automation failed before it could answer. Run log: %s\n' "$RUN_URL" > "$COMMENT_FILE"
-          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$COMMENT_FILE"
+          source scripts/ci/lib.sh
+          python -m chi.ask failed || printf 'The automation failed before it could answer. It is retried automatically. Run log: %s\n' "$RUN_URL" > "$COMMENT_FILE"
+          retry 4 gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$COMMENT_FILE" || true
+          retry 3 gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --add-label answer-pending || true
       - name: Keep the answer in the repository
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add answers
-          git commit -m "Record the answer to question #${{ github.event.issue.number }}" || exit 0
-          for attempt in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 3; done
-          exit 1
+        run: scripts/ci/push.sh "Record the answer to question #$NUMBER" answers

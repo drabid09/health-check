@@ -23,7 +23,7 @@ from pathlib import Path
 
 import yaml
 
-from . import models
+from . import models, watchdog
 from .config import ROOT, settings
 from .llm.provider import get_provider
 from .models import EVIDENCE_KINDS, GEO_SCOPES, PROVENANCE, AuditEvent, Evidence, Fact, Investigation
@@ -175,32 +175,63 @@ def run_spec(spec, slug="", digest=""):
 
 
 def run_folder(folder, force=False, log=print):
-    """Run one investigations/<slug>/ folder. Returns 'ran', 'unchanged' or 'invalid'."""
+    """Run one investigations/<slug>/ folder. Returns 'ran', 'unchanged' or 'invalid'.
+
+    An investigation whose inputs have not changed is skipped, unless its last run is still owed something:
+    generated analysis that failed (Claude unreachable or over its limit), or a run that stopped unexpectedly.
+    Those are run again, a bounded number of times."""
     spec_path = folder / "investigation.yaml"
     out_path = folder / "output" / "run.json"
     raw = spec_path.read_bytes()
-    digest = input_hash(raw, get_provider().name)
-    if not force and out_path.exists():
+    provider = get_provider()
+    digest = input_hash(raw, provider.name)
+    previous = {}
+    if out_path.exists():
         try:
-            if json.loads(out_path.read_text()).get("input_hash") == digest:
-                log("unchanged  %s" % folder.name)
-                return "unchanged"
+            previous = json.loads(out_path.read_text())
         except ValueError:
-            pass
+            previous = {}
+    same = previous.get("input_hash") == digest
+    owed = watchdog.owed_reason(previous) if same and provider.available() else ""
+    if not force and same and not owed:
+        log("unchanged  %s" % folder.name)
+        return "unchanged"
     out_path.parent.mkdir(exist_ok=True)
+    stamp = engine.now().strftime("%Y-%m-%d %H:%M UTC")
     try:
         spec = yaml.safe_load(raw)
         record = run_spec(spec, slug=folder.name, digest=digest)
     except (SpecError, yaml.YAMLError) as exc:
         record = {"schema": 1, "slug": folder.name, "input_hash": digest, "error": "This investigation file could not be read: %s" % exc,
-                  "generated": engine.now().strftime("%Y-%m-%d %H:%M UTC")}
+                  "generated": stamp}
         out_path.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
         log("invalid    %s: %s" % (folder.name, exc))
         return "invalid"
+    except Exception as exc:
+        # One investigation must not stop the others, or the site, from being published.
+        if previous.get("stages") and not previous.get("error"):
+            record = dict(previous, crashed=True, crash_retries=(previous.get("crash_retries") or 0) + 1,
+                          crash_note="A later run stopped unexpectedly (%s: %s); this is the last complete result." % (type(exc).__name__, str(exc)[:200]))
+        else:
+            record = {"schema": 1, "slug": folder.name, "input_hash": digest, "generated": stamp, "crashed": True,
+                      "crash_retries": (previous.get("crash_retries") or 0) + 1,
+                      "error": "The pipeline stopped unexpectedly on this investigation (%s: %s). It is run again automatically." % (type(exc).__name__, str(exc)[:200])}
+        out_path.write_text(json.dumps(record, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+        log("stopped    %s: %s: %s" % (folder.name, type(exc).__name__, str(exc)[:200]))
+        return "invalid"
+    if owed and _model_failures(record):
+        if _model_failures(previous) and _model_failures(previous) < _model_failures(record):
+            record = dict(previous)                     # this attempt got less from Claude than the one on file: keep that
+        record["model_retries"] = (previous.get("model_retries") or 0) + 1        # still owed; counted so it cannot loop for ever
     out_path.write_text(json.dumps(record, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
     summary = ", ".join("%s=%s" % (k.split("_")[0], v["status"] or "locked") for k, v in record["stages"].items())
-    log("ran        %s (%s)" % (folder.name, summary))
+    log("%s %s (%s)" % ("ran again " if owed else "ran       ", folder.name, summary))
     return "ran"
+
+
+def _model_failures(record):
+    """How many stages wanted generated analysis and did not get it."""
+    return sum(1 for st in (record.get("stages") or {}).values() if watchdog.MODEL_FAILED in (st.get("note") or ""))
 
 
 def run_all(root=None, only=None, force=False, log=print):
@@ -222,7 +253,7 @@ def model_failures(root=None):
         except ValueError:
             continue
         for stage in (rec.get("stages") or {}).values():
-            if "Model analysis was not generated" in (stage.get("note") or ""):
+            if watchdog.MODEL_FAILED in (stage.get("note") or ""):
                 out[rec.get("slug", path.parent.parent.name)] = stage["note"]
                 break
     return out

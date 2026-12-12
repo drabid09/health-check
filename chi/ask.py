@@ -1,6 +1,9 @@
 """Answer a question from what is stored in the repository: the reference corpus and the investigations.
 
     python -m chi.ask from-issue      # used by the "ask" workflow: ISSUE_NUMBER / ISSUE_TITLE / ISSUE_BODY
+    python -m chi.ask retry           # answer ISSUE_NUMBER again if it is still owed a written answer
+    python -m chi.ask reanswer        # answer ISSUE_NUMBER again after new data was added
+    python -m chi.ask failed          # the note the page shows when a run broke
 
 Retrieval picks the most relevant indicator series, papers and investigations. If a model is
 available it writes a cited answer from those sources only, and the citations are verified. If not,
@@ -16,7 +19,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .config import ROOT
+from .config import ROOT, settings
 from .llm import prompts
 from .llm.provider import ProviderError, get_provider
 from .pipeline.schemas import ReferenceAnswer
@@ -173,7 +176,7 @@ def build_answer(question, number=0, asked_by="", mode="answer", context=None):
         "schema": 1, "id": int(number), "mode": mode, "question": question, "asked_by": asked_by, "analysis": None,
         "context": context, "revision": 1, "gap_issue": None,
         "generated": engine.now().strftime("%Y-%m-%d %H:%M UTC"), "model_ready": False, "model": "",
-        "answer": [], "not_answerable": [], "flags": [], "note": "",
+        "answer": [], "not_answerable": [], "flags": [], "note": "", "retry": False,
         "sources": [{"ref": "R%d" % i, "key": d["key"], "kind": d["kind"], "source": d["source_label"], "title": d["title"],
                      "country": names.get(d.get("country"), d.get("country") or ""),
                      "years": [d.get("year_start"), d.get("year_end")], "url": d.get("url", "")} for i, d in enumerate(hits, 1)],
@@ -193,10 +196,22 @@ def build_answer(question, number=0, asked_by="", mode="answer", context=None):
                 record.update({"answer": analysis["answer"], "not_answerable": analysis["not_answerable_from_sources"], "flags": flags})
             record.update({"model_ready": True, "model": "%s:%s" % (meta.get("provider"), meta.get("model"))})
         except ProviderError as exc:
-            record["note"] = "A written answer could not be generated: %s The sources below are what was retrieved." % exc
+            # Owed, not lost: the automation asks again until Claude answers, and the page updates itself.
+            record["retry"] = True
+            record["note"] = ("A written answer could not be generated just now (%s). It is being retried automatically and this answer "
+                              "updates itself when it arrives. The sources below are what was retrieved." % str(exc).rstrip(". "))
+    elif model_expected():
+        record["retry"] = True
+        record["note"] = ("Claude could not be started for this run, so this is retrieval only for now. It is being retried automatically "
+                          "and this answer updates itself when the written answer arrives.")
     else:
         record["note"] = "No model is configured, so this is retrieval only: the most relevant sources and what the data series show."
     return record
+
+
+def model_expected():
+    """A model is set up for this repository, whether or not it could be reached in this run."""
+    return bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY"))
 
 
 def to_markdown(record, site_url=""):
@@ -304,45 +319,127 @@ def failure_record(number, question, mode, run_url=""):
     from .pipeline import engine
     return {"schema": 1, "id": int(number), "mode": mode, "question": question, "asked_by": "", "analysis": None,
             "generated": engine.now().strftime("%Y-%m-%d %H:%M UTC"), "model_ready": False, "model": "", "answer": [], "not_answerable": [],
-            "flags": [], "sources": [], "data": [], "failed": True,
-            "note": "The automation failed before it could answer this. Nothing was generated. Ask again in a few minutes; if it keeps "
-                    "failing, the run log says why%s" % ((": " + run_url) if run_url else ".")}
+            "flags": [], "sources": [], "data": [], "failed": True, "retry": True,
+            "note": "The automation failed before it could answer this. Nothing was generated. It is being retried automatically and "
+                    "this page updates when the answer arrives%s" % ((". Run log: " + run_url) if run_url else ".")}
+
+
+def _issue(number, repo):
+    """The issue as GitHub holds it, for a question whose first run never got as far as saving anything."""
+    try:
+        out = subprocess.run(["gh", "issue", "view", str(number), "--repo", repo, "--json", "title,body,author,labels"],
+                             capture_output=True, text=True, timeout=60)
+        return json.loads(out.stdout) if out.returncode == 0 else None
+    except Exception:
+        return None
+
+
+def _save(number, record):
+    ANSWERS.mkdir(exist_ok=True)
+    (ANSWERS / ("%d.json" % number)).write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
+
+
+def again(number, why, repo="", log=print):
+    """Answer a question a second time. `why` is "reanswer" (new data was added) or "retry" (a written answer is owed).
+
+    Returns (record, post, pending): the record to keep, whether it is new and should be posted on the issue,
+    and whether a written answer is still owed. An answer Claude wrote is never replaced by one it did not.
+    """
+    path = ANSWERS / ("%d.json" % number)
+    old = None
+    if path.exists():
+        try:
+            old = json.loads(path.read_text())
+        except ValueError:
+            old = None
+    if old is not None:
+        question, asked_by, mode, context = old["question"], old.get("asked_by", ""), old.get("mode", "answer"), old.get("context")
+    else:
+        issue = _issue(number, repo) if repo else None
+        if not issue:
+            log("question #%d: nothing saved and the issue could not be read; left for the next round" % number)
+            return None, False, True
+        labels = [l.get("name", "").lower() for l in issue.get("labels") or []]
+        question = question_from_issue(issue.get("title", ""), issue.get("body", ""))
+        asked_by, mode = (issue.get("author") or {}).get("login", ""), "analysis" if "analysis" in labels else "answer"
+        context = context_from_issue(issue.get("body", ""))
+        if not question:
+            return None, False, False
+    owed = old is None or old.get("retry") or old.get("failed") or (not old.get("model_ready") and model_expected() and old.get("kind") != "conversation")
+    if why == "retry" and not owed:
+        log("question #%d already has its answer; nothing to do" % number)
+        return old, False, False
+    if mode == "analysis":
+        settings.llm_effort = "high"
+    record = build_answer(question, number, asked_by, mode, context)
+    tries = ((old or {}).get("retries") or 0) + (1 if why == "retry" else 0)
+    record.update({"revision": ((old or {}).get("revision") or 1) + 1, "gap_issue": (old or {}).get("gap_issue"), "retries": tries})
+    if old is not None and old.get("gap_result") and "gap_result" not in record:
+        record["gap_result"] = old["gap_result"]
+    if Path("gap-result.json").exists():
+        result = json.loads(Path("gap-result.json").read_text())
+        record["gap_result"] = {k: result.get(k) for k in ("literature_added", "indicators_added", "needs_people", "found_something")}
+    if old is not None and not record["model_ready"] and record.get("retry"):
+        if old.get("model_ready"):
+            # The answer on file was written by Claude and this attempt could not reach it: keep the written one.
+            old.update({"retry": True, "retries": tries})
+            _save(number, old)
+            log("question #%d: Claude could not be reached; kept the written answer on file and will try again" % number)
+            return old, False, True
+        if why == "retry" and not old.get("failed"):
+            old.update({"retry": True, "retries": tries})          # still owed; nothing new to show
+            _save(number, old)
+            log("question #%d: still no written answer (attempt %d); will try again" % (number, tries))
+            return old, False, True
+    if os.environ.get("CHI_OPEN_GAPS") == "1" and repo and not record.get("gap_issue"):
+        record["gap_issue"] = open_gap(record, repo)
+    _save(number, record)
+    log("answered #%d again (revision %d) with %d source(s); model=%s" % (number, record["revision"], len(record["sources"]), record["model"] or "none"))
+    return record, True, bool(record.get("retry"))
+
+
+def _outputs(post, pending):
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+            fh.write("post=%s\npending=%s\n" % (str(bool(post)).lower(), str(bool(pending)).lower()))
 
 
 def main(argv=None):
     argv = argv or sys.argv[1:]
+    comment = Path(os.environ.get("COMMENT_FILE", "answer.md"))
+    site, repo = os.environ.get("SITE_URL", ""), os.environ.get("GITHUB_REPOSITORY", "")
     if argv[:1] == ["failed"]:
         question = question_from_issue(os.environ.get("ISSUE_TITLE", ""), os.environ.get("ISSUE_BODY", ""))
         record = failure_record(os.environ["ISSUE_NUMBER"], question, "answer", os.environ.get("RUN_URL", ""))
         Path(os.environ.get("COMMENT_FILE", "failed.md")).write_text(to_markdown(record))
         return 0
-    if argv[:1] == ["reanswer"]:
-        number = int(os.environ["ISSUE_NUMBER"])
-        old = json.loads((ANSWERS / ("%d.json" % number)).read_text())
-        record = build_answer(old["question"], number, old.get("asked_by", ""), old.get("mode", "answer"), old.get("context"))
-        record.update({"revision": (old.get("revision") or 1) + 1, "gap_issue": old.get("gap_issue")})
-        if Path("gap-result.json").exists():
-            result = json.loads(Path("gap-result.json").read_text())
-            record["gap_result"] = {k: result.get(k) for k in ("literature_added", "indicators_added", "needs_people", "found_something")}
-        (ANSWERS / ("%d.json" % number)).write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
-        Path(os.environ.get("COMMENT_FILE", "answer.md")).write_text(to_markdown(record, os.environ.get("SITE_URL", "")))
-        print("re-answered #%d (revision %d) with %d source(s)" % (number, record["revision"], len(record["sources"])))
+    if argv[:1] in (["reanswer"], ["retry"]):
+        record, post, pending = again(int(os.environ["ISSUE_NUMBER"]), argv[0], repo)
+        if post:
+            comment.write_text(to_markdown(record, site))
+        _outputs(post, pending)
         return 0
     if argv[:1] != ["from-issue"]:
-        print("usage: python -m chi.ask from-issue | reanswer | failed", file=sys.stderr)
+        print("usage: python -m chi.ask from-issue | retry | reanswer | failed", file=sys.stderr)
         return 2
     number = int(os.environ["ISSUE_NUMBER"])
     question = question_from_issue(os.environ.get("ISSUE_TITLE", ""), os.environ.get("ISSUE_BODY", ""))
     if not question:
-        print("error: the issue contains no question", file=sys.stderr)
-        return 2
+        # Not a broken run: say so on the issue and stop.
+        comment.write_text("This issue contains no question, so there is nothing to answer. Ask it again from the website, "
+                           "or with the \"Ask a question\" form.")
+        _outputs(True, False)
+        print("issue #%d contains no question" % number)
+        return 0
     mode = "analysis" if "analysis" in os.environ.get("ISSUE_LABELS", "").lower().split(",") else "answer"
     record = build_answer(question, number, os.environ.get("ISSUE_AUTHOR", ""), mode, context_from_issue(os.environ.get("ISSUE_BODY", "")))
-    if os.environ.get("CHI_OPEN_GAPS") == "1" and os.environ.get("GITHUB_REPOSITORY"):
-        record["gap_issue"] = open_gap(record, os.environ["GITHUB_REPOSITORY"])
-    ANSWERS.mkdir(exist_ok=True)
-    (ANSWERS / ("%d.json" % number)).write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
-    Path(os.environ.get("COMMENT_FILE", "answer.md")).write_text(to_markdown(record, os.environ.get("SITE_URL", "")))
+    if os.environ.get("GITHUB_RUN_ATTEMPT", "1") != "1":
+        record["revision"] = 2          # a second attempt at the same run: newer than the failure note the first one left
+    if os.environ.get("CHI_OPEN_GAPS") == "1" and repo:
+        record["gap_issue"] = open_gap(record, repo)
+    _save(number, record)
+    comment.write_text(to_markdown(record, site))
+    _outputs(True, record.get("retry"))
     print("answered #%d with %d source(s); model=%s" % (number, len(record["sources"]), record["model"] or "none"))
     return 0
 

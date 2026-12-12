@@ -69,8 +69,9 @@ def _ensure_world(root):
     return d
 
 
-def find_literature(queries, issue, root=None, log=print):
-    """New PubMed records for each query: about the primary country, and worldwide systematic reviews."""
+def find_literature(queries, issue, root=None, log=print, unreachable=None):
+    """New PubMed records for each query: about the primary country, and worldwide systematic reviews.
+    If PubMed cannot be reached, what was fetched so far is kept and "PubMed" is added to `unreachable`."""
     root = Path(root or settings.reference_dir)
     today = dt.date.today().isoformat()
     name = ref_index.country_names().get(settings.country, settings.country)
@@ -80,14 +81,19 @@ def find_literature(queries, issue, root=None, log=print):
     for iso3, folder, template in targets:
         held = pubmed.distinct_pmids(folder / "literature_pubmed") if (folder / "literature_pubmed").exists() else set()
         rows = []
-        for q in queries:
-            wanted = [i for i in pubmed.ids(template % q + ' AND ("1990"[PDAT] : "3000"[PDAT])', MAX_PER_QUERY) if i not in held]
-            for i in range(0, len(wanted), 200):
-                for rec, _abstract in pubmed.parse(pubmed.fetch(wanted[i:i + 200])):
-                    if rec["title"] and rec["pmid"] not in held:
-                        rec.update({"country": iso3, "retrieved": today, "added_for": "gap #%s" % issue})
-                        rows.append(rec)
-                        held.add(rec["pmid"])
+        try:
+            for q in queries:
+                wanted = [i for i in pubmed.ids(template % q + ' AND ("1990"[PDAT] : "3000"[PDAT])', MAX_PER_QUERY) if i not in held]
+                for i in range(0, len(wanted), 200):
+                    for rec, _abstract in pubmed.parse(pubmed.fetch(wanted[i:i + 200])):
+                        if rec["title"] and rec["pmid"] not in held:
+                            rec.update({"country": iso3, "retrieved": today, "added_for": "gap #%s" % issue})
+                            rows.append(rec)
+                            held.add(rec["pmid"])
+        except Exception as exc:
+            log("  literature %s: PubMed could not be reached (%s)" % (iso3, str(exc)[:160]))
+            if unreachable is not None and "PubMed" not in unreachable:
+                unreachable.append("PubMed")
         if rows:
             _append(folder / "literature_pubmed", "gap-%s.jsonl" % issue, rows)
         added[iso3] = len(rows)
@@ -95,7 +101,7 @@ def find_literature(queries, issue, root=None, log=print):
     return added
 
 
-def find_indicators(terms, root=None, log=print, limit=4):
+def find_indicators(terms, root=None, log=print, limit=4, unreachable=None):
     """WHO indicators whose name matches a term and which the corpus does not hold yet, harvested for every country."""
     root = Path(root or settings.reference_dir)
     if not terms:
@@ -104,6 +110,8 @@ def find_indicators(terms, root=None, log=print, limit=4):
         catalogue = harvest.get_json("https://ghoapi.azureedge.net/api/Indicator").get("value", [])
     except Exception as exc:
         log("  WHO indicator catalogue unavailable: %s" % exc)
+        if unreachable is not None:
+            unreachable.append("WHO Global Health Observatory")
         return []
     have = set()
     primary_file = root / settings.country / "indicators" / "who_gho.jsonl"
@@ -132,8 +140,15 @@ def find_indicators(terms, root=None, log=print, limit=4):
     for country_dir in ref_index.country_dirs(root):
         if country_dir.name == WORLD:
             continue
-        rows, _missing = harvest.harvest_gho(country_dir.name, 1990, today, lambda m: None, [c for c, _ in chosen])
-        rows = [r for r in rows if r["code"] in {c for c, _ in chosen}]
+        try:
+            rows, _missing = harvest.harvest_gho(country_dir.name, 1990, today, lambda m: None, [c for c, _ in chosen])
+        except Exception as exc:
+            log("  indicators %s: WHO could not be reached (%s)" % (country_dir.name, str(exc)[:160]))
+            if unreachable is not None and "WHO Global Health Observatory" not in unreachable:
+                unreachable.append("WHO Global Health Observatory")
+            continue
+        on_file = {r.get("code") for r in harvest.read_jsonl(country_dir / "indicators" / "who_gho.jsonl")}
+        rows = [r for r in rows if r["code"] in {c for c, _ in chosen} and r["code"] not in on_file]
         if rows:
             _append(country_dir / "indicators", "who_gho.jsonl", rows)
             if country_dir.name == settings.country:
@@ -148,10 +163,11 @@ def resolve(question_issue, root=None, log=print):
     missing = record.get("not_answerable") or []
     p = plan(record["question"], missing)
     log("plan: %s" % json.dumps(p))
-    literature = find_literature(p["pubmed_queries"], question_issue, root, log) if p["pubmed_queries"] else {}
-    indicators = find_indicators(p["indicator_terms"], root, log)
+    unreachable = []
+    literature = find_literature(p["pubmed_queries"], question_issue, root, log, unreachable) if p["pubmed_queries"] else {}
+    indicators = find_indicators(p["indicator_terms"], root, log, unreachable=unreachable)
     result = {"question_issue": int(question_issue), "question": record["question"], "missing": missing, "plan": p,
-              "literature_added": literature, "indicators_added": indicators,
+              "literature_added": literature, "indicators_added": indicators, "unreachable": unreachable,
               "found_something": bool(sum(literature.values()) or indicators), "needs_people": p.get("needs_people") or []}
     return result
 
@@ -166,7 +182,9 @@ def summary_markdown(result):
         lines.append("- Added %d new research record(s) for %s" % (n, names.get(iso3, iso3)))
     for ind in result["indicators_added"]:
         lines.append("- Added the WHO indicator series “%s” for every country in the corpus" % ind["name"])
-    if not result["found_something"]:
+    if result.get("unreachable"):
+        lines.append("- Could not reach: %s. The search is run again automatically; nothing here needs you yet." % ", ".join(result["unreachable"]))
+    elif not result["found_something"]:
         lines.append("- Found nothing new at the sources it can reach (PubMed and the WHO Global Health Observatory).")
     if result["needs_people"]:
         lines += ["", "**What only people can supply**", ""] + ["- %s" % x for x in result["needs_people"]]
@@ -186,6 +204,7 @@ def main(argv=None):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write("found=%s\n" % str(result["found_something"]).lower())
             fh.write("needs_people=%s\n" % str(bool(result["needs_people"])).lower())
+            fh.write("unreachable=%s\n" % str(bool(result["unreachable"])).lower())
     return 0
 
 
