@@ -4,6 +4,7 @@
   "sources": {
     "dhs": {
       "api": "https://api.dhsprogram.com/rest/dhs/",
+      "kept_copy_on_file": false,
       "licence": "The DHS Program indicator data via api.dhsprogram.com; attribution required (https://api.dhsprogram.com/)",
       "requested_but_unavailable": [
         {
