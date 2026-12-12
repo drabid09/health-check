@@ -6,76 +6,118 @@
  "asked_by": "drabid09",
  "analysis": null,
  "context": [],
- "revision": 1,
+ "revision": 2,
  "gap_issue": 8,
- "generated": "2026-12-12 17:54 UTC",
+ "generated": "2026-12-12 17:56 UTC",
  "model_ready": true,
  "model": "claude_code:claude-opus-5-5",
  "answer": [
   {
-   "statement": "Nationally, about 80% of births in Nepal were attended by skilled health personnel in 2022 (80.1%). This is the most recent figure in the sources.",
+   "statement": "At national level, the latest figure in the repository is 80.1% of births in Nepal attended by skilled health personnel in 2022 (WHO Global Health Observatory). This is a figure for the whole country. It does not tell you the rate in any district or community. It is also four years old, and nothing more recent is in the sources.",
    "basis": "evidence",
    "refs": [
     "R2"
    ],
    "confidence": "moderate",
-   "caveat": "This is a national figure and does not describe any particular community. The data point is from 2022, four years ago. Nobody on the platform has checked the series, so confidence is moderate at most."
+   "caveat": "No person has checked this indicator series, so confidence is capped at moderate. It is a survey-based national estimate and does not describe any particular community."
   },
   {
-   "statement": "Skilled attendance at birth rose from 11.9% in 2000 to 80.1% in 2022, roughly a sevenfold increase. The rise was slow to 2006 (18.7%), fastest from 2006 to 2014 (36% in 2011, 55.6% in 2014), flat from 2014 to 2017 (58% in 2016 and 2017), then rose sharply to 77.2% in 2019 before reaching 80.1% in 2022. The World Bank series matches the WHO series through 2019 and adds 15.8% for 2004.",
+   "statement": "Since 2000, the national share rose about sevenfold, from 11.9% in 2000 to 80.1% in 2022. The WHO series runs: 2000 11.9%, 2001 10.9%, 2006 18.7%, 2011 36%, 2014 55.6%, 2016 58%, 2019 77.2%, 2022 80.1%. The World Bank series gives the same values up to 2019 and adds 15.8% for 2004 and 58% for 2017. Both series probably draw on the same underlying surveys, so they confirm each other's figures but are not independent measurements.",
    "basis": "evidence",
    "refs": [
     "R2",
     "R3"
    ],
    "confidence": "moderate",
-   "caveat": "National figures only. The years are drawn from different national surveys, so small changes between neighbouring points may reflect survey differences rather than real change. The 2001 value (10.9%) is slightly lower than the 2000 value (11.9%) and is probably an example of this."
+   "caveat": "No person has checked either series. Both sources are national. The 2017 value repeats the 2016 value exactly, which may mean it was carried forward rather than newly measured. That is an inference, not something the source states."
   },
   {
-   "statement": "Over the same period, the share of births assisted by a traditional birth attendant fell from 23% in 2001 to 4.2% in 2016. It was 6.5% in 2022.",
+   "statement": "The rise was uneven. Up to about 2006 it was slow: under 20% of births had a skilled attendant. Between 2006 and 2014 the share roughly tripled, to 55.6%. It then levelled off around 58% in 2016 to 2017, jumped to 77.2% by 2019, and gained only 3 more points by 2022. The slower gain at the end may simply reflect that improvement gets harder as coverage gets close to full. The sources do not say why.",
+   "basis": "evidence",
+   "refs": [
+    "R2",
+    "R3"
+   ],
+   "confidence": "moderate",
+   "caveat": "The pattern is in the data. The explanation for the slowdown is my inference. Survey years are irregular, so the size of short-interval changes should be read cautiously."
+  },
+  {
+   "statement": "Over the same period, the national share of births attended by a traditional birth attendant fell. It was 22.7% in 1996 and 23% in 2001, then 4.2% in 2016 and 6.5% in 2022 (DHS, births in the three years before each survey). The small rise between 2016 and 2022 may be within survey error. Without the confidence intervals it should not be read as a real reversal.",
    "basis": "evidence",
    "refs": [
     "R5"
    ],
    "confidence": "moderate",
-   "caveat": "DHS national survey data covering births in the three years before each survey. A single 2022 point is not enough to show that traditional attendance is rising again."
+   "caveat": "This is a national DHS series and nobody has checked it. Its reference period (births in the previous three years) differs from the WHO and World Bank series, so the two cannot be compared exactly."
   },
   {
-   "statement": "Skilled attendance at birth measures who attended, based on their training. It does not measure the quality of care. A 2014 qualitative study in Palpa district found that skilled birth attendants posted alone felt unable to manage obstetric complications and identified weak referral systems. A 2005 assessment showed that which cadres count as skilled attendants in Nepal has been a matter of definition and training.",
+   "statement": "A 2005 study warns that who counts as skilled has varied in Nepal. It found that maternal and child health workers given extra midwifery training could meet the definition of a community-level skilled birth attendant. A 2014 qualitative study in Palpa district found that skilled birth attendants posted alone in remote birthing centres felt unable to manage obstetric complications. So a higher attendance rate does not by itself show better quality of care or the ability to handle emergencies.",
    "basis": "evidence",
    "refs": [
-    "R9",
-    "R11"
+    "R11",
+    "R9"
    ],
    "confidence": "moderate",
-   "caveat": "These studies are from 2014 and 2005, and the 2014 study covers a single district. They may not reflect current conditions."
+   "caveat": "Both studies are old (2005 and 2014). The Palpa study covers one hill district and may not reflect conditions elsewhere or today."
   },
   {
-   "statement": "The rise probably coincided with more trained skilled birth attendants and new birthing centres, which the 2014 Palpa study describes, and possibly with policies that lowered the cost of giving birth in a facility. Timing alone does not show that any of these caused the increase.",
+   "statement": "The 2014 Palpa study notes that the government increased the number of trained skilled birth attendants and posted them in new 24-hour birthing centres. That expansion happened at the same time as the rise. But the sources cannot show that it caused the rise. Other changes over the same period could also have contributed, such as more antenatal care, roads, migration, falling fertility, cash incentives for facility births and rising education.",
    "basis": "ai_hypothesis",
    "refs": [],
    "confidence": "low",
-   "caveat": "This is general knowledge, not drawn from this repository's data. No source here attributes the national trend to any specific cause."
+   "caveat": "This is a hypothesis drawing on R9's description of the policy, not a finding. No source in the repository tests which factors drove the national trend."
   },
   {
-   "statement": "A national average of 80% can hide much lower coverage in some places and groups. Skilled attendance commonly varies by province, by remoteness, and by household wealth, caste or ethnicity, migration status and parity. Several retrieved studies list such factors as keywords, but their findings are not available here.",
+   "statement": "National antenatal care rose alongside skilled birth attendance. Antenatal care from a skilled provider went from 28.2% in 2001 to 94.5% in 2022 (DHS). Women receiving any prenatal care went from 27% in 2000 to 88.8% in 2019 (World Bank). Even in 2022 there was still a gap of about 14 points between antenatal care from a skilled provider (94.5%) and skilled birth attendance (80.1%). Some women who see a skilled provider during pregnancy still give birth without one.",
+   "basis": "evidence",
+   "refs": [
+    "R6",
+    "R4",
+    "R2"
+   ],
+   "confidence": "moderate",
+   "caveat": "These are national figures from different sources with different definitions and reference periods, so the 14-point gap is approximate. Nobody has checked them."
+  },
+  {
+   "statement": "Several recent studies look at who misses out on skilled birth attendance in Nepal. One covers the whole country (2024), one Lumbini Province (2025) and one Kathmandu Valley slums (2025). Their keywords point to wealth, caste, parity, migration and insurance as factors. Only titles and keywords are available in the repository, so their findings cannot be reported here.",
+   "basis": "evidence",
+   "refs": [
+    "R10",
+    "R12",
+    "R15"
+   ],
+   "confidence": "low",
+   "caveat": "Only metadata was retrieved. The full texts need to be read before saying anything about the size or direction of these differences."
+  },
+  {
+   "statement": "In general, a national average of about 80% in countries like Nepal can hide much lower coverage in remote mountain districts, among the poorest households and among some caste or ethnic groups. Coverage is also usually higher in cities than in rural areas. For any specific community, check local facility and health information system records, or subnational survey estimates, rather than relying on the national figure.",
    "basis": "ai_hypothesis",
    "refs": [],
    "confidence": "low",
-   "caveat": "This is general knowledge, not drawn from this repository's data. The relevant studies (2024 and 2025) are available as titles and keywords only, so no results can be drawn from them. The figure in this statement has no source in the repository. Do not quote it without checking it."
+   "caveat": "This is general public-health knowledge, not data from this repository. Local gaps are a hypothesis to test and are not established for any place in Nepal. The figure in this statement has no source in the repository. Do not quote it without checking it."
+  },
+  {
+   "statement": "R1 is a worked example written for the repository. It is not a real community investigation and adds no data on skilled birth attendance.",
+   "basis": "evidence",
+   "refs": [
+    "R1"
+   ],
+   "confidence": "moderate",
+   "caveat": "Mentioned only so that R1 is not taken as describing a community."
   }
  ],
  "not_answerable": [
-  "Percentage of births attended by skilled health personnel in Nepal after 2022",
-  "Skilled birth attendance in Nepal by province or district, 2016-2022 or later",
-  "Skilled birth attendance in Nepal by wealth quintile, caste/ethnicity and urban/rural residence",
-  "Institutional (facility) delivery rate in Nepal, 2000-2022",
-  "Evaluations attributing Nepal's increase in skilled birth attendance to specific policies or programmes",
-  "Findings of the 2024 and 2025 studies on factors associated with skilled birth attendance in Nepal, Lumbini Province and Kathmandu slums"
+  "National skilled birth attendance in Nepal for any year after 2022",
+  "Skilled birth attendance in Nepal by province and district after 2016",
+  "Skilled birth attendance in Nepal by wealth quintile, caste/ethnicity, urban/rural residence and education, from the 2022 Nepal DHS",
+  "Confidence intervals for the Nepal DHS 2016 and 2022 estimates of skilled birth attendance and of traditional birth attendant assistance",
+  "Evaluations that separate the effect of specific Nepal policies (birthing centre expansion, financial incentives for facility birth) on the national rise in skilled birth attendance",
+  "Quality of care and emergency obstetric readiness at Nepal birthing centres after 2014",
+  "Findings (not only metadata) of the 2024 to 2025 studies on factors associated with skilled birth attendance in Nepal, Lumbini Province and Kathmandu Valley slums"
  ],
  "flags": [
-  "Lowered confidence of hypothesis \"A national average of 80% can hide much lower coverage in some places …\" to low: it is not supported by a source.",
-  "Marked an unsourced figure in \"A national average of 80% can hide much lower coverage in some places …\": it comes from general knowledge or inference, not from a source here."
+  "Marked an unsourced figure in \"In general, a national average of about 80% in countries like Nepal ca…\": it comes from general knowledge or inference, not from a source here.",
+  "Lowered confidence of \"R1 is a worked example written for the repository. It is not a real co…\" to moderate: none of its sources has been checked by a person."
  ],
  "note": "",
  "retry": false,
@@ -624,5 +666,20 @@
     ]
    ]
   }
- ]
+ ],
+ "retries": 0,
+ "gap_result": {
+  "literature_added": {
+   "NPL": 0,
+   "WLD": 241
+  },
+  "indicators_added": [],
+  "needs_people": [
+   "Collect district-level and facility-level delivery registers from health facilities in Lumbini Province and the Kathmandu slum wards, recording births attended by skilled personnel for the most recent 3 to 5 years, disaggregated by ward, ethnicity or caste, and wealth where recorded.",
+   "Obtain the 2024 and 2025 study datasets or reports from their authors, or run a household or facility survey in Lumbini Province and Kathmandu slums, to confirm which factors were associated with skilled birth attendance there.",
+   "Interview recently delivered women, families, health workers and female community health volunteers in the target community about distance, cost, transport, referral experience, and acceptability of facility birth, to test which barriers actually apply locally.",
+   "Gather local records on maternity incentive payments, transport support and staffing at the local health facilities, with dates of introduction, to judge whether any programme plausibly coincided with changes in local birth attendance."
+  ],
+  "found_something": true
+ }
 }
