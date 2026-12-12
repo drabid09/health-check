@@ -141,8 +141,7 @@ def test_no_matching_indicator_adds_nothing(monkeypatch, tmp_path):
     monkeypatch.setattr(gaps.harvest, "harvest_gho", lambda *a, **k: called.append(a) or ([], []))
     assert gaps.find_indicators(["snakebite incidence rate"], tmp_path, log=lambda m: None) == [] and called == []
     assert gaps.find_indicators([], tmp_path, log=lambda m: None) == []
-    import inspect
-    assert "WHO_GHO if codes is None else codes" in inspect.getsource(gaps.harvest.harvest_gho)
+    assert "WHO_GHO if codes is None else codes" in (ROOT / "chi" / "reference" / "harvest.py").read_text()
 
 
 def test_a_gap_task_stays_open_when_people_are_still_needed():
