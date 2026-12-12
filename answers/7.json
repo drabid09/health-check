@@ -1,0 +1,628 @@
+{
+ "schema": 1,
+ "id": 7,
+ "mode": "answer",
+ "question": "What share of births in Nepal are attended by skilled health personnel, and how has that changed since 2000?",
+ "asked_by": "drabid09",
+ "analysis": null,
+ "context": [],
+ "revision": 1,
+ "gap_issue": 8,
+ "generated": "2026-12-12 17:54 UTC",
+ "model_ready": true,
+ "model": "claude_code:claude-opus-5-5",
+ "answer": [
+  {
+   "statement": "Nationally, about 80% of births in Nepal were attended by skilled health personnel in 2022 (80.1%). This is the most recent figure in the sources.",
+   "basis": "evidence",
+   "refs": [
+    "R2"
+   ],
+   "confidence": "moderate",
+   "caveat": "This is a national figure and does not describe any particular community. The data point is from 2022, four years ago. Nobody on the platform has checked the series, so confidence is moderate at most."
+  },
+  {
+   "statement": "Skilled attendance at birth rose from 11.9% in 2000 to 80.1% in 2022, roughly a sevenfold increase. The rise was slow to 2006 (18.7%), fastest from 2006 to 2014 (36% in 2011, 55.6% in 2014), flat from 2014 to 2017 (58% in 2016 and 2017), then rose sharply to 77.2% in 2019 before reaching 80.1% in 2022. The World Bank series matches the WHO series through 2019 and adds 15.8% for 2004.",
+   "basis": "evidence",
+   "refs": [
+    "R2",
+    "R3"
+   ],
+   "confidence": "moderate",
+   "caveat": "National figures only. The years are drawn from different national surveys, so small changes between neighbouring points may reflect survey differences rather than real change. The 2001 value (10.9%) is slightly lower than the 2000 value (11.9%) and is probably an example of this."
+  },
+  {
+   "statement": "Over the same period, the share of births assisted by a traditional birth attendant fell from 23% in 2001 to 4.2% in 2016. It was 6.5% in 2022.",
+   "basis": "evidence",
+   "refs": [
+    "R5"
+   ],
+   "confidence": "moderate",
+   "caveat": "DHS national survey data covering births in the three years before each survey. A single 2022 point is not enough to show that traditional attendance is rising again."
+  },
+  {
+   "statement": "Skilled attendance at birth measures who attended, based on their training. It does not measure the quality of care. A 2014 qualitative study in Palpa district found that skilled birth attendants posted alone felt unable to manage obstetric complications and identified weak referral systems. A 2005 assessment showed that which cadres count as skilled attendants in Nepal has been a matter of definition and training.",
+   "basis": "evidence",
+   "refs": [
+    "R9",
+    "R11"
+   ],
+   "confidence": "moderate",
+   "caveat": "These studies are from 2014 and 2005, and the 2014 study covers a single district. They may not reflect current conditions."
+  },
+  {
+   "statement": "The rise probably coincided with more trained skilled birth attendants and new birthing centres, which the 2014 Palpa study describes, and possibly with policies that lowered the cost of giving birth in a facility. Timing alone does not show that any of these caused the increase.",
+   "basis": "ai_hypothesis",
+   "refs": [],
+   "confidence": "low",
+   "caveat": "This is general knowledge, not drawn from this repository's data. No source here attributes the national trend to any specific cause."
+  },
+  {
+   "statement": "A national average of 80% can hide much lower coverage in some places and groups. Skilled attendance commonly varies by province, by remoteness, and by household wealth, caste or ethnicity, migration status and parity. Several retrieved studies list such factors as keywords, but their findings are not available here.",
+   "basis": "ai_hypothesis",
+   "refs": [],
+   "confidence": "low",
+   "caveat": "This is general knowledge, not drawn from this repository's data. The relevant studies (2024 and 2025) are available as titles and keywords only, so no results can be drawn from them. The figure in this statement has no source in the repository. Do not quote it without checking it."
+  }
+ ],
+ "not_answerable": [
+  "Percentage of births attended by skilled health personnel in Nepal after 2022",
+  "Skilled birth attendance in Nepal by province or district, 2016-2022 or later",
+  "Skilled birth attendance in Nepal by wealth quintile, caste/ethnicity and urban/rural residence",
+  "Institutional (facility) delivery rate in Nepal, 2000-2022",
+  "Evaluations attributing Nepal's increase in skilled birth attendance to specific policies or programmes",
+  "Findings of the 2024 and 2025 studies on factors associated with skilled birth attendance in Nepal, Lumbini Province and Kathmandu slums"
+ ],
+ "flags": [
+  "Lowered confidence of hypothesis \"A national average of 80% can hide much lower coverage in some places …\" to low: it is not supported by a source.",
+  "Marked an unsourced figure in \"A national average of 80% can hide much lower coverage in some places …\": it comes from general knowledge or inference, not from a source here."
+ ],
+ "note": "",
+ "retry": false,
+ "sources": [
+  {
+   "ref": "R1",
+   "key": "investigation:example-antenatal-care",
+   "kind": "investigation",
+   "source": "Investigation in this repository (worked example)",
+   "title": "Example: low antenatal care attendance",
+   "country": "",
+   "years": [
+    null,
+    null
+   ],
+   "url": "example-antenatal-care/"
+  },
+  {
+   "ref": "R2",
+   "key": "who_gho:MDG_0000000025",
+   "kind": "indicator",
+   "source": "WHO Global Health Observatory",
+   "title": "Births attended by skilled health personnel (%)",
+   "country": "Nepal",
+   "years": [
+    2000,
+    2022
+   ],
+   "url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/MDG_0000000025"
+  },
+  {
+   "ref": "R3",
+   "key": "worldbank:SH.STA.BRTC.ZS",
+   "kind": "indicator",
+   "source": "World Bank Open Data",
+   "title": "Births attended by skilled health staff (% of total)",
+   "country": "Nepal",
+   "years": [
+    1991,
+    2019
+   ],
+   "url": "https://data.worldbank.org/indicator/SH.STA.BRTC.ZS?locations=NP"
+  },
+  {
+   "ref": "R4",
+   "key": "worldbank:SH.STA.ANVC.ZS",
+   "kind": "indicator",
+   "source": "World Bank Open Data",
+   "title": "Pregnant women receiving prenatal care (%)",
+   "country": "Nepal",
+   "years": [
+    1991,
+    2019
+   ],
+   "url": "https://data.worldbank.org/indicator/SH.STA.ANVC.ZS?locations=NP"
+  },
+  {
+   "ref": "R5",
+   "key": "dhs:RH_DELA_C_TBA",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Assistance during delivery: Traditional birth attendant",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_DELA_C_TBA"
+  },
+  {
+   "ref": "R6",
+   "key": "dhs:RH_ANCP_W_SKP",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Antenatal care from a skilled provider",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCP_W_SKP"
+  },
+  {
+   "ref": "R7",
+   "key": "dhs:RH_ANCP_W_TBA",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Antenatal care provider: Traditional birth attendant",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCP_W_TBA"
+  },
+  {
+   "ref": "R8",
+   "key": "MED:36033921",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "An insight into two decades of Skilled Birth Attendants in Nepal.",
+   "country": "Nepal",
+   "years": [
+    2022,
+    2022
+   ],
+   "url": "https://europepmc.org/article/MED/36033921"
+  },
+  {
+   "ref": "R9",
+   "key": "MED:25252172",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Provider perspectives on the enabling environment required for skilled birth attendance: a qualitative study in western Nepal.",
+   "country": "Nepal",
+   "years": [
+    2014,
+    2014
+   ],
+   "url": "https://europepmc.org/article/MED/25252172"
+  },
+  {
+   "ref": "R10",
+   "key": "OA:W4409165095",
+   "kind": "literature",
+   "source": "OpenAlex",
+   "title": "Factors Associated with Skilled Birth Attendance in Nepal",
+   "country": "Nepal",
+   "years": [
+    2024,
+    2024
+   ],
+   "url": "https://doi.org/10.3126/cdj.v32i46.77010"
+  },
+  {
+   "ref": "R11",
+   "key": "MED:15847895",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Skilled birth attendance: what does it mean and how can it be measured? A clinical skills assessment of maternal and child health workers in Nepal.",
+   "country": "Nepal",
+   "years": [
+    2005,
+    2005
+   ],
+   "url": "https://europepmc.org/article/MED/15847895"
+  },
+  {
+   "ref": "R12",
+   "key": "OA:W4413247129",
+   "kind": "literature",
+   "source": "OpenAlex",
+   "title": "Exploring the Factors Affecting Skilled Birth Attendance in Lumbini Province",
+   "country": "Nepal",
+   "years": [
+    2025,
+    2025
+   ],
+   "url": "https://doi.org/10.3126/tja.v2i01.82782"
+  },
+  {
+   "ref": "R13",
+   "key": "MED:23751594",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Birth preparedness and skilled attendance at birth in Nepal: implications for achieving millennium development goal 5.",
+   "country": "Nepal",
+   "years": [
+    2013,
+    2013
+   ],
+   "url": "https://europepmc.org/article/MED/23751594"
+  },
+  {
+   "ref": "R14",
+   "key": "OA:W2966054715",
+   "kind": "literature",
+   "source": "OpenAlex",
+   "title": "Evaluation of a cluster-randomized controlled trial to increase skilled birth attendant utilization in mid- and far-western Nepal",
+   "country": "Nepal",
+   "years": [
+    2018,
+    2018
+   ],
+   "url": "https://www.imedpub.com/conference-abstracts-files/evaluation-of-a-clusterrandomized-controlled-trial-to-increase.pdf"
+  },
+  {
+   "ref": "R15",
+   "key": "OA:W4410323806",
+   "kind": "literature",
+   "source": "OpenAlex",
+   "title": "Factors Associated with Skilled Birth Attendance in Slum Areas of Kathmandu Valley, Nepal",
+   "country": "Nepal",
+   "years": [
+    2025,
+    2025
+   ],
+   "url": "https://doi.org/10.52783/jisem.v10i44s.8695"
+  },
+  {
+   "ref": "R16",
+   "key": "PM:23110138",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Increasing the use of skilled health personnel where traditional birth attendants were providers of childbirth care: a systematic review.",
+   "country": "Bangladesh",
+   "years": [
+    2012,
+    2012
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23110138/"
+  },
+  {
+   "ref": "R17",
+   "key": "PM:23065900",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Increasing skilled birth attendance through midwifery workforce management.",
+   "country": "Bangladesh",
+   "years": [
+    2012,
+    2012
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23065900/"
+  },
+  {
+   "ref": "R18",
+   "key": "PM:42981335",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "'Doing the best we can': Skilled birth attendants' perspectives on delivering respectful maternity care within constrained public health systems in India.",
+   "country": "India",
+   "years": [
+    2026,
+    2026
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42981335/"
+  },
+  {
+   "ref": "R19",
+   "key": "PM:36550470",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Proper partograph utilization among skilled birth attendants in Hawassa city public health facilities, Sidama region, Ethiopia, in 2021.",
+   "country": "Ethiopia",
+   "years": [
+    2022,
+    2022
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36550470/"
+  },
+  {
+   "ref": "R20",
+   "key": "PM:27711144",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Accelerated Training of Skilled Birth Attendants in a Marginalized Population on the Thai-Myanmar Border: A Multiple Methods Program Evaluation.",
+   "country": "Thailand",
+   "years": [
+    2016,
+    2016
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27711144/"
+  }
+ ],
+ "data": [
+  {
+   "ref": "R2",
+   "key": "who_gho:MDG_0000000025",
+   "title": "Births attended by skilled health personnel (%)",
+   "source": "WHO Global Health Observatory",
+   "note": "",
+   "trend": {
+    "first_year": 2000,
+    "first_value": 11.9,
+    "last_year": 2022,
+    "last_value": 80.1,
+    "direction": "increasing",
+    "points": 8
+   },
+   "points": [
+    [
+     2000,
+     11.9
+    ],
+    [
+     2001,
+     10.9
+    ],
+    [
+     2006,
+     18.7
+    ],
+    [
+     2011,
+     36.0
+    ],
+    [
+     2014,
+     55.6
+    ],
+    [
+     2016,
+     58.0
+    ],
+    [
+     2019,
+     77.2
+    ],
+    [
+     2022,
+     80.1
+    ]
+   ]
+  },
+  {
+   "ref": "R3",
+   "key": "worldbank:SH.STA.BRTC.ZS",
+   "title": "Births attended by skilled health staff (% of total)",
+   "source": "World Bank Open Data",
+   "note": "",
+   "trend": {
+    "first_year": 1991,
+    "first_value": 7.4,
+    "last_year": 2019,
+    "last_value": 77.2,
+    "direction": "increasing",
+    "points": 11
+   },
+   "points": [
+    [
+     1991,
+     7.4
+    ],
+    [
+     1996,
+     9
+    ],
+    [
+     2000,
+     11.9
+    ],
+    [
+     2001,
+     10.9
+    ],
+    [
+     2004,
+     15.8
+    ],
+    [
+     2006,
+     18.7
+    ],
+    [
+     2011,
+     36
+    ],
+    [
+     2014,
+     55.6
+    ],
+    [
+     2016,
+     58
+    ],
+    [
+     2017,
+     58
+    ],
+    [
+     2019,
+     77.2
+    ]
+   ]
+  },
+  {
+   "ref": "R4",
+   "key": "worldbank:SH.STA.ANVC.ZS",
+   "title": "Pregnant women receiving prenatal care (%)",
+   "source": "World Bank Open Data",
+   "note": "",
+   "trend": {
+    "first_year": 1991,
+    "first_value": 15.4,
+    "last_year": 2019,
+    "last_value": 88.8,
+    "direction": "increasing",
+    "points": 10
+   },
+   "points": [
+    [
+     1991,
+     15.4
+    ],
+    [
+     1996,
+     23.6
+    ],
+    [
+     2000,
+     27
+    ],
+    [
+     2001,
+     27.9
+    ],
+    [
+     2006,
+     43.7
+    ],
+    [
+     2011,
+     58.3
+    ],
+    [
+     2014,
+     68.3
+    ],
+    [
+     2016,
+     83.6
+    ],
+    [
+     2017,
+     83.6
+    ],
+    [
+     2019,
+     88.8
+    ]
+   ]
+  },
+  {
+   "ref": "R5",
+   "key": "dhs:RH_DELA_C_TBA",
+   "title": "Assistance during delivery: Traditional birth attendant",
+   "source": "The DHS Program",
+   "note": "Three years preceding the survey",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 22.7,
+    "last_year": 2022,
+    "last_value": 6.5,
+    "direction": "decreasing",
+    "points": 6
+   },
+   "points": [
+    [
+     1996,
+     22.7
+    ],
+    [
+     2001,
+     23
+    ],
+    [
+     2006,
+     18.7
+    ],
+    [
+     2011,
+     9.9
+    ],
+    [
+     2016,
+     4.2
+    ],
+    [
+     2022,
+     6.5
+    ]
+   ]
+  },
+  {
+   "ref": "R6",
+   "key": "dhs:RH_ANCP_W_SKP",
+   "title": "Antenatal care from a skilled provider",
+   "source": "The DHS Program",
+   "note": "Three years preceding the survey",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 23.7,
+    "last_year": 2022,
+    "last_value": 94.5,
+    "direction": "increasing",
+    "points": 6
+   },
+   "points": [
+    [
+     1996,
+     23.7
+    ],
+    [
+     2001,
+     28.2
+    ],
+    [
+     2006,
+     44.3
+    ],
+    [
+     2011,
+     59.4
+    ],
+    [
+     2016,
+     85.6
+    ],
+    [
+     2022,
+     94.5
+    ]
+   ]
+  },
+  {
+   "ref": "R7",
+   "key": "dhs:RH_ANCP_W_TBA",
+   "title": "Antenatal care provider: Traditional birth attendant",
+   "source": "The DHS Program",
+   "note": "Three years preceding the survey",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 0.7,
+    "last_year": 2022,
+    "last_value": 0,
+    "direction": "decreasing",
+    "points": 4
+   },
+   "points": [
+    [
+     1996,
+     0.7
+    ],
+    [
+     2001,
+     0.4
+    ],
+    [
+     2006,
+     0.1
+    ],
+    [
+     2022,
+     0
+    ]
+   ]
+  }
+ ]
+}
