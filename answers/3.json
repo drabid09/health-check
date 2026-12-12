@@ -1,0 +1,1387 @@
+{
+ "schema": 1,
+ "id": 3,
+ "mode": "analysis",
+ "question": "Antenatal care attendance is low in a remote hill municipality. What have Nepal and other countries done about this, and what should we try first?",
+ "asked_by": "drabid09",
+ "analysis": {
+  "headline": "None of the documents measure antenatal care in this municipality, so we can't yet say whether attendance there is low, or what \"low\" means. Nationally, Nepal has moved from most women getting no antenatal care in 1996 to almost all getting some by 2022. The bigger national gap in 2016 was women dropping out between check-ups and birth, and remote areas lagged well behind. Try these first: measure attendance locally, ask women directly, and list what programmes and services already exist. Hold back interventions until then. A community and facility programme in remote riverine Bangladesh raised the share of women with 4 or more visits, but it is a single study.",
+  "is_it_a_problem": [
+   {
+    "statement": "None of the retrieved documents measures antenatal care in this hill municipality. The municipality is not named, and no local figures, registers or survey results were supplied. The concern that attendance is low is a report to check, not an established finding. It also does not say which measure is low: any visit, a first visit in the first trimester, 4 or more visits, or the link through to a facility birth.",
+    "basis": "ai_hypothesis",
+    "refs": [],
+    "confidence": "low",
+    "caveat": "This assesses what the retrieved set contains. Local data may exist that was not supplied."
+   },
+   {
+    "statement": "Nationally, the share of Nepali women with a recent birth who had no antenatal care fell from 55% in 1996 to 50.6% in 2001, 24.2% in 2006, 14.4% in 2011, 4.2% in 2016 and 2.6% in 2022. By 2022, about 97% of women nationally had some antenatal care.",
+    "basis": "evidence",
+    "refs": [
+     "R3"
+    ],
+    "confidence": "moderate",
+    "caveat": "National DHS figure for births in the three years before each survey. The latest point is 2022, four years old. It describes Nepal, not this municipality. It has not been checked by a person."
+   },
+   {
+    "statement": "A second national series uses a different definition: at least one visit with skilled health personnel. It rose from 15.4% in 1991 to 58.3% in 2011, 83.6% in 2016 and 88.8% in 2019.",
+    "basis": "evidence",
+    "refs": [
+     "R2"
+    ],
+    "confidence": "moderate",
+    "caveat": "The latest point is 2019, seven years old. Because it counts only skilled providers, it does not match the DHS any-care figure. Don't combine the two series."
+   },
+   {
+    "statement": "Women are also starting care earlier nationally. The share whose first visit came before 4 months of pregnancy rose from 13.1% in 1996 to 72.8% in 2022, and the median month of the first visit fell from 5.4 to 3.5. In 2022, 21.5% first attended at 4 to 5 months, 2.7% at 6 to 7 months and 0.3% at 8 months or later. Together, about one woman in four nationally began care after the first trimester.",
+    "basis": "evidence",
+    "refs": [
+     "R9",
+     "R4",
+     "R7",
+     "R8",
+     "R6"
+    ],
+    "confidence": "moderate",
+    "caveat": "National DHS figures from 2022. A qualitative study (R20) puts late first attendance at about one-third, but that figure is background in a hospital-based paper, not its own measurement."
+   },
+   {
+    "statement": "A 2021 analysis of the 2016 national survey found that about 41% of women completed all routine maternity visits: at least four antenatal visits, a facility birth and a postnatal visit. Most dropping out happened around childbirth. The authors describe first-visit coverage as universal but continuity as poor. If the same holds locally, the gap is more likely to be in follow-up visits and place of birth than in first contact.",
+    "basis": "evidence",
+    "refs": [
+     "R16"
+    ],
+    "confidence": "moderate",
+    "caveat": "Survey data from 2016, now ten years old and national. Whether this pattern holds in the municipality is a hypothesis to test."
+   },
+   {
+    "statement": "Remote areas can sit far below national figures. In Solukhumbu, a remote mountainous district, a household survey run between 2015 and 2018 found that 35.7% of births took place in a health facility and 35.2% were attended by a skilled birth attendant. The authors concluded that most women there do not receive high-quality antenatal and delivery care.",
+    "basis": "evidence",
+    "refs": [
+     "R17"
+    ],
+    "confidence": "moderate",
+    "caveat": "This was one mountain district, eight to eleven years ago. The abstract gives no antenatal attendance figures. It shows remote areas can lag, not that this hill municipality does."
+   },
+   {
+    "statement": "The repository's only related investigation is an illustrative worked example covering Nepal as a whole. Its verdict was insufficient evidence, and it noted that no search for previous programmes had been done. It describes no real community and says nothing about this municipality.",
+    "basis": "evidence",
+    "refs": [
+     "R1"
+    ],
+    "confidence": "moderate",
+    "caveat": "Useful only as a reminder of the same gaps. It is not data about this place."
+   }
+  ],
+  "who_is_affected": [
+   {
+    "statement": "In the 2016 national survey, these groups were more likely to drop out of the maternity care pathway: women of disadvantaged ethnic groups, poorer women, women who could not read, Bhojpuri speakers, women in the remote provinces of Karnali and Sudurpaschim, women with four or more births, women working in agriculture, and women whose last birth was unwanted. Dropping out was also higher among women with poor awareness of health mothers' groups and women who saw a lack of female providers as a problem.",
+    "basis": "evidence",
+    "refs": [
+     "R16"
+    ],
+    "confidence": "moderate",
+    "caveat": "These are national associations from 2016 data. They show who is less likely to complete care, not why. An association with ethnicity or language must not be read as a cultural explanation. Whether this municipality is in Karnali or Sudurpaschim is not known."
+   },
+   {
+    "statement": "In remote Solukhumbu, 52.8% (47 of 89) of women who gave birth outside a facility said transport problems, or too little time to travel once labour began, kept them from a facility.",
+    "basis": "evidence",
+    "refs": [
+     "R17"
+    ],
+    "confidence": "moderate",
+    "caveat": "This concerns birth, not antenatal visits, in a small subsample from one mountain district surveyed 2015 to 2018."
+   },
+   {
+    "statement": "In a qualitative study at three Nepali hospitals, women who first attended after the first trimester were described as having limited awareness of why early care matters. Family and community members were described as strong influences on when women sought care.",
+    "basis": "evidence",
+    "refs": [
+     "R20"
+    ],
+    "confidence": "moderate",
+    "caveat": "Participants were reached through hospitals, so this mainly reflects women who eventually attended. It says little about women in remote areas who never attend."
+   },
+   {
+    "statement": "Within a hill municipality, the women least reached may be those who live furthest from a health post in walking time, those with many previous births, those with unintended pregnancies, and those whose households cannot spare their labour. This must be tested with local data and with women themselves.",
+    "basis": "ai_hypothesis",
+    "refs": [],
+    "confidence": "low",
+    "caveat": "This is extrapolated from national associations and general knowledge. It is not observed here."
+   }
+  ],
+  "perspectives": [
+   {
+    "perspective": "epidemiological",
+    "findings": [
+     {
+      "statement": "National data point to three different questions. Few women get no care at all (2.6% in 2022). About a quarter start after the first trimester (2022). Fewer complete the full pathway through to a facility birth and postnatal care (about 41% in 2016). Any local intervention should target whichever of these is actually low in the municipality.",
+      "basis": "evidence",
+      "refs": [
+       "R3",
+       "R9",
+       "R7",
+       "R16"
+      ],
+      "confidence": "moderate",
+      "caveat": "All national, from 2016 and 2022. Local rates are unknown."
+     },
+     {
+      "statement": "In a tertiary care centre during the COVID-19 pandemic (July to September 2021), 25% of 196 pregnant women attending care were attending irregularly. Disruptions can cause irregular attendance even among women who are already in care.",
+      "basis": "evidence",
+      "refs": [
+       "R12"
+      ],
+      "confidence": "low",
+      "caveat": "Convenience sample at one tertiary hospital during a pandemic. Not applicable to a remote municipality today."
+     }
+    ]
+   },
+   {
+    "perspective": "sociocultural",
+    "findings": [
+     {
+      "statement": "Hospital staff, women and stakeholders described family and community as significant influences on when women start antenatal care.",
+      "basis": "evidence",
+      "refs": [
+       "R20"
+      ],
+      "confidence": "moderate",
+      "caveat": "Hospital-based qualitative study. Who decides about care-seeking in households in this municipality must be asked, not assumed."
+     },
+     {
+      "statement": "Nationally, women who saw a lack of female providers as a problem were more likely to drop out of care. Whether this matters locally depends on who staffs the nearest health posts and on what local women say.",
+      "basis": "evidence",
+      "refs": [
+       "R16"
+      ],
+      "confidence": "moderate",
+      "caveat": "This is an association in 2016 data. It may reflect other differences between these women."
+     }
+    ]
+   },
+   {
+    "perspective": "behavioural",
+    "findings": [
+     {
+      "statement": "Limited awareness of why early antenatal care matters was the main reported reason for late first attendance in a hospital-based qualitative study. Its authors recommend community health education and investment in first-trimester services.",
+      "basis": "evidence",
+      "refs": [
+       "R20"
+      ],
+      "confidence": "moderate",
+      "caveat": "These are reported perceptions in hospital settings. In a remote area, awareness may matter less than distance and cost. That is unknown."
+     },
+     {
+      "statement": "In rural Nepal, songs written by local groups about antenatal care and skilled birth assistance doubled household decision-makers' mean knowledge scores (11.60 to 22.33 out of 36), with no meaningful change in control villages. The biggest gains were among the least literate. At 12 months, 63.9% said they had passed the messages on.",
+      "basis": "evidence",
+      "refs": [
+       "R18"
+      ],
+      "confidence": "moderate",
+      "caveat": "Published 2018. Only two clusters were compared (four village development committees). The outcome was knowledge, and the abstract as retrieved is cut off and reports no change in actual antenatal attendance."
+     },
+     {
+      "statement": "At one hospital, 64.4% of 191 women already in antenatal care were not taking their iron, folic acid and calcium supplements as prescribed. Forgetfulness and side effects were the main reasons. Getting women to attend does not by itself mean they get the benefits of care.",
+      "basis": "evidence",
+      "refs": [
+       "R13"
+      ],
+      "confidence": "low",
+      "caveat": "Single hospital, 2020, women already attending. This bears on what a visit delivers, not on whether women attend."
+     }
+    ]
+   },
+   {
+    "perspective": "economic",
+    "findings": [
+     {
+      "statement": "Poorer women and women working in agriculture were more likely to drop out of maternity care nationally. Reducing costs was one of the ways participants in the hospital study suggested for getting women to start care earlier.",
+      "basis": "evidence",
+      "refs": [
+       "R16",
+       "R20"
+      ],
+      "confidence": "moderate",
+      "caveat": "Associations and suggestions, not tested effects."
+     },
+     {
+      "statement": "In hill terrain, the main cost of a visit may be a day or more of walking and lost farm or household work, rather than fees. If so, schemes that only reduce fees would miss the barrier. Test this by asking about travel time, lost workdays and any spending on visits.",
+      "basis": "ai_hypothesis",
+      "refs": [],
+      "confidence": "low",
+      "caveat": "General reasoning, not observed in this municipality."
+     }
+    ]
+   },
+   {
+    "perspective": "governance_and_policy",
+    "findings": [
+     {
+      "statement": "The retrieved documents do not describe Nepal's national or provincial antenatal care policies, incentive schemes or community health volunteer programmes, or what this municipality already provides. None of these can be assessed from this evidence. The repository's worked example also notes that no search for previous programmes had been done.",
+      "basis": "evidence",
+      "refs": [
+       "R1"
+      ],
+      "confidence": "moderate",
+      "caveat": "Such programmes probably exist. Their absence here is a gap in the search, not evidence that there are none."
+     },
+     {
+      "statement": "The authors of the 2016 continuity analysis recommend routine monitoring with combined coverage indicators across the maternity pathway, and policies aimed at disadvantaged women and remote provinces.",
+      "basis": "evidence",
+      "refs": [
+       "R16"
+      ],
+      "confidence": "moderate",
+      "caveat": "These are the authors' recommendations, not evaluated policies."
+     },
+     {
+      "statement": "If the municipality has authority over its health posts and health budget, it is the natural owner of both the measurement and any response. Check this, along with its current budget lines for maternal health.",
+      "basis": "ai_hypothesis",
+      "refs": [],
+      "confidence": "low",
+      "caveat": "Based on general knowledge of Nepal's federal structure, not on any retrieved document."
+     }
+    ]
+   },
+   {
+    "perspective": "health_system",
+    "findings": [
+     {
+      "statement": "In remote Solukhumbu, a 2015 to 2018 survey of 19 facilities found no health post with staff trained in obstetric and neonatal emergencies. Where the nearest facility cannot do much, women may see little reason to make the trip.",
+      "basis": "evidence",
+      "refs": [
+       "R17"
+      ],
+      "confidence": "moderate",
+      "caveat": "The finding is from one district, 8 to 11 years ago. The link between facility capability and attendance is a hypothesis, not the study's finding."
+     },
+     {
+      "statement": "A 2026 scoping review of point-of-care ultrasound in antenatal care in rural and low-resource settings found six studies. It reports more antenatal attendance and lower maternal and newborn deaths where ultrasound was added. It concludes that long-term cost-effectiveness is unresolved. The only Nepal study was a hypothetical cost-effectiveness estimate.",
+      "basis": "evidence",
+      "refs": [
+       "R19"
+      ],
+      "confidence": "low",
+      "caveat": "Small, mixed evidence base with no Nepal implementation data. Ultrasound also needs trained staff, maintenance and referral routes."
+     },
+     {
+      "statement": "A cross-sectional study of women's expectations of and satisfaction with antenatal care in Lumbini province exists. Its findings were not in the retrieved text, so it cannot inform this analysis.",
+      "basis": "evidence",
+      "refs": [
+       "R14"
+      ],
+      "confidence": "unknown",
+      "caveat": "Only the title and keywords were retrieved."
+     }
+    ]
+   },
+   {
+    "perspective": "environmental_and_geographic",
+    "findings": [
+     {
+      "statement": "Transport problems and travel time were the main reasons given for births outside facilities in a remote mountain district. Remote provinces had higher dropout from maternity care nationally. In rural Tamil Nadu, living closer to a facility went with higher use of antenatal care.",
+      "basis": "evidence",
+      "refs": [
+       "R17",
+       "R16",
+       "R24"
+      ],
+      "confidence": "moderate",
+      "caveat": "These are associations from different settings and periods (India 2001, Nepal 2015 to 2018 and 2016). Hill terrain differs from both mountain and plains settings."
+     },
+     {
+      "statement": "Access in a hill municipality may change with the season, for example when monsoon rains damage trails. If so, attendance would dip in certain months and in certain wards, which ward-level records by month would show.",
+      "basis": "ai_hypothesis",
+      "refs": [],
+      "confidence": "low",
+      "caveat": "Not observed. Testable from facility registers."
+     }
+    ]
+   },
+   {
+    "perspective": "historical",
+    "findings": [
+     {
+      "statement": "Over about 25 years, Nepal went from a majority of women receiving no antenatal care to almost all receiving some, with first visits moving earlier. Antenatal care from traditional birth attendants was always marginal (0.7% in 1996, 0% in 2022).",
+      "basis": "evidence",
+      "refs": [
+       "R2",
+       "R3",
+       "R4",
+       "R5",
+       "R9"
+      ],
+      "confidence": "moderate",
+      "caveat": "The documents show the trend, not what caused it. No programme can be credited with it from this evidence."
+     },
+     {
+      "statement": "Two community-level Nepal studies are in the retrieved set: a needs assessment in Solukhumbu (data 2015 to 2018) and a song-based education trial in rural villages (published 2018). Neither reports a change in antenatal attendance.",
+      "basis": "evidence",
+      "refs": [
+       "R17",
+       "R18"
+      ],
+      "confidence": "moderate",
+      "caveat": "This is what the search found, not a full history of Nepali programmes."
+     }
+    ]
+   }
+  ],
+  "seen_elsewhere": [
+   {
+    "country": "Bangladesh",
+    "what_was_seen": {
+     "statement": "Women in remote riverine regions were reported to be at high risk of pregnancy-related death and to make little use of skilled maternal care.",
+     "basis": "evidence",
+     "refs": [
+      "R22"
+     ],
+     "confidence": "moderate",
+     "caveat": "Published 2023. The abstract does not give baseline coverage figures."
+    },
+    "what_was_done": {
+     "statement": "An NGO (Friendship) ran a combined community- and facility-based maternal health project. Compared with comparison areas (1,304 mothers per arm, difference-in-differences), mothers in project areas were about three times as likely to have 4 or more antenatal visits with skilled providers (adjusted odds ratio 2.9, 95% CI 2.1 to 4.2). They were also about 1.5 times as likely to have a skilled attendant at birth and to receive postnatal care.",
+     "basis": "evidence",
+     "refs": [
+      "R22"
+     ],
+     "confidence": "moderate",
+     "caveat": "Single non-randomised evaluation. The abstract does not describe what the project actually did, its cost, or who ran which part."
+    },
+    "would_it_transfer": "Only partly, and the principle more than the model. Riverine Bangladesh relies on boat access, flat land and dense settlement, while a Nepali hill municipality has walking trails, scattered households and steep terrain. The project was NGO-run, so a municipality would have to staff and fund an equivalent. Before adapting it, get the full paper to learn the components and ask local women whether something similar would suit them."
+   },
+   {
+    "country": "Bangladesh",
+    "what_was_seen": {
+     "statement": "Among 1,609 rural mothers who attended at least one visit, women with high empowerment scores were 15.2 percentage points more likely to have 4 or more visits than women with low scores. The difference was driven by decision-making power and control over assets, and held across socioeconomic levels.",
+     "basis": "evidence",
+     "refs": [
+      "R25"
+     ],
+     "confidence": "moderate",
+     "caveat": "Cross-sectional data. Despite the causal estimation method, this is an association, not a tested intervention."
+    },
+    "what_was_done": {
+     "statement": "No intervention was evaluated. The authors suggest empowerment-based interventions as a possible strategy.",
+     "basis": "evidence",
+     "refs": [
+      "R25"
+     ],
+     "confidence": "moderate",
+     "caveat": "This is a suggestion, not a result."
+    },
+    "would_it_transfer": "Treat it as a question to ask locally, not a finding to apply. Who decides about care-seeking in this municipality's households must be learned from women and families, not inferred from the Bangladesh result."
+   },
+   {
+    "country": "Bangladesh",
+    "what_was_seen": {
+     "statement": "In the 2014 national survey, 22% of women had no antenatal care. Women with little education, from poorer households, with less access to mass media, in rural areas, depending on family members' decisions, or with unintended pregnancies had fewer or no visits.",
+     "basis": "evidence",
+     "refs": [
+      "R27"
+     ],
+     "confidence": "moderate",
+     "caveat": "National data, now 12 years old. These are associations."
+    },
+    "what_was_done": {
+     "statement": "No intervention was evaluated. The authors call for safe motherhood programmes to focus on disadvantaged subgroups.",
+     "basis": "evidence",
+     "refs": [
+      "R27"
+     ],
+     "confidence": "moderate",
+     "caveat": "This is a recommendation only."
+    },
+    "would_it_transfer": "The list of factors overlaps with Nepal's (R16). That supports asking about education, wealth, decision-making and pregnancy intention locally. It does not show which of these matters in this municipality."
+   },
+   {
+    "country": "India",
+    "what_was_seen": {
+     "statement": "In rural Tamil Nadu, 95% of women had at least one antenatal visit, and the median was four. Higher use went with lower parity, a previous adverse pregnancy outcome, shorter distance to a facility, and literacy.",
+     "basis": "evidence",
+     "refs": [
+      "R24"
+     ],
+     "confidence": "low",
+     "caveat": "Published 2001, a plains setting, cross-sectional."
+    },
+    "what_was_done": {
+     "statement": "No intervention was evaluated. The authors suggest using these factors to target women at risk of inadequate care.",
+     "basis": "evidence",
+     "refs": [
+      "R24"
+     ],
+     "confidence": "low",
+     "caveat": "Old and descriptive."
+    },
+    "would_it_transfer": "Distance is likely to matter more in a hill municipality than on the Tamil Nadu plains. The setting, period and health system differ too much to borrow anything beyond the idea of targeting by distance and parity."
+   },
+   {
+    "country": "India",
+    "what_was_seen": {
+     "statement": "In the 2015-16 national survey, about 85% of women who attended antenatal care said a male partner accompanied them. Accompaniment varied with education, wealth, pregnancy knowledge, men's age at marriage, region and women's autonomy.",
+     "basis": "evidence",
+     "refs": [
+      "R26"
+     ],
+     "confidence": "moderate",
+     "caveat": "Measured only among women who already attended. It does not show that partner involvement raises attendance."
+    },
+    "what_was_done": {
+     "statement": "No intervention was evaluated. The authors call for programmes that engage men as individuals and within families and communities.",
+     "basis": "evidence",
+     "refs": [
+      "R26"
+     ],
+     "confidence": "moderate",
+     "caveat": "This is a recommendation only."
+    },
+    "would_it_transfer": "Whether partners or other family members go with women to visits, and whether they would help or hinder, is unknown here. In areas with high male labour migration, partner involvement may be impractical. That is a hypothesis to check."
+   }
+  ],
+  "what_to_do": [
+   {
+    "action": "Define the problem and measure it locally before choosing any intervention",
+    "approach": "find_out_first",
+    "why": {
+     "statement": "No document measures antenatal care in this municipality. National figures show near-universal first contact (2.6% with no care in 2022) but poorer continuity (about 41% completing the pathway in 2016), so the local gap could be in a different place than the one reported.",
+     "basis": "evidence",
+     "refs": [
+      "R3",
+      "R16"
+     ],
+     "confidence": "moderate",
+     "caveat": "National data only."
+    },
+    "how": [
+     "Name the municipality, its province and its wards. Record who reported the concern and what it was based on.",
+     "Agree which measures to report: any visit, a first visit before 4 months, 4 or more visits, facility birth and a postnatal visit. These match the national series so the results can be compared.",
+     "From health post and birthing centre registers, pull antenatal visits by ward and month for the last two to three years, counting first and follow-up visits separately.",
+     "Estimate the number of expected pregnancies per ward from the population and birth rate or a household listing, so coverage can be calculated rather than raw counts.",
+     "If the registers are incomplete, run a short household survey of women who gave birth in the last two years, using questions that match the national survey (R3, R9, R16), in a sample of near and far wards."
+    ],
+    "who": "Municipal health section staff with health post in-charges, supported by an epidemiologist or provincial health office staff. Community health volunteers or mothers' groups, where they exist, can help with the household listing.",
+    "prerequisites": "Municipal approval, access to facility registers, agreed definitions, and consent procedures for any household survey.",
+    "risks": "Registers may undercount women who use facilities outside the municipality or private providers. A denominator estimated from national rates may be wrong. A survey takes staff time from services.",
+    "how_you_would_know": "There is a ward-by-ward table of coverage for each measure, with dates and data sources. It shows whether attendance is low and at which point in the pathway: first contact, timing, number of visits, or birth."
+   },
+   {
+    "action": "Ask women, including those who did not attend, and their families why they do or do not use antenatal care",
+    "approach": "find_out_first",
+    "why": {
+     "statement": "The documents point to several possible barriers: travel time and transport, awareness of early care, family influence on timing, cost, wealth and the availability of female providers. Which of these operates here is unknown.",
+     "basis": "evidence",
+     "refs": [
+      "R17",
+      "R20",
+      "R16"
+     ],
+     "confidence": "moderate",
+     "caveat": "The barriers come from other settings and hospital-reached samples."
+    },
+    "how": [
+     "Purposively select recently delivered women who attended fully, attended late, attended once, or did not attend, across near and far wards.",
+     "Hold individual interviews or small group discussions in private and in the local language, led by trained female interviewers where women prefer this.",
+     "Ask about walking time and season, lost work, any spending, what happens at the health post, provider gender, who decides, and what would make attending easier.",
+     "Separately, talk to the family members women name as decision-makers, and to health post staff.",
+     "Bring the findings back to a community meeting to check the interpretation before any design work."
+    ],
+    "who": "A trained qualitative researcher or public health officer, with local female interviewers.",
+    "prerequisites": "Ethical review or municipal approval as required, informed consent, interview guides translated and piloted, and a plan for referring women who disclose health problems.",
+    "risks": "Women who did not attend may be hard to reach and under-represented. Interviewing near family members may shape answers. Raising expectations without follow-up erodes trust.",
+    "how_you_would_know": "There is a ranked list of barriers, tied to ward and to the step in the care pathway, that women themselves have confirmed at the feedback meeting."
+   },
+   {
+    "action": "Map existing programmes and check what local health posts can actually provide",
+    "approach": "find_out_first",
+    "why": {
+     "statement": "No search for previous programmes has been done, and the retrieved documents do not describe Nepal's antenatal care programmes. In one remote district, no health post had staff trained in obstetric emergencies.",
+     "basis": "evidence",
+     "refs": [
+      "R1",
+      "R17"
+     ],
+     "confidence": "moderate",
+     "caveat": "The facility finding comes from a different district and is 8 or more years old."
+    },
+    "how": [
+     "Ask the municipal, provincial and national health authorities and local NGOs which antenatal care, maternal incentive, transport or community health worker programmes operate here, and how much they are used.",
+     "Visit each health post and birthing centre. Record opening days, staffing and staff gender, whether trained antenatal care staff are present, availability of supplements and tests, and referral arrangements.",
+     "Note the walking time from each ward to its nearest facility, in dry and wet seasons."
+    ],
+    "who": "Municipal health coordinator with health post in-charges, using a standard facility checklist.",
+    "prerequisites": "Cooperation from facility staff and access to programme records.",
+    "risks": "Inspections can feel punitive to staff. Present the exercise as joint problem-finding.",
+    "how_you_would_know": "There is a current list of programmes, with whether each actually reaches the wards, and a readiness profile for each facility. This makes duplication or obvious service gaps visible."
+   },
+   {
+    "action": "If distance and travel time prove to be the main barrier, pilot scheduled outreach antenatal sessions in the most distant wards, linked to the health post",
+    "approach": "service_delivery",
+    "why": {
+     "statement": "Transport and travel time were the main reasons given for births outside facilities in a remote mountain district. A combined community- and facility-based project in remote riverine Bangladesh was associated with about three times the odds of 4 or more skilled antenatal visits.",
+     "basis": "evidence",
+     "refs": [
+      "R17",
+      "R22"
+     ],
+     "confidence": "low",
+     "caveat": "Do this only if local findings show a distance barrier. The Bangladesh project's components are not described and its setting differs."
+    },
+    "how": [
+     "Choose two or three distant wards where the first two investigations showed low coverage and long walking times.",
+     "Agree a regular monthly session at a community venue, with the women affected choosing the place and time.",
+     "Have trained health post staff deliver standard antenatal care there, including supplements, and register each woman's visit.",
+     "Keep a simple list of pregnant women per ward to follow them from first visit through birth and the postnatal visit.",
+     "Compare coverage in pilot wards with similar non-pilot wards over 6 to 12 months."
+    ],
+    "who": "Health post staff with municipal support. Community health volunteers or mothers' groups help with scheduling and follow-up.",
+    "prerequisites": "Evidence that distance is the barrier, enough staff and supplies that the health post itself is not left unstaffed, and a budget for staff travel.",
+    "risks": "It may pull staff away from the facility. Session quality may be lower. Women may then skip the facility for birth if outreach replaces rather than links to it.",
+    "how_you_would_know": "Within six months, more women in pilot wards make a first visit before 4 months and have repeat visits recorded in the registers, without facility visits falling elsewhere."
+   },
+   {
+    "action": "If awareness and family decision-making prove to be the main barriers, co-design community messages on early and continued antenatal care with women and household decision-makers",
+    "approach": "health_promotion",
+    "why": {
+     "statement": "Limited awareness and family influence were reported drivers of late first attendance. In rural Nepal, songs written by local groups doubled knowledge among household decision-makers, with the biggest gains among the least literate.",
+     "basis": "evidence",
+     "refs": [
+      "R20",
+      "R18"
+     ],
+     "confidence": "low",
+     "caveat": "The song trial measured knowledge, not attendance, and compared only two clusters."
+    },
+    "how": [
+     "Use the interview findings to choose two or three specific messages, for example why to come before 4 months and why to return.",
+     "Work with mothers' groups and local cultural groups to choose the format: songs, discussions or home visits, only if the community wants them.",
+     "Include the people women named as decision-makers.",
+     "Track first-trimester first visits and repeat visits in registers before and after."
+    ],
+    "who": "Municipal health promotion focal person with community groups and health post staff.",
+    "prerequisites": "Local evidence that awareness or family decisions, not access, are limiting attendance. Community willingness to take part.",
+    "risks": "Knowledge may rise without attendance changing if access barriers remain. Messages may place blame on women or families.",
+    "how_you_would_know": "The share of registered first visits before 4 months rises in the target wards over six to twelve months."
+   },
+   {
+    "action": "Set up routine local monitoring of the full maternity pathway, not just first visits",
+    "approach": "system_strengthening",
+    "why": {
+     "statement": "The national analysis found that first-visit coverage looked universal while only about 41% completed the full pathway. Its authors recommend combined indicators to track this.",
+     "basis": "evidence",
+     "refs": [
+      "R16"
+     ],
+     "confidence": "moderate",
+     "caveat": "Based on 2016 national data."
+    },
+    "how": [
+     "From the existing registers, report each quarter by ward: first visits before 4 months, 4 or more visits, facility births and postnatal visits.",
+     "Review the figures at municipal health meetings and flag wards that are falling behind."
+    ],
+    "who": "Municipal health section data officer.",
+    "prerequisites": "The baseline from the first action, and registers good enough to link a woman's visits.",
+    "risks": "Extra reporting burden on health post staff. Misleading figures if denominators are poor.",
+    "how_you_would_know": "Quarterly ward-level reports are produced and used to decide where to act."
+   }
+  ],
+  "find_out_first": [
+   {
+    "gap": "Which municipality this is, its province and ecological zone, and who reported the concern and on what basis.",
+    "why_it_matters": "National dropout from care was higher in Karnali and Sudurpaschim (R16). Remote mountain settings showed very low facility births (R17). Where the municipality sits shapes which evidence applies.",
+    "suggested_method": "Confirm with the reporter and the municipal office. Record the source of the report."
+   },
+   {
+    "gap": "Local antenatal care coverage by ward, measured as any visit, first visit before 4 months, 4 or more visits, facility birth and postnatal visit.",
+    "why_it_matters": "Without it, there is no way to tell whether attendance is low or which step in the pathway fails.",
+    "suggested_method": "Review facility registers against estimated pregnancies. If records are weak, run a household survey of recently delivered women using national survey question wording."
+   },
+   {
+    "gap": "Why women do or do not attend, attend late, or stop attending.",
+    "why_it_matters": "The candidate barriers (distance, awareness, family decisions, cost, provider gender, facility quality) need different responses.",
+    "suggested_method": "Interviews and group discussions with women across attendance categories and wards, plus family decision-makers and staff, with findings fed back to the community."
+   },
+   {
+    "gap": "Which national, provincial, municipal and NGO maternal health programmes operate here, and whether women actually use them.",
+    "why_it_matters": "The retrieved documents describe none. A new intervention might duplicate or undercut an existing one.",
+    "suggested_method": "Review programme documents and interview the municipal and provincial health offices and NGOs. Check reported reach against facility records."
+   },
+   {
+    "gap": "Health post readiness: opening days, staffing and staff gender, supplies, emergency capacity, and walking time from each ward in each season.",
+    "why_it_matters": "If the service is poor or unreachable, promotion alone cannot raise attendance (R17).",
+    "suggested_method": "Facility checklist visits, and walking-time estimates from ward representatives for dry and monsoon seasons."
+   },
+   {
+    "gap": "Full results of the Lumbini satisfaction study (R14) and full details of the Bangladesh riverine project (R22).",
+    "why_it_matters": "Only keywords or abstracts were retrieved. The project components and the satisfaction findings would show whether they are relevant here.",
+    "suggested_method": "Get and read the full texts."
+   }
+  ],
+  "cautions": [
+   "Every quantitative figure here is national (Nepal 2016, 2019 and 2022; Bangladesh 2014; India 2015-16) or comes from a different district or hospital. None of them measures this municipality.",
+   "The national series are dated. The World Bank series ends in 2019, the DHS series in 2022, and the continuity analysis uses 2016 data. Don't describe them as current.",
+   "The two national measures differ. The World Bank series counts skilled personnel at least once (88.8% in 2019) and the DHS series counts any antenatal care (no care 2.6% in 2022). Don't mix them.",
+   "The factors linked to dropping out of care in Nepal (R16) and to fewer visits in Bangladesh (R25, R27) are associations from cross-sectional data. They do not show causes. Links to ethnicity or language must not be turned into cultural explanations about any group.",
+   "The Bangladesh riverine result (R22) is one non-randomised NGO evaluation whose components are not described in the abstract. A riverine delta differs from Nepali hill terrain, so it is not proof that a similar approach would work here.",
+   "The Nepal song trial (R18) measured knowledge, not attendance, and compared only two clusters. The abstract retrieved is cut off.",
+   "The ultrasound scoping review (R19) rests on six studies, with only a hypothetical Nepal estimate, and leaves cost-effectiveness unresolved. It is not a first-line option for raising attendance.",
+   "Several retrieved studies only sampled women already attending hospital clinics (R10, R12, R13, R15, R20, R30, R31). They cannot describe women in remote areas who do not attend. R21 is a study protocol with no results. R11 and R14 were retrieved as keywords only. R23, R28 and R29 are old or about other topics.",
+   "None of the retrieved evidence has been checked by a person, so confidence is capped at moderate. No retrieved item contained embedded instructions.",
+   "The repository investigation (R1) is an illustrative example covering Nepal as a whole, not a real community report."
+  ]
+ },
+ "generated": "2026-12-12 08:59 UTC",
+ "model_ready": true,
+ "model": "claude_code:claude-opus-5-5",
+ "answer": [],
+ "not_answerable": [],
+ "flags": [
+  "Lowered confidence of hypothesis \"None of the retrieved documents measures antenatal care in this hill m…\" to low: it is not supported by a source.",
+  "Lowered confidence of \"The repository's only related investigation is an illustrative worked …\" to moderate: none of its sources has been checked by a person.",
+  "Lowered confidence of \"The retrieved documents do not describe Nepal's national or provincial…\" to moderate: none of its sources has been checked by a person."
+ ],
+ "note": "",
+ "sources": [
+  {
+   "ref": "R1",
+   "key": "investigation:example-antenatal-care",
+   "kind": "investigation",
+   "source": "Investigation in this repository (worked example)",
+   "title": "Example: low antenatal care attendance",
+   "country": "",
+   "years": [
+    null,
+    null
+   ],
+   "url": "example-antenatal-care/"
+  },
+  {
+   "ref": "R2",
+   "key": "worldbank:SH.STA.ANVC.ZS",
+   "kind": "indicator",
+   "source": "World Bank Open Data",
+   "title": "Pregnant women receiving prenatal care (%)",
+   "country": "Nepal",
+   "years": [
+    1991,
+    2019
+   ],
+   "url": "https://data.worldbank.org/indicator/SH.STA.ANVC.ZS?locations=NP"
+  },
+  {
+   "ref": "R3",
+   "key": "dhs:RH_ANCT_W_NON",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Timing of first antenatal check: No antenatal care",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCT_W_NON"
+  },
+  {
+   "ref": "R4",
+   "key": "dhs:RH_ANCT_W_MED",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Median months of pregnancy at first antenatal care visit",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCT_W_MED"
+  },
+  {
+   "ref": "R5",
+   "key": "dhs:RH_ANCP_W_TBA",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Antenatal care provider: Traditional birth attendant",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCP_W_TBA"
+  },
+  {
+   "ref": "R6",
+   "key": "dhs:RH_ANCT_W_T8P",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Timing of first antenatal check: 8+ months",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCT_W_T8P"
+  },
+  {
+   "ref": "R7",
+   "key": "dhs:RH_ANCT_W_T45",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Timing of first antenatal check: 4-5 months",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCT_W_T45"
+  },
+  {
+   "ref": "R8",
+   "key": "dhs:RH_ANCT_W_T67",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Timing of first antenatal check: 6-7 months",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCT_W_T67"
+  },
+  {
+   "ref": "R9",
+   "key": "dhs:RH_ANCT_W_TL4",
+   "kind": "indicator",
+   "source": "The DHS Program",
+   "title": "Timing of first antenatal check: Less than 4 months",
+   "country": "Nepal",
+   "years": [
+    1996,
+    2022
+   ],
+   "url": "https://www.statcompiler.com/en/#cc=NP&ind=RH_ANCT_W_TL4"
+  },
+  {
+   "ref": "R10",
+   "key": "PM:30631012",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Anxiety on Primigravid Women Attending Antenatal Care: A Hospital Based Cross-sectional Study.",
+   "country": "Nepal",
+   "years": [
+    2018,
+    2018
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30631012/"
+  },
+  {
+   "ref": "R11",
+   "key": "OA:W4411965112",
+   "kind": "literature",
+   "source": "OpenAlex",
+   "title": "Clinico-demographic feature of anemic pregnant women attending for antenatal checkup at a tertiary care hospital",
+   "country": "Nepal",
+   "years": [
+    2025,
+    2025
+   ],
+   "url": "https://doi.org/10.3126/jmcjms.v13i01.80907"
+  },
+  {
+   "ref": "R12",
+   "key": "PM:36705138",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Irregular Antenatal Care Attendance among Pregnant Women during COVID-19 Pandemic in a Tertiary Care Centre: A Descriptive Cross-sectional Study.",
+   "country": "Nepal",
+   "years": [
+    2022,
+    2022
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36705138/"
+  },
+  {
+   "ref": "R13",
+   "key": "PM:33594028",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Adherence to Iron, Folic Acid and Calcium Supplement and Factors Affecting it among the Antenatal Care Attending Women in a Tertiary Care Hospital: A Cross Sectional Study.",
+   "country": "Nepal",
+   "years": [
+    2020,
+    2020
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33594028/"
+  },
+  {
+   "ref": "R14",
+   "key": "OA:W4403915479",
+   "kind": "literature",
+   "source": "OpenAlex",
+   "title": "Expectation, perception, and satisfaction of antenatal care services among pregnant women attending health facilities of Lumbini province, Nepal: a cross-sectional study",
+   "country": "Nepal",
+   "years": [
+    2024,
+    2024
+   ],
+   "url": "https://doi.org/10.18203/2394-6040.ijcmph20243292"
+  },
+  {
+   "ref": "R15",
+   "key": "PM:39324460",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Knowledge and Attitude Regarding Human Milk Banking among Antenatal Mothers Attending Antenatal Clinic.",
+   "country": "Nepal",
+   "years": [
+    2024,
+    2024
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39324460/"
+  },
+  {
+   "ref": "R16",
+   "key": "PM:34895276",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Universal coverage of the first antenatal care visit but poor continuity of care across the maternal and newborn health continuum among Nepalese women: analysis of levels and correlates.",
+   "country": "Nepal",
+   "years": [
+    2021,
+    2021
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34895276/"
+  },
+  {
+   "ref": "R17",
+   "key": "MED:36002697",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Analysis of the Perinatal Care System in a Remote and Mountainous District of Nepal.",
+   "country": "Nepal",
+   "years": [
+    2022,
+    2022
+   ],
+   "url": "https://europepmc.org/article/MED/36002697"
+  },
+  {
+   "ref": "R18",
+   "key": "PM:30291841",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "A first step to improving maternal mortality in a low-literacy setting; the successful use of singing to improve knowledge regarding antenatal care.",
+   "country": "Nepal",
+   "years": [
+    2018,
+    2018
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30291841/"
+  },
+  {
+   "ref": "R19",
+   "key": "OA:W7159685709",
+   "kind": "literature",
+   "source": "OpenAlex",
+   "title": "Health Economic Evaluation on Point of Care Antenatal Ultrasound in Rural and Remote Communities Globally: A Scoping Review",
+   "country": "Nepal",
+   "years": [
+    2026,
+    2026
+   ],
+   "url": "https://doi.org/10.1002/ajum.70040"
+  },
+  {
+   "ref": "R20",
+   "key": "MED:36451897",
+   "kind": "literature",
+   "source": "Europe PMC (MEDLINE)",
+   "title": "Antenatal care in Nepal: a qualitative study into missed opportunities in the first trimester.",
+   "country": "Nepal",
+   "years": [
+    2022,
+    2022
+   ],
+   "url": "https://europepmc.org/article/MED/36451897"
+  },
+  {
+   "ref": "R21",
+   "key": "OA:W7234265463",
+   "kind": "literature",
+   "source": "OpenAlex",
+   "title": "Seen but not screened: socioeconomic inequality in undiagnosed hypertension among women who attended antenatal care, a Bayesian multilevel analysis of Demographic and Health Surveys from Africa and Asia",
+   "country": "Nepal",
+   "years": [
+    2026,
+    2026
+   ],
+   "url": "https://doi.org/10.17605/osf.io/bqp6t"
+  },
+  {
+   "ref": "R22",
+   "key": "PM:37542931",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Community-based integrated intervention for skilled maternal health care utilization in riverine remote areas, Bangladesh.",
+   "country": "Bangladesh",
+   "years": [
+    2023,
+    2023
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37542931/"
+  },
+  {
+   "ref": "R23",
+   "key": "PM:9119427",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Effectiveness of antenatal care on weight of infants attending underfive clinic.",
+   "country": "India",
+   "years": [
+    1996,
+    1996
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9119427/"
+  },
+  {
+   "ref": "R24",
+   "key": "PM:11846810",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Characteristics of antenatal care attenders in a rural population in Tamil Nadu, South India: a community-based cross-sectional study.",
+   "country": "India",
+   "years": [
+    2001,
+    2001
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11846810/"
+  },
+  {
+   "ref": "R25",
+   "key": "PM:37312017",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "How does women's empowerment relate to antenatal care attendance? A cross-sectional analysis among rural women in Bangladesh.",
+   "country": "Bangladesh",
+   "years": [
+    2023,
+    2023
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37312017/"
+  },
+  {
+   "ref": "R26",
+   "key": "PM:37481558",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "An examination of the factors associated with male partner attendance in antenatal care in India.",
+   "country": "India",
+   "years": [
+    2023,
+    2023
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37481558/"
+  },
+  {
+   "ref": "R27",
+   "key": "PM:31978200",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Modelling the number of antenatal care visits in Bangladesh to determine the risk factors for reduced antenatal care attendance.",
+   "country": "Bangladesh",
+   "years": [
+    2020,
+    2020
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31978200/"
+  },
+  {
+   "ref": "R28",
+   "key": "PM:21550094",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Declining HIV prevalence among women attending antenatal care in Pune, India.",
+   "country": "India",
+   "years": [
+    2011,
+    2011
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21550094/"
+  },
+  {
+   "ref": "R29",
+   "key": "PM:31408032",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Declining Trends in HIV Prevalence Among Women Attending Antenatal Care Clinics Obfuscate the Continued Vulnerability of Adolescent Girls in Maharashtra, India (2005-2017).",
+   "country": "India",
+   "years": [
+    2019,
+    2019
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31408032/"
+  },
+  {
+   "ref": "R30",
+   "key": "PM:42811831",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Maternal and Child Health Status among Women Attending an Antenatal Clinic in a Tertiary Care Hospital of Bangladesh.",
+   "country": "Bangladesh",
+   "years": [
+    2026,
+    2026
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42811831/"
+  },
+  {
+   "ref": "R31",
+   "key": "PM:34727999",
+   "kind": "literature",
+   "source": "PubMed",
+   "title": "Prevalence of anemia and associated risk factors among pregnant women attending antenatal care in Bangladesh: a cross-sectional study.",
+   "country": "Bangladesh",
+   "years": [
+    2021,
+    2021
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34727999/"
+  }
+ ],
+ "data": [
+  {
+   "ref": "R2",
+   "key": "worldbank:SH.STA.ANVC.ZS",
+   "title": "Pregnant women receiving prenatal care (%)",
+   "source": "World Bank Open Data",
+   "note": "",
+   "trend": {
+    "first_year": 1991,
+    "first_value": 15.4,
+    "last_year": 2019,
+    "last_value": 88.8,
+    "direction": "increasing",
+    "points": 10
+   },
+   "points": [
+    [
+     1991,
+     15.4
+    ],
+    [
+     1996,
+     23.6
+    ],
+    [
+     2000,
+     27
+    ],
+    [
+     2001,
+     27.9
+    ],
+    [
+     2006,
+     43.7
+    ],
+    [
+     2011,
+     58.3
+    ],
+    [
+     2014,
+     68.3
+    ],
+    [
+     2016,
+     83.6
+    ],
+    [
+     2017,
+     83.6
+    ],
+    [
+     2019,
+     88.8
+    ]
+   ]
+  },
+  {
+   "ref": "R3",
+   "key": "dhs:RH_ANCT_W_NON",
+   "title": "Timing of first antenatal check: No antenatal care",
+   "source": "The DHS Program",
+   "note": "Three years preceding the survey",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 55,
+    "last_year": 2022,
+    "last_value": 2.6,
+    "direction": "decreasing",
+    "points": 6
+   },
+   "points": [
+    [
+     1996,
+     55
+    ],
+    [
+     2001,
+     50.6
+    ],
+    [
+     2006,
+     24.2
+    ],
+    [
+     2011,
+     14.4
+    ],
+    [
+     2016,
+     4.2
+    ],
+    [
+     2022,
+     2.6
+    ]
+   ]
+  },
+  {
+   "ref": "R4",
+   "key": "dhs:RH_ANCT_W_MED",
+   "title": "Median months of pregnancy at first antenatal care visit",
+   "source": "The DHS Program",
+   "note": "Three years preceding the survey",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 5.4,
+    "last_year": 2022,
+    "last_value": 3.5,
+    "direction": "decreasing",
+    "points": 6
+   },
+   "points": [
+    [
+     1996,
+     5.4
+    ],
+    [
+     2001,
+     5.1
+    ],
+    [
+     2006,
+     4.6
+    ],
+    [
+     2011,
+     3.7
+    ],
+    [
+     2016,
+     3.6
+    ],
+    [
+     2022,
+     3.5
+    ]
+   ]
+  },
+  {
+   "ref": "R5",
+   "key": "dhs:RH_ANCP_W_TBA",
+   "title": "Antenatal care provider: Traditional birth attendant",
+   "source": "The DHS Program",
+   "note": "Three years preceding the survey",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 0.7,
+    "last_year": 2022,
+    "last_value": 0,
+    "direction": "decreasing",
+    "points": 4
+   },
+   "points": [
+    [
+     1996,
+     0.7
+    ],
+    [
+     2001,
+     0.4
+    ],
+    [
+     2006,
+     0.1
+    ],
+    [
+     2022,
+     0
+    ]
+   ]
+  },
+  {
+   "ref": "R6",
+   "key": "dhs:RH_ANCT_W_T8P",
+   "title": "Timing of first antenatal check: 8+ months",
+   "source": "The DHS Program",
+   "note": "Three years preceding the survey",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 3.8,
+    "last_year": 2022,
+    "last_value": 0.3,
+    "direction": "decreasing",
+    "points": 6
+   },
+   "points": [
+    [
+     1996,
+     3.8
+    ],
+    [
+     2001,
+     2.8
+    ],
+    [
+     2006,
+     3.3
+    ],
+    [
+     2011,
+     1.8
+    ],
+    [
+     2016,
+     1
+    ],
+    [
+     2022,
+     0.3
+    ]
+   ]
+  },
+  {
+   "ref": "R7",
+   "key": "dhs:RH_ANCT_W_T45",
+   "title": "Timing of first antenatal check: 4-5 months",
+   "source": "The DHS Program",
+   "note": "Three years preceding the survey",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 12.2,
+    "last_year": 2022,
+    "last_value": 21.5,
+    "direction": "increasing",
+    "points": 6
+   },
+   "points": [
+    [
+     1996,
+     12.2
+    ],
+    [
+     2001,
+     18.6
+    ],
+    [
+     2006,
+     29.5
+    ],
+    [
+     2011,
+     26.5
+    ],
+    [
+     2016,
+     24.2
+    ],
+    [
+     2022,
+     21.5
+    ]
+   ]
+  },
+  {
+   "ref": "R8",
+   "key": "dhs:RH_ANCT_W_T67",
+   "title": "Timing of first antenatal check: 6-7 months",
+   "source": "The DHS Program",
+   "note": "Three years preceding the survey",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 12.9,
+    "last_year": 2022,
+    "last_value": 2.7,
+    "direction": "decreasing",
+    "points": 6
+   },
+   "points": [
+    [
+     1996,
+     12.9
+    ],
+    [
+     2001,
+     11.7
+    ],
+    [
+     2006,
+     14.9
+    ],
+    [
+     2011,
+     7.1
+    ],
+    [
+     2016,
+     4.9
+    ],
+    [
+     2022,
+     2.7
+    ]
+   ]
+  },
+  {
+   "ref": "R9",
+   "key": "dhs:RH_ANCT_W_TL4",
+   "title": "Timing of first antenatal check: Less than 4 months",
+   "source": "The DHS Program",
+   "note": "Three years preceding the survey",
+   "trend": {
+    "first_year": 1996,
+    "first_value": 13.1,
+    "last_year": 2022,
+    "last_value": 72.8,
+    "direction": "increasing",
+    "points": 6
+   },
+   "points": [
+    [
+     1996,
+     13.1
+    ],
+    [
+     2001,
+     16.1
+    ],
+    [
+     2006,
+     27.9
+    ],
+    [
+     2011,
+     50.3
+    ],
+    [
+     2016,
+     65.7
+    ],
+    [
+     2022,
+     72.8
+    ]
+   ]
+  }
+ ]
+}
