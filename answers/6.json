@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "id": 6,
+ "mode": "answer",
+ "kind": "conversation",
+ "question": "Hello, how are you?",
+ "asked_by": "drabid09",
+ "analysis": null,
+ "context": [],
+ "revision": 1,
+ "gap_issue": null,
+ "generated": "2026-12-12 17:55 UTC",
+ "model_ready": false,
+ "model": "",
+ "answer": [],
+ "not_answerable": [],
+ "flags": [],
+ "note": "Namaste. I look things up in the public health data held in this repository and help you think a problem through. Ask about an indicator, a health problem, or a place.",
+ "sources": [],
+ "data": []
+}
