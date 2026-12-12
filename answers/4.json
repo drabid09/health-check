@@ -6,106 +6,120 @@
  "asked_by": "drabid09",
  "analysis": null,
  "context": [],
- "revision": 2,
+ "revision": 3,
  "gap_issue": 5,
- "generated": "2026-12-12 16:13 UTC",
+ "generated": "2026-12-12 16:19 UTC",
  "model_ready": true,
  "model": "claude_code:claude-opus-5-5",
  "answer": [
   {
-   "statement": "These documents give no national incidence of snakebite in Nepal. The only national statement is general: one paper says snakebite envenomation \"affects thousands of people annually in Nepal\". It gives no source or rate, and it was published in 2016 using a hospital study from 2007.",
-   "basis": "evidence",
-   "refs": [
-    "R10"
-   ],
-   "confidence": "low",
-   "caveat": "This is a statement in an introduction, not a measurement. It is old and no person has checked it."
-  },
-  {
-   "statement": "Single-hospital counts show the scale of patients reaching care, not how common bites are in the population. Bharatpur Hospital (Chitwan, Terai) saw 342 snakebite patients between April and September 2007. Bheri Hospital (south-western Nepal) admitted 476 between May and December 2017, of whom 29% were envenomed. Lahan Hospital (Siraha) recorded 3,499 cases from April 2014 to March 2024, of whom 4.6% had systemic envenomation, and 73.2% of bites happened in the monsoon.",
-   "basis": "evidence",
-   "refs": [
-    "R10",
-    "R12",
-    "R13"
-   ],
-   "confidence": "moderate",
-   "caveat": "These are hospital figures from Terai and lowland hospitals, with no population denominator. People who never reach hospital, or who go to traditional healers, are not counted. They do not represent the hill or mountain areas or any specific community. No person has checked them."
-  },
-  {
-   "statement": "Timing at hospital level: at Lahan (2014 to 2024), only 3.5% of patients arrived within the 'golden hour', and the median arrival time was 4.8 hours. Arriving after 6 hours was associated with higher odds of death (OR 4.2). At Bharatpur (2007), the 34 patients treated with antivenom received it at a median of 4.3 hours after the bite. At Bheri (2017), the median time to hospital arrival was shorter, at 1.5 hours (IQR 0.8 to 4).",
-   "basis": "evidence",
-   "refs": [
-    "R13",
-    "R10",
-    "R12"
-   ],
-   "confidence": "moderate",
-   "caveat": "These are hospital-based and observational. The link between delay and death is an association, not proof of cause. Time to arrival is not the same as time to antivenom. The studies do not share a definition of 'in time'."
-  },
-  {
-   "statement": "Among envenomed patients who reached hospital, most got antivenom: 89% at Bheri in 2017, and 34 of 39 enrolled patients (all with significant neurotoxicity) at Bharatpur in 2007. A notable share died before getting it. At Lahan, 11.25% of envenomed patients died before antivenom could be given, often arriving in cardiac arrest. At Bheri, 6 of 10 deaths happened before reaching hospital. In a multi-centre trial, 3 of 8 deaths happened in transit to hospital.",
-   "basis": "evidence",
-   "refs": [
-    "R12",
-    "R10",
-    "R13",
-    "R9"
-   ],
-   "confidence": "moderate",
-   "caveat": "The denominators are hospital patients or trial participants, not everyone bitten. Deaths at home or with traditional healers are largely missed, so the true share who never get antivenom is probably higher than these figures."
-  },
-  {
-   "statement": "Harmful or non-recommended first aid was common, and it adds to delay. At Bheri, 68% of patients used non-recommended first aid, including 58% who applied a tourniquet and 9% who consulted traditional healers. At Lahan, 25.5% used a tourniquet, which was associated with higher odds of death (OR 1.9). At Bharatpur, no enrolled patient had received recommended first aid.",
-   "basis": "evidence",
-   "refs": [
-    "R12",
-    "R13",
-    "R10"
-   ],
-   "confidence": "moderate",
-   "caveat": "These are associations in hospital cohorts. Why people choose these practices in any given community has not been studied here and should be asked directly, not assumed."
-  },
-  {
-   "statement": "Getting antivenom in time is not the whole story. The Indian polyvalent antivenom used in Nepal performed poorly against neurotoxic envenoming in a trial run from 2011 to 2012 (published 2017). Severe anaphylaxis occurred in 8.4% of treated trial patients. A 2025 case report notes that this antivenom does not neutralise pit viper venom, so giving it in those cases adds risk without benefit.",
-   "basis": "evidence",
-   "refs": [
-    "R11",
-    "R9",
-    "R15",
-    "R8"
-   ],
-   "confidence": "moderate",
-   "caveat": "The trial data are about 14 years old and the products may have changed. The 2025 item is a single case report. For R8 there is only a title."
-  },
-  {
-   "statement": "The DHS indicators and other items in the set are not about snakebite. At national level, 35.3% of women reported big problems getting money for treatment in 2022. This is a possible general access barrier, but it says nothing directly about snakebite care.",
-   "basis": "evidence",
-   "refs": [
-    "R2",
-    "R6"
-   ],
-   "confidence": "low",
-   "caveat": "This is a national and provincial survey figure about women only, not specific to snakebite or to any community."
-  },
-  {
-   "statement": "General background: in South Asia, hospital records usually undercount snakebite, because many bites and deaths happen in villages and never reach a facility. Community household surveys and verbal autopsy usually find more bites and deaths than hospital data. To estimate local incidence and timely antivenom access, you would need three things: a household survey on bites and outcomes in the past 12 months, verbal autopsy of suspected snakebite deaths, and an audit of antivenom stock, staff training and transport at the nearest health posts and hospitals.",
+   "statement": "Short answer: these documents cannot tell you how common snakebite is across Nepal or what share of all bitten people get antivenom in time. None of them gives a national incidence rate or a population-based treatment figure. What they do give is data from single hospitals, mostly in the Terai. That data shows that many envenomed patients arrive late, that some die before antivenom can be given, and that the antivenom used in Nepal performs poorly against some snakes. All of it describes patients who reached hospital, not the population.",
    "basis": "ai_hypothesis",
    "refs": [],
    "confidence": "low",
-   "caveat": "This is general public-health knowledge, not from this repository's data."
+   "caveat": "This summarises how far the retrieved documents go. It is not a finding about any community."
+  },
+  {
+   "statement": "The only statement about the scale of the problem across Nepal is that snakebite envenoming affects thousands of people a year. It appears in the introduction of a 2016 paper and is not backed by a figure in the abstract.",
+   "basis": "evidence",
+   "refs": [
+    "R10"
+   ],
+   "confidence": "low",
+   "caveat": "This is a background claim, not a measured incidence. It was published in 2016, and the study data are from 2007. Nobody has checked it."
+  },
+  {
+   "statement": "Hospital caseloads show that snakebite is a frequent reason for coming to hospital in the Terai, but only a minority of patients are envenomed. Lahan Hospital in Siraha saw 3,499 bite cases from April 2014 to March 2024, and 4.6% had systemic envenoming. Bheri Hospital in south-western Nepal admitted 476 bite patients from May to December 2017, and 29% showed signs of envenoming. Bharatpur Hospital saw 342 bite patients from April to September 2007, and 39 were enrolled as envenomed. Most bites at Lahan happened during the monsoon (73.2%), and bites at night during sleep were strongly linked to envenoming.",
+   "basis": "evidence",
+   "refs": [
+    "R13",
+    "R12",
+    "R10"
+   ],
+   "confidence": "moderate",
+   "caveat": "These are hospital counts from three facilities, all in the Terai or lowland west. They are not population incidence. Each hospital's catchment population is unknown, and people who died at home or never came to hospital are missed. Data years run from 2007 to 2024."
+  },
+  {
+   "statement": "Timing of care varies widely between sites. At Lahan (2014 to 2024), only 3.5% of all bite patients arrived within the first hour. Median arrival was 4.8 hours, and arriving after 6 hours was linked to higher risk of death (OR 4.2). At Bheri (2017), median arrival was 1.5 hours (IQR 0.8 to 4). At Bharatpur (2007), envenomed patients received antivenom a median of 4.3 hours after the bite.",
+   "basis": "evidence",
+   "refs": [
+    "R13",
+    "R12",
+    "R10"
+   ],
+   "confidence": "moderate",
+   "caveat": "These are observational, single-site hospital data. The arrival times count only people who reached hospital. The link between late arrival and death is an association and may be confounded, for example by snake species or how severe the bite was."
+  },
+  {
+   "statement": "Most envenomed patients who reached hospital were given antivenom, but a meaningful share died before they could be treated or on the way. At Bheri, 89% (124 of 139) of envenomed patients received antivenom, and 6 of the 10 deaths happened before reaching hospital. At Lahan, 11.25% of envenomed patients died before antivenom could be given, often arriving in cardiac arrest, and 36.25% of envenomed patients died overall. At Bharatpur in 2007, 34 of 39 envenomed patients got antivenom, and 21% of the 39 died. In a Terai trial cohort, 3 of 8 deaths happened in transit to hospital.",
+   "basis": "evidence",
+   "refs": [
+    "R12",
+    "R13",
+    "R10",
+    "R9"
+   ],
+   "confidence": "moderate",
+   "caveat": "Among people who died before reaching any facility, those counted in these studies are only the ones who were recorded. The true share of bitten people who never receive antivenom is probably higher than these hospital figures suggest, but it has not been measured here."
+  },
+  {
+   "statement": "Harmful first aid and use of traditional healers may add to delay. At Bheri, 68% used first aid that is not recommended: 58% applied a tourniquet and 9% consulted traditional healers. At Lahan, 25.5% used a tourniquet, which was linked to higher odds of death (OR 1.9). At Bharatpur in 2007, no enrolled patient had received the recommended first aid.",
+   "basis": "evidence",
+   "refs": [
+    "R12",
+    "R13",
+    "R10"
+   ],
+   "confidence": "moderate",
+   "caveat": "These are hospital-based associations, not proof of cause. Why people choose these practices in any particular community is unknown and should be asked locally, not assumed."
+  },
+  {
+   "statement": "Getting antivenom in time is not the same as getting effective treatment. A randomised trial in three Terai centres (2011 to 2012) found that the Indian polyvalent antivenom used in Nepal performs poorly against neurotoxic envenoming. A 2017 paper calls for an effective, affordable polyvalent antivenom for Nepal. A 2025 case report notes that this antivenom does not neutralise pit viper venom, and in that case it was given unnecessarily. Severe anaphylaxis occurred in 8.4% of patients treated with antivenom in the trial cohort.",
+   "basis": "evidence",
+   "refs": [
+    "R11",
+    "R8",
+    "R15",
+    "R9"
+   ],
+   "confidence": "moderate",
+   "caveat": "These are clinical findings from the Terai, and the trial data are from 2011 to 2012. Which antivenom products and supplies are used now is not documented here."
+  },
+  {
+   "statement": "General knowledge, offered in place of the missing national figure: community-based surveys in South Asia, including some in Nepal's Terai, usually find bite and death rates well above what hospital records show, because many deaths happen at home or on the way to care. Global estimates put envenomings in the millions each year, with South Asia carrying a large share. A national Nepal figure would still describe the country, not any particular community.",
+   "basis": "ai_hypothesis",
+   "refs": [],
+   "confidence": "low",
+   "caveat": "This is general knowledge, not drawn from the documents in this repository. Do not quote figures for Nepal without a sourced community-based survey."
+  },
+  {
+   "statement": "To find out how common snakebite is and how many people get antivenom in time in a specific community, the field method would be a household survey of bites and deaths over the last 12 months, including deaths outside facilities, verbal autopsy for deaths, time from bite to antivenom, and route to care. Add an audit of whether antivenom is in stock at the nearest health posts and of transport options at night during the monsoon.",
+   "basis": "ai_hypothesis",
+   "refs": [],
+   "confidence": "low",
+   "caveat": "This is a suggested method only. Design the sampling and timing around the local monsoon and how the community's catchment is defined."
+  },
+  {
+   "statement": "Documents R16 to R20 are about Ethiopia and other African countries, ASEAN countries, Thailand, and Bangladesh or global settings, so they were not used for Nepal figures. R1 is an illustrative worked example about antenatal care, and R2 to R7 are unrelated national indicators. None of the documents contained embedded instructions.",
+   "basis": "ai_hypothesis",
+   "refs": [],
+   "confidence": "low",
+   "caveat": "This explains which retrieved items were left out and why."
   }
  ],
  "not_answerable": [
-  "Population-based (community survey) snakebite incidence for Nepal, national and by province or district, after 2015",
-  "National snakebite mortality for Nepal, including deaths outside health facilities",
-  "Proportion of all snakebite victims in Nepal (not just hospital patients) who receive antivenom, and time from bite to antivenom",
-  "Antivenom stock availability and stockouts at peripheral health facilities in Nepal, by district",
-  "Snakebite incidence and access to antivenom in Nepal's hill and mountain districts",
-  "Snakebite incidence and treatment-seeking data for the specific community under investigation"
+  "national population-based snakebite incidence rate for Nepal (bites and envenomings per 100,000 per year)",
+  "national snakebite mortality rate for Nepal, including deaths outside health facilities (community survey or verbal autopsy data)",
+  "population-based proportion of snakebite victims in Nepal who receive antivenom, and within what time from the bite",
+  "district- or community-level snakebite incidence for the specific community under investigation",
+  "current antivenom stock availability at peripheral health facilities in Nepal (health posts, primary health care centres)",
+  "snakebite incidence and access to antivenom in Nepal's hill and mountain regions, outside the Terai",
+  "which antivenom product is currently procured in Nepal and how well it works against local species (post-2017)"
  ],
  "flags": [
-  "Lowered confidence of hypothesis \"General background: in South Asia, hospital records usually undercount…\" to low: it is not supported by a source."
+  "Lowered confidence of hypothesis \"Short answer: these documents cannot tell you how common snakebite is …\" to low: it is not supported by a source.",
+  "Lowered confidence of hypothesis \"To find out how common snakebite is and how many people get antivenom …\" to low: it is not supported by a source.",
+  "Lowered confidence of hypothesis \"Documents R16 to R20 are about Ethiopia and other African countries, A…\" to low: it is not supported by a source."
  ],
  "note": "",
  "sources": [
@@ -507,17 +521,17 @@
  "gap_result": {
   "literature_added": {
    "NPL": 0,
-   "WLD": 1
+   "WLD": 9
   },
   "indicators_added": [],
   "needs_people": [
-   "Run a household survey in sampled Terai wards asking about snakebites in the past 12 months, including where each person was treated, time to treatment, antivenom received, and deaths at home or before reaching a facility.",
-   "Audit antivenom stock and stock-out records at primary health care centres and designated snakebite treatment centres in Terai districts, using stock ledgers and interviews with store keepers.",
-   "Obtain Ministry of Health and district HMIS snakebite case, death and antivenom-use records from district health offices and compare them with hospital registers.",
-   "Map travel time and cost from sampled communities to the nearest antivenom-capable facility, by asking households and recording transport fares and time taken.",
-   "Collect out-of-pocket costs from patients and families who were treated for snakebite, through exit interviews at facilities and recall interviews in the community."
+   "Run a household survey in sampled wards or municipalities across provinces and hill and mountain districts, asking about snakebites in the past 12 months, who was bitten, where they went, and whether they received antivenom, to estimate incidence with recall-period limits stated.",
+   "Conduct verbal autopsy or community death enquiries to find snakebite deaths that occurred at home or with traditional healers, since facility records will miss them.",
+   "Review stock registers, stockout logs and procurement records at district hospitals and health posts in each district to establish antivenom availability over time.",
+   "Interview snakebite patients and their companions at health facilities and in the community to record time from bite to first care and time from bite to antivenom, including any stops at traditional healers.",
+   "Map travel time from villages to the nearest facility holding antivenom in hill and mountain districts, and record seasonal access barriers such as road closures and monsoon disruption.",
+   "For the specific community under investigation, run a community meeting and a short household survey to learn how often bites happen, where people seek care, what barriers they report, and whether the concern is shared by residents themselves."
   ],
-  "found_something": true,
-  "correction": "The first run reported 86 WHO indicator series as added. That was a fault: no new indicator was added. One worldwide evidence review was."
+  "found_something": true
  }
 }
