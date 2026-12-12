@@ -45,16 +45,26 @@
       "api": "https://api.openalex.org/",
       "complete": false,
       "licence": "OpenAlex metadata is CC0. Abstract text is stored only where the work has a Creative Commons or public-domain licence, recorded per record.",
-      "records": 30047,
+      "records": 46700,
       "retrieved": "2026-12-12",
       "sets": {
         "health": {
           "available_at_source": 33040,
-          "complete": false,
+          "complete": true,
           "query": "title_and_abstract.search:\"Nepal\",primary_topic.domain.id:4, 1990-2026, year by year, most cited first within each year",
-          "records": 30047,
+          "records": 33020,
           "years": [
-            2007,
+            1990,
+            2026
+          ]
+        },
+        "social": {
+          "available_at_source": 52013,
+          "complete": false,
+          "query": "title_and_abstract.search:\"Nepal\",primary_topic.domain.id:2, 1990-2026, year by year, most cited first within each year",
+          "records": 13680,
+          "years": [
+            2008,
             2026
           ]
         }
