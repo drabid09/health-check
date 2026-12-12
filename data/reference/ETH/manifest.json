@@ -8,10 +8,10 @@
       "cap": 50000,
       "complete": true,
       "licence": "Bibliographic records from PubMed (NLM). Abstract text is not stored; it is read from PubMed when needed.",
-      "lines_on_file": 51464,
+      "lines_on_file": 52094,
       "public_health_subset": false,
       "query": "(\"Ethiopia\"[Title/Abstract] OR \"Ethiopia\"[MeSH Terms] OR \"Ethiopia\"[Affiliation]) AND (\"1990\"[PDAT] : \"2026\"[PDAT])",
-      "records": 49017,
+      "records": 49647,
       "retrieved": "2026-12-12",
       "selection": "The same number of records from each publication year, best match first, up to the cap.",
       "years": [
