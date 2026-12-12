@@ -13,6 +13,7 @@ from fastapi.templating import Jinja2Templates
 from markupsafe import Markup
 from pydantic import BaseModel
 
+from .. import ask
 from ..config import settings
 from ..llm import prompts
 from ..llm.provider import ProviderError, get_provider
@@ -370,17 +371,8 @@ def audit_page(request: Request, inv_id: int):
 # =========================================================================== reference library
 def answer_from_corpus(question, hits):
     """Retrieval-augmented answer over corpus hits. Returns (answer_dict, flags) or raises ProviderError."""
-    lines = [prompts.REFERENCE_QA, "", "Question: %s" % question, ""]
-    evidence = {}
-    for i, doc in enumerate(hits, 1):
-        ref = "R%d" % i
-        evidence[ref] = type("Doc", (), {"verified": False})()
-        lines.append('<evidence ref="%s" kind="%s" source="%s" years="%s-%s">' % (ref, doc["kind"], doc["source_label"], doc["year_start"], doc["year_end"]))
-        lines.append("Title: %s" % doc["title"])
-        lines.append("Content: %s" % (doc["body"][:2500] or "(abstract not stored; title and index terms only)"))
-        lines.append("</evidence>")
-    analysis, _meta = get_provider().generate(prompts.SYSTEM, "\n".join(lines), ReferenceAnswer)
-    return verify(analysis, evidence, set())
+    analysis, flags, _meta = ask.answer_from_sources(question, hits)
+    return analysis, flags
 
 
 @app.get("/reference", response_class=HTMLResponse)

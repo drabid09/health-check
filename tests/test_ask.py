@@ -1,0 +1,64 @@
+import base64
+import json
+
+from chi import ask, batch, site
+from chi.llm import provider as provider_mod
+
+from conftest import FakeProvider
+
+
+def test_retrieval_only_answer_reports_data_and_sources_without_generated_text():
+    rec = ask.build_answer("How has antenatal care attendance changed?", 7, "someone")
+    assert rec["model_ready"] is False and rec["answer"] == [] and "retrieval only" in rec["note"]
+    keys = [s["key"] for s in rec["sources"]]
+    assert "worldbank:TEST.ANC" in keys and "MED:1" in keys
+    point = next(d for d in rec["data"] if d["key"] == "worldbank:TEST.ANC")
+    assert point["trend"]["direction"] == "increasing" and point["points"][0] == [1996, 20.0] or point["points"][0] == (1996, 20.0)
+    assert ask.build_answer("zzzz qqqq", 8)["note"].startswith("Nothing in the repository")
+
+
+def test_generated_answer_is_verified_and_round_trips_through_the_issue_comment():
+    provider_mod.set_provider(FakeProvider(refs=("R1", "R99")))
+    rec = ask.build_answer("antenatal care attendance", 9)
+    assert rec["model_ready"] and rec["answer"][0]["refs"] == ["R1"]          # R99 was invented and removed
+    assert any("do not exist" in f for f in rec["flags"])
+    assert rec["answer"][0]["confidence"] == "moderate"                      # corpus sources are unchecked by a person
+    md = ask.to_markdown(rec, "https://example.org/site/")
+    assert "Evidence-backed" in md and "`R1`" in md and "Sources retrieved" in md
+    payload = md.split(ask.MARK)[1].split(" -->")[0]
+    assert json.loads(base64.b64decode(payload).decode("utf-8")) == json.loads(json.dumps(rec))
+
+
+def test_investigations_in_the_repository_are_retrievable(tmp_path):
+    f = tmp_path / "investigations" / "ward-9"
+    f.mkdir(parents=True)
+    (f / "investigation.yaml").write_text("title: Ward 9 water\nreported_concern: Cholera outbreak after the flood\nplace: {district: Testdistrict}\n")
+    batch.run_folder(f, log=lambda m: None)
+    docs = ask.investigation_docs("cholera outbreak", tmp_path / "investigations")
+    assert docs and docs[0]["key"] == "investigation:ward-9" and "Cholera outbreak" in docs[0]["body"]
+    assert ask.investigation_docs("tuberculosis", tmp_path / "investigations") == []
+
+
+def test_question_is_read_from_the_site_or_the_form():
+    assert ask.question_from_issue("Maternal mortality?", "What about maternal mortality?") == "What about maternal mortality?"
+    assert ask.question_from_issue("Question: x", "### Question\n\nHow many?\n\n### Other\n\nignored") == "How many?"
+    assert ask.question_from_issue("Question: Fallback title", "") == "Fallback title"
+
+
+def test_site_exports_search_index_series_and_app_shell(tmp_path):
+    n = site.build(tmp_path / "_site", tmp_path / "none")
+    out = tmp_path / "_site"
+    docs = json.loads((out / "data" / "search.json").read_text())
+    info = json.loads((out / "data" / "site.json").read_text())
+    assert n == 0 and len(docs) == 4 and info["corpus"]["total"] == 4 and info["series"] == 2
+    anc = next(d for d in docs if d["k"] == "worldbank:TEST.ANC")
+    assert anc["v"] == [1996, 20.0, 2016, 80.0, "increasing"] and anc["n"] == 3
+    series = json.loads((out / "data" / "series" / ("%d.json" % anc["id"])).read_text())
+    assert series["points"] == [[1996, 20.0], [2006, 40.0], [2016, 80.0]] and series["url"].startswith("https://")
+    withheld = next(d for d in docs if d["k"] == "MED:2")
+    assert withheld["a"] == 0 and withheld["x"].startswith("MeSH:")
+    stored = next(d for d in docs if d["k"] == "MED:1")
+    assert stored["a"] == 1 and "Synthetic abstract" not in json.dumps(stored)      # index terms only, never abstract text
+    shell = (out / "index.html").read_text()
+    assert 'src="static/site.js"' in shell and "Content-Security-Policy" in shell and "api.github.com" in shell
+    assert (out / "static" / "site.js").exists()

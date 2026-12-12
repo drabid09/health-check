@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Community Health Intelligence</title>
+<link rel="stylesheet" href="static/app.css">
+</head>
+<body class="site app" data-repo="{{ repo }}" data-state="idle">
+<div class="edge" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"></span><span>Community Health Intelligence</span></a>
+  <nav aria-label="Site">
+    <a href="#/">Ask</a>
+    <a href="#/explore">Explore</a>
+    <a href="#/investigations">Investigations</a>
+    <a href="#/history">History</a>
+  </nav>
+  <button class="btn" id="connect" type="button">Connect GitHub</button>
+</header>
+
+<main id="main">
+  <section class="view" id="view-ask">
+    <div class="stage">
+      <button class="orb" id="orb" type="button" aria-label="Speak a question"><i></i><i></i><i></i></button>
+      <h1>Ask about public health in {{ site.corpus.country or "your country" }}</h1>
+      <p class="lede" id="lede">Loading the data…</p>
+    </div>
+    <div class="thread" id="thread" aria-live="polite"></div>
+    <form class="composer" id="ask-form">
+      <label class="sr" for="q">Your question</label>
+      <textarea id="q" rows="1" placeholder="Ask about the data, or tap the microphone" autocomplete="off"></textarea>
+      <button class="icon" id="mic" type="button" aria-label="Speak a question" title="Speak. Your browser's speech service turns audio into text.">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.6a6 6 0 0 0 5-5.9Z"/></svg>
+      </button>
+      <button class="btn primary" type="submit">Ask</button>
+    </form>
+    <div class="chips" id="chips" aria-label="Example questions"></div>
+    <p class="fine">Questions sent to Claude are posted as public issues on the repository. Do not include anything that identifies a person. Population-level decision support, not medical advice.</p>
+  </section>
+
+  <section class="view" id="view-explore" hidden>
+    <header class="page-head"><p class="eyebrow">Explore</p><h1>The data behind the answers</h1>
+      <p class="lede">Every indicator series and paper in the repository. Pick one to chart it.</p></header>
+    <section class="panel">
+      <h2>Research by publication year</h2>
+      <div id="lit-years"></div>
+      <p class="sub">Papers with the country in the title. Select a bar to list that year's papers.</p>
+    </section>
+    <section class="panel">
+      <form class="xbar" id="xform">
+        <label class="sr" for="xq">Search the data</label>
+        <input id="xq" type="search" placeholder="Search indicators and papers">
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div class="filters"><div class="segmented" id="xkind" role="group" aria-label="Type"></div><div class="segmented" id="xsource" role="group" aria-label="Source"></div><span class="sub" id="xcount"></span></div>
+      <div class="split"><div class="results" id="results"></div><div class="detail" id="detail"></div></div>
+    </section>
+  </section>
+
+  <section class="view" id="view-investigations" hidden>
+    <header class="page-head"><p class="eyebrow">Investigations</p><h1>Community investigations</h1>
+      <p class="lede">Each one runs through seven stages on GitHub. Open a report to read it, chart it or add what you know.</p></header>
+    <section class="panel"><ul class="inv-list" id="inv-list"></ul></section>
+    <section class="panel">
+      <h2>Start an investigation</h2>
+      <p class="hint">Record the concern in the reporter's own terms. It is treated as a claim to investigate. This is published: do not enter anything that identifies a person.</p>
+      <form class="add" id="inv-form">
+        <label class="wide">Reported public health concern <textarea name="concern" rows="2" required></textarea></label>
+        <label>Who reported or identified it? <input name="reported_by"></label>
+        <label>Target population <input name="population"></label>
+        <label>Country <input name="country" value="{{ site.corpus.country }}"></label>
+        <label>Province / state <input name="province"></label>
+        <label>District <input name="district"></label>
+        <label>Municipality <input name="municipality"></label>
+        <label>Ward or community <input name="community"></label>
+        <label class="wide">Research objectives <input name="objectives"></label>
+        <label class="wide">Previous interventions tried here, one per line <textarea name="history" rows="2"></textarea></label>
+        <label class="wide">If none are known, where did you look? <input name="history_none"></label>
+        <button class="btn primary" type="submit">Create investigation</button>
+        <p class="sub wide" id="inv-status" role="status"></p>
+      </form>
+    </section>
+  </section>
+
+  <section class="view" id="view-history" hidden>
+    <header class="page-head"><p class="eyebrow">History</p><h1>Questions asked so far</h1>
+      <p class="lede">Every question and its answer is kept on GitHub. Open one to read it again.</p></header>
+    <section class="panel" id="history-list"></section>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form id="settings-form" method="dialog">
+    <h2>Settings</h2>
+    <p>Searching and charting need no sign-in. To send questions to Claude or create investigations from this page, connect a GitHub access token. It is kept in this browser only and sent only to api.github.com.</p>
+    <label>GitHub access token
+      <input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+    <p class="sub">Create a fine-grained token limited to this repository with “Issues: Read and write”. Your account must be a collaborator on the repository. Leave empty and save to disconnect.</p>
+    <label class="check"><input id="speak" type="checkbox"> Read answers aloud</label>
+    <p class="sub" id="settings-status" role="status"></p>
+    <div class="row-end"><button class="btn" type="button" id="settings-cancel">Cancel</button><button class="btn primary" type="submit">Save</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="static/site.js"></script>
+</body>
+</html>

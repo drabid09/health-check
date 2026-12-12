@@ -98,11 +98,14 @@ result to a review branch.
 
 ## Run it on GitHub, with no install and no API key
 
-GitHub runs the pipeline and publishes the reports:
+The website is an assistant: ask a question by typing or speaking, and it answers from the data in
+this repository with interactive charts and sources straight away, followed by a written, cited
+answer from Claude about a minute later. GitHub is the only backend:
 
 - **Site:** https://drabid09.github.io/health-check/
 - **Start an investigation:** fill in the [investigation form](https://github.com/drabid09/health-check/issues/new?template=investigation.yml).
   GitHub creates the investigation file, runs the seven stages, commits the results and updates the site.
+- **Explore:** every indicator series and paper, searchable and chartable in the page.
 - **Add what you learn:** edit `investigations/<slug>/investigation.yaml` on GitHub and commit. It re-runs.
 
 Generated analysis uses a Claude subscription through the Claude Code tool rather than an API key.

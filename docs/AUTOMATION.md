@@ -11,7 +11,33 @@ results, and publishes the reports as a website. Nothing needs to be installed a
 > can be read by anyone. Do not record names or anything that identifies a person. For sensitive
 > work, run the app privately instead (`docs/DEPLOYMENT.md`) or make the repository private.
 
-## How it works
+## The website is the product
+
+https://drabid09.github.io/health-check/ is an assistant, not a document viewer:
+
+| In the page | What happens | Speed |
+|---|---|---|
+| **Ask** (type or speak) | The page searches the published index and shows the matching indicator series as interactive charts, the matching papers and investigations | instant, no sign-in |
+| **Claude's written answer** | The page opens a `question` issue; the `ask` workflow retrieves sources from the repository, Claude writes a cited answer, citations are verified, and the answer is posted on the issue and committed to `answers/`. The page shows it when it arrives | about a minute |
+| **Explore** | Every indicator series and paper: search, filter by source, chart, table, papers per year | instant |
+| **Investigations** | Reports, and a form that creates a new investigation | the pipeline takes a few minutes |
+| **History** | Every past question and answer, read from the repository's issues | instant |
+
+All data comes from this repository. The page talks only to this site and to `api.github.com`.
+
+**Connecting a person to it.** Searching and charting need nothing. To send questions to Claude or
+create investigations from the page, the person needs two things:
+
+1. Their GitHub account added as a collaborator on this repository (the workflows ignore everyone else).
+2. A fine-grained personal access token limited to this repository with "Issues: Read and write",
+   pasted once into the page's Settings. It stays in that browser and is sent only to GitHub.
+
+Questions and investigations created this way are public issues on a public repository.
+
+Voice: the microphone uses the browser's own speech service (Chrome and Safari), which sends audio to
+the browser vendor for transcription. Reading answers aloud is off by default.
+
+## How investigations run
 
 ```
 "Start an investigation" form ─► issue ─► workflow creates investigations/<slug>/investigation.yaml

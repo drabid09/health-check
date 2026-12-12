@@ -51,7 +51,8 @@ chi/
     charts.py          server-rendered SVG charts from source series
     templates/, static/
   batch.py             runs investigations from YAML files (what the GitHub workflow calls)
-  site.py              builds the static site published to GitHub Pages
+  site.py              builds the static site published to GitHub Pages (app shell, search index, series files, reports)
+  ask.py               answers a question from the repository's data (what the `ask` workflow calls)
 investigations/<slug>/ investigation.yaml (inputs) and output/run.json (results)
 data/reference/<ISO3>/ the version-controlled reference corpus
 tests/                 unit and end-to-end tests on a synthetic fixture corpus

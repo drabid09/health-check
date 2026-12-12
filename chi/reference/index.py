@@ -291,7 +291,8 @@ def search_indicators(query, limit=6, national_only=False):
         h["n_years"] = len(years)
         h["rank"] = h["score"] * (1 + 0.15 * min(len(years), 10))   # bm25 scores are negative; lower is better
         title = h["title"].lower()
-        if title.startswith("number of") or "unweighted" in title or " ci lower bound" in title or " ci upper bound" in title:
+        if (title.startswith("number of") or "unweighted" in title or " ci lower bound" in title or " ci upper bound" in title
+                or title.endswith(": total") or title.endswith(": missing")):
             h["rank"] *= 0.3                                         # survey denominators and bounds, not the indicator itself
     hits.sort(key=lambda h: h["rank"])
     other = [h for h in hits if h["source"] != "dhs"][:max(1, limit // 3)]

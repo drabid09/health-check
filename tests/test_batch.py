@@ -158,7 +158,8 @@ def test_static_site_renders_reports_with_generated_blocks(tmp_path):
     assert n == 1 and (tmp_path / "_site" / ".nojekyll").exists() and (tmp_path / "_site" / "static" / "app.css").exists()
     index = (tmp_path / "_site" / "index.html").read_text()
     report = (tmp_path / "_site" / "low-anc" / "index.html").read_text()
-    assert "Low ANC attendance" in index and 'href="low-anc/index.html"' in index and "Worked example" in index
+    card = json.loads((tmp_path / "_site" / "data" / "site.json").read_text())["investigations"][0]
+    assert card["title"] == "Low ANC attendance" and card["slug"] == "low-anc" and card["example"] is True and card["model_ready"] is True
     for expected in ["Intervention alternatives", "Generated analysis", "Limitations and uncertainties", 'href="#ref-E1"', 'id="ref-E1"',
                      "../static/app.css", "investigations/low-anc/investigation.yaml"]:
         assert expected in report, expected

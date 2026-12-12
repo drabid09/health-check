@@ -24,6 +24,11 @@ from .reference import index as ref_index
 from .web import charts
 
 WEB = Path(__file__).parent / "web"
+
+
+def engine_now():
+    from .pipeline import engine
+    return engine.now().strftime("%Y-%m-%d %H:%M UTC")
 STATUS_LABELS = {None: "Locked", "running": "Running", "complete": "Complete", "partial": "Structured checks only",
                  "unavailable": "Marked unavailable", "failed": "Failed"}
 
@@ -57,12 +62,71 @@ def _objects(record):
     return inv, stage_runs, evidence, fact_map
 
 
+def export_data(out):
+    """Write what the in-page assistant needs: a compact search index and one small file per indicator series."""
+    data = out / "data"
+    (data / "series").mkdir(parents=True)
+    docs, lit_years = [], {}
+    con = ref_index.connect()
+    try:
+        rows = [ref_index._row(r) for r in con.execute("SELECT * FROM docs ORDER BY id")]
+    finally:
+        con.close()
+    n_series = 0
+    for doc in rows:
+        meta = doc["meta"]
+        if doc["kind"] == "indicator":
+            ind = dict(meta, source=doc["source"], geo_level=doc["geo_level"])
+            pts, note = ref_index.plain_series(ind)
+            entry = {"k": doc["key"], "t": doc["title"], "s": doc["source"], "y": [doc["year_start"], doc["year_end"]], "g": doc["geo_level"],
+                     "x": (meta.get("topic") or "")[:120], "id": n_series}
+            series = {"key": doc["key"], "title": doc["title"], "source": doc["source_label"], "source_org": meta.get("source_org") or "",
+                      "definition": meta.get("definition") or "", "url": doc["url"], "licence": doc["licence"], "geo_level": doc["geo_level"],
+                      "retrieved": meta.get("retrieved") or "", "note": note if pts else "", "points": pts or [], "groups": []}
+            if pts:
+                trend = ref_index.describe_trend(pts)
+                if trend:
+                    entry["v"] = [trend["first_year"], trend["first_value"], trend["last_year"], trend["last_value"], trend["direction"]]
+                entry["n"] = len(pts)
+            else:
+                groups = {}
+                for o in meta.get("observations") or []:
+                    if not isinstance(o.get("value"), (int, float)):
+                        continue
+                    label = o.get("label") or ", ".join((o.get("dims") or {}).values()) or o.get("by") or "Value"
+                    groups.setdefault(label, {})[o["year"]] = o["value"]
+                ranked = sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+                series["groups"] = [{"label": label, "points": sorted(vals.items())} for label, vals in ranked[:8]]
+                series["groups_omitted"] = max(0, len(ranked) - 8)
+                entry["n"] = max((len(g["points"]) for g in series["groups"]), default=0)
+            (data / "series" / ("%d.json" % n_series)).write_text(json.dumps(series, ensure_ascii=False, separators=(",", ":")))
+            n_series += 1
+        else:
+            entry = {"k": doc["key"], "t": doc["title"], "s": "lit", "y": [doc["year_start"], doc["year_end"]],
+                     "j": (meta.get("journal") or "")[:80], "x": doc["body"][-260:] if doc["body"].startswith("MeSH") else _terms(doc["body"]),
+                     "u": doc["url"], "a": 0 if meta.get("abstract_withheld") or len(doc["body"]) < 200 or doc["body"].startswith("MeSH:") else 1}
+            if doc["year_start"]:
+                lit_years[doc["year_start"]] = lit_years.get(doc["year_start"], 0) + 1
+        docs.append(entry)
+    (data / "search.json").write_text(json.dumps(docs, ensure_ascii=False, separators=(",", ":")))
+    return {"documents": len(docs), "series": n_series, "literature_by_year": sorted(lit_years.items())}
+
+
+def _terms(body):
+    """Index terms only (MeSH and keywords), not the abstract, to keep the in-page index small."""
+    i = body.rfind("MeSH:")
+    j = body.rfind("Keywords:")
+    cut = min(x for x in (i, j) if x >= 0) if (i >= 0 or j >= 0) else -1
+    return body[cut:][:260] if cut >= 0 else ""
+
+
 def build(out="_site", root=None):
     out, root = Path(out), Path(root or ROOT / "investigations")
     if out.exists():
         shutil.rmtree(out)
     (out / "static").mkdir(parents=True)
-    shutil.copy(WEB / "static" / "app.css", out / "static" / "app.css")
+    for name in ("app.css", "site.js"):
+        shutil.copy(WEB / "static" / name, out / "static" / name)
     (out / ".nojekyll").write_text("")
     env = _env()
     repo = os.environ.get("GITHUB_REPOSITORY", "drabid09/health-check")
@@ -93,9 +157,22 @@ def build(out="_site", root=None):
         (page_dir / "index.html").write_text(html, encoding="utf-8")
     try:
         corpus = ref_index.stats()
-    except Exception:
+        exported = export_data(out)
+    except Exception as exc:
         corpus = {"groups": [], "total": 0, "manifest": {}, "year_min": None, "year_max": None}
-    index = env.get_template("site_index.html").render(cards=cards, corpus=corpus, repo=repo, base="")
+        exported = {"documents": 0, "series": 0, "literature_by_year": [], "error": str(exc)}
+        (out / "data").mkdir(exist_ok=True)
+        (out / "data" / "search.json").write_text("[]")
+    site = {
+        "repo": repo, "built": engine_now(), "investigations": cards,
+        "corpus": {"total": corpus.get("total", 0), "year_min": corpus.get("year_min"), "year_max": corpus.get("year_max"),
+                   "country": (corpus.get("manifest") or {}).get("country_name", ""), "updated": (corpus.get("manifest") or {}).get("updated", ""),
+                   "groups": [{"label": g["label"], "source": g["source"], "kind": g["kind"], "n": g["n"], "y0": g["y0"], "y1": g["y1"]}
+                              for g in corpus.get("groups", [])]},
+        "literature_by_year": exported["literature_by_year"], "series": exported["series"],
+    }
+    (out / "data" / "site.json").write_text(json.dumps(site, ensure_ascii=False))
+    index = env.get_template("site_app.html").render(repo=repo, base="", site=site)
     (out / "index.html").write_text(index, encoding="utf-8")
     return len(cards)
 

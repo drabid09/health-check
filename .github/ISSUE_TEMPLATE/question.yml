@@ -1,0 +1,17 @@
+name: Ask a question
+description: Ask about the data in this repository. Claude answers from the reference corpus and the investigations, with citations.
+title: "Question: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The answer is posted on this issue in about a minute and appears on the website.
+        **Questions are public.** Do not include anything that identifies a person.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      placeholder: e.g. How has antenatal care coverage changed since 1996, and what does research say about why women do not attend?
+    validations:
+      required: true
