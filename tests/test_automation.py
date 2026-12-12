@@ -131,3 +131,20 @@ def test_self_check_accepts_an_empty_worldwide_folder_but_not_an_empty_country(t
         (tmp_path / name / "manifest.json").write_text(json.dumps({"country": name, "country_name": country, "sources": {}}))
     results = dict((m.split(":")[0], s) for s, m in selfcheck.check_corpus(tmp_path))
     assert results == {"WLD": selfcheck.OK, "XXX": selfcheck.FAIL}
+
+
+def test_no_matching_indicator_adds_nothing(monkeypatch, tmp_path):
+    """Regression: an empty choice once fell back to re-harvesting every default series and reporting them as added."""
+    from chi import gaps
+    called = []
+    monkeypatch.setattr(gaps.harvest, "get_json", lambda url, *a, **k: {"value": [{"IndicatorCode": "X1", "IndicatorName": "Something unrelated"}]})
+    monkeypatch.setattr(gaps.harvest, "harvest_gho", lambda *a, **k: called.append(a) or ([], []))
+    assert gaps.find_indicators(["snakebite incidence rate"], tmp_path, log=lambda m: None) == [] and called == []
+    assert gaps.find_indicators([], tmp_path, log=lambda m: None) == []
+    import inspect
+    assert "WHO_GHO if codes is None else codes" in inspect.getsource(gaps.harvest.harvest_gho)
+
+
+def test_a_gap_task_stays_open_when_people_are_still_needed():
+    text = (ROOT / ".github" / "workflows" / "resolve-gap.yml").read_text()
+    assert '[ "$FOUND" = "true" ] && [ "$NEEDS_PEOPLE" != "true" ]' in text and "--add-label needs-human" in text

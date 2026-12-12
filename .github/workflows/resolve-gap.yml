@@ -1,8 +1,8 @@
 name: resolve gap
 # Started automatically by the "ask" workflow when an answer could not be given fully from the data.
 # It plans a search, looks in PubMed and the WHO Global Health Observatory, adds what it finds to the
-# repository, answers the question again, and closes the task. If the sources it can reach have nothing,
-# the task stays open with a "needs-human" label, so what is left is visible.
+# repository, answers the question again, and closes the task. If the sources it can reach have nothing, or
+# part of what is missing can only come from people, the task stays open with a "needs-human" label.
 on:
   workflow_dispatch:
     inputs:
@@ -79,14 +79,18 @@ jobs:
         if: always()
         env:
           FOUND: ${{ steps.gaps.outputs.found }}
+          NEEDS_PEOPLE: ${{ steps.gaps.outputs.needs_people }}
           SUMMARY_FILE: ${{ runner.temp }}/gap-summary.md
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           [ -f "$SUMMARY_FILE" ] || echo "The search could not be completed. Run log: $RUN_URL" > "$SUMMARY_FILE"
           gh issue comment "$GAP_ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$SUMMARY_FILE"
-          if [ "$FOUND" = "true" ]; then
+          # Closed only when data was added and nothing is left for people. Otherwise it stays open, labelled,
+          # as the list of what a person needs to supply.
+          if [ "$FOUND" = "true" ] && [ "$NEEDS_PEOPLE" != "true" ]; then
             gh issue close "$GAP_ISSUE" --repo "$GITHUB_REPOSITORY" --reason completed --comment "Data was added and question #$QUESTION_ISSUE has been answered again."
           else
+            gh issue reopen "$GAP_ISSUE" --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
             gh issue edit "$GAP_ISSUE" --repo "$GITHUB_REPOSITORY" --add-label needs-human
           fi
       - name: Rebuild the site with the new data

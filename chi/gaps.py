@@ -124,12 +124,16 @@ def find_indicators(terms, root=None, log=print, limit=4):
             if code not in have and code not in [c for c, _ in chosen]:
                 chosen.append((code, name))
     chosen = chosen[:limit]
+    if not chosen:
+        log("  indicators: none in the WHO catalogue match")
+        return []
     added = []
     today = dt.date.today().isoformat()
     for country_dir in ref_index.country_dirs(root):
         if country_dir.name == WORLD:
             continue
         rows, _missing = harvest.harvest_gho(country_dir.name, 1990, today, lambda m: None, [c for c, _ in chosen])
+        rows = [r for r in rows if r["code"] in {c for c, _ in chosen}]
         if rows:
             _append(country_dir / "indicators", "who_gho.jsonl", rows)
             if country_dir.name == settings.country:
@@ -181,6 +185,7 @@ def main(argv=None):
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write("found=%s\n" % str(result["found_something"]).lower())
+            fh.write("needs_people=%s\n" % str(bool(result["needs_people"])).lower())
     return 0
 
 

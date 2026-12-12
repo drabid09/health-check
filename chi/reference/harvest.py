@@ -220,7 +220,7 @@ def harvest_gho(iso3, start, today, log, codes=None):
             "retrieved": today, "licence": LICENCES["who_gho"], "observations": obs,
         }, None
 
-    results = pmap(one, codes or WHO_GHO, 4)
+    results = pmap(one, WHO_GHO if codes is None else codes, 4)      # an empty list means none, not the default list
     return [r for r, _ in results if r], [m for _, m in results if m]
 
 
