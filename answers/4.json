@@ -6,27 +6,23 @@
  "asked_by": "drabid09",
  "analysis": null,
  "context": [],
- "revision": 1,
+ "revision": 2,
  "gap_issue": 5,
- "generated": "2026-12-12 16:09 UTC",
+ "generated": "2026-12-12 16:13 UTC",
  "model_ready": true,
  "model": "claude_code:claude-opus-5-5",
  "answer": [
   {
-   "statement": "Short answer: these documents can't tell you how common snakebite is in Nepal as a rate, or what share of all people bitten get antivenom in time. Every Nepal snakebite source here is a study from one hospital or a trial. They describe people who reached those hospitals, not the national population or any community. What they do show is that snakebite is a large clinical burden in the Terai and that delay before antivenom is a recurring problem. None of these items has been checked by a person on the platform, so confidence is at most moderate.",
+   "statement": "These documents give no national incidence of snakebite in Nepal. The only national statement is general: one paper says snakebite envenomation \"affects thousands of people annually in Nepal\". It gives no source or rate, and it was published in 2016 using a hospital study from 2007.",
    "basis": "evidence",
    "refs": [
-    "R10",
-    "R12",
-    "R13",
-    "R9",
-    "R11"
+    "R10"
    ],
-   "confidence": "moderate",
-   "caveat": "These are facility-level studies (Bharatpur, Bheri, Lahan/Siraha, and three Terai trial centres). They are not national surveillance and not measurements of any specific community."
+   "confidence": "low",
+   "caveat": "This is a statement in an introduction, not a measurement. It is old and no person has checked it."
   },
   {
-   "statement": "How common: the only national-level statement is the general claim that snakebite envenomation affects thousands of people in Nepal each year. That source was published in 2016 and its data are from 2007. It gives no rate and no method for the figure. Hospital volumes give a sense of scale. Bharatpur Hospital (Chitwan, Terai) saw 342 snakebite patients between April and September 2007. Bheri Hospital (south-western Nepal) admitted 476 between May and December 2017. Lahan Hospital (Siraha) saw 3,499 between April 2014 and March 2024, about 350 a year.",
+   "statement": "Single-hospital counts show the scale of patients reaching care, not how common bites are in the population. Bharatpur Hospital (Chitwan, Terai) saw 342 snakebite patients between April and September 2007. Bheri Hospital (south-western Nepal) admitted 476 between May and December 2017, of whom 29% were envenomed. Lahan Hospital (Siraha) recorded 3,499 cases from April 2014 to March 2024, of whom 4.6% had systemic envenomation, and 73.2% of bites happened in the monsoon.",
    "basis": "evidence",
    "refs": [
     "R10",
@@ -34,31 +30,10 @@
     "R13"
    ],
    "confidence": "moderate",
-   "caveat": "Hospital caseloads depend on catchment size, referral patterns and whether people seek care at all, so they cannot be turned into incidence. The 'thousands annually' statement is a background claim in a 2016 paper, not a measured estimate."
+   "caveat": "These are hospital figures from Terai and lowland hospitals, with no population denominator. People who never reach hospital, or who go to traditional healers, are not counted. They do not represent the hill or mountain areas or any specific community. No person has checked them."
   },
   {
-   "statement": "Most bites seen in hospital are not envenomed, and the share varies a lot between hospitals. At Lahan, 4.6% of patients (160 of 3,499) had systemic envenomation, 70% of them with neurotoxicity. At Bheri, 29% (139 of 476) had signs of envenomation, 91% of those neurotoxic. At Lahan, 73.2% of bites happened in the monsoon, and night-time bites during sleep were strongly linked to envenomation (odds ratio 28.4).",
-   "basis": "evidence",
-   "refs": [
-    "R13",
-    "R12"
-   ],
-   "confidence": "moderate",
-   "caveat": "The two hospitals used different definitions and populations, so the figures cannot be pooled. The associations come from observational data."
-  },
-  {
-   "statement": "Who gets antivenom: among envenomed patients who reached hospital, most received it. That was 124 of 139 (89%) at Bheri in 2017 and 34 of 39 enrolled envenomed patients at Bharatpur in 2007. But at Lahan, 11.25% of envenomed patients died before antivenom could be given, often arriving in cardiac arrest.",
-   "basis": "evidence",
-   "refs": [
-    "R12",
-    "R10",
-    "R13"
-   ],
-   "confidence": "moderate",
-   "caveat": "The denominators are envenomed hospital patients only. People who died at home, went only to traditional healers, or never reached hospital are not counted, so these figures overstate antivenom coverage among all people bitten."
-  },
-  {
-   "statement": "Timing: delays are common and appear to matter. At Lahan (2014 to 2024), the median time from bite to arrival was 4.8 hours, only 3.5% arrived within the first hour, and arriving after 6 hours was linked to higher odds of death (odds ratio 4.2). At Bharatpur (2007), antivenom was given a median of 4.3 hours after the bite. At Bheri (2017), median arrival time was shorter, at 1.5 hours (IQR 0.8 to 4).",
+   "statement": "Timing at hospital level: at Lahan (2014 to 2024), only 3.5% of patients arrived within the 'golden hour', and the median arrival time was 4.8 hours. Arriving after 6 hours was associated with higher odds of death (OR 4.2). At Bharatpur (2007), the 34 patients treated with antivenom received it at a median of 4.3 hours after the bite. At Bheri (2017), the median time to hospital arrival was shorter, at 1.5 hours (IQR 0.8 to 4).",
    "basis": "evidence",
    "refs": [
     "R13",
@@ -66,33 +41,33 @@
     "R12"
    ],
    "confidence": "moderate",
-   "caveat": "The link between delay and death is observational and may be confounded by bite severity or snake species. None of these studies defines 'in time' as a coverage indicator, so the share treated in time cannot be calculated from them."
+   "caveat": "These are hospital-based and observational. The link between delay and death is an association, not proof of cause. Time to arrival is not the same as time to antivenom. The studies do not share a definition of 'in time'."
   },
   {
-   "statement": "Many deaths happen before people reach care. At Bheri, 6 of the 10 deaths were before hospital. In the Terai dosing trial, 3 of the 8 deaths happened in transit. At Lahan, the overall hospital case fatality was 1.66% but 36.25% among systemically envenomed patients. Bharatpur reported 21% case fatality among enrolled envenomed patients in 2007.",
+   "statement": "Among envenomed patients who reached hospital, most got antivenom: 89% at Bheri in 2017, and 34 of 39 enrolled patients (all with significant neurotoxicity) at Bharatpur in 2007. A notable share died before getting it. At Lahan, 11.25% of envenomed patients died before antivenom could be given, often arriving in cardiac arrest. At Bheri, 6 of 10 deaths happened before reaching hospital. In a multi-centre trial, 3 of 8 deaths happened in transit to hospital.",
    "basis": "evidence",
    "refs": [
     "R12",
-    "R9",
+    "R10",
+    "R13",
+    "R9"
+   ],
+   "confidence": "moderate",
+   "caveat": "The denominators are hospital patients or trial participants, not everyone bitten. Deaths at home or with traditional healers are largely missed, so the true share who never get antivenom is probably higher than these figures."
+  },
+  {
+   "statement": "Harmful or non-recommended first aid was common, and it adds to delay. At Bheri, 68% of patients used non-recommended first aid, including 58% who applied a tourniquet and 9% who consulted traditional healers. At Lahan, 25.5% used a tourniquet, which was associated with higher odds of death (OR 1.9). At Bharatpur, no enrolled patient had received recommended first aid.",
+   "basis": "evidence",
+   "refs": [
+    "R12",
     "R13",
     "R10"
    ],
    "confidence": "moderate",
-   "caveat": "Deaths before hospital are counted only when the person was eventually brought in. Deaths at home are invisible in all of these sources."
+   "caveat": "These are associations in hospital cohorts. Why people choose these practices in any given community has not been studied here and should be asked directly, not assumed."
   },
   {
-   "statement": "Harmful first aid and use of traditional healers are common among people who reach hospital, and they may add to delay. At Bheri, 68% used non-recommended first aid, including 58% who applied a tourniquet, and 9% consulted traditional healers. At Lahan, 25.5% used tourniquets, which was associated with higher odds of death (odds ratio 1.9). At Bharatpur in 2007, no enrolled patient had received the recommended first aid.",
-   "basis": "evidence",
-   "refs": [
-    "R12",
-    "R13",
-    "R10"
-   ],
-   "confidence": "moderate",
-   "caveat": "These are hospital populations. Practices among people who never come to hospital are unknown and may differ."
-  },
-  {
-   "statement": "Getting antivenom in time is not the whole question; whether it works also matters. A randomised trial at three Terai centres (2011 to 2012) concluded that the Indian polyvalent antivenom used in Nepal performs poorly against neurotoxic envenoming. Krait bites did worse than cobra bites. In the same trial, 8.4% of patients who received antivenom had severe anaphylaxis. A 2025 case report notes that this antivenom does not neutralise pit viper venom and recommends a syndrome-based approach. A 2017 item argues that Nepal needs an effective, affordable polyvalent antivenom, but only its title is available here.",
+   "statement": "Getting antivenom in time is not the whole story. The Indian polyvalent antivenom used in Nepal performed poorly against neurotoxic envenoming in a trial run from 2011 to 2012 (published 2017). Severe anaphylaxis occurred in 8.4% of treated trial patients. A 2025 case report notes that this antivenom does not neutralise pit viper venom, so giving it in those cases adds risk without benefit.",
    "basis": "evidence",
    "refs": [
     "R11",
@@ -101,39 +76,36 @@
     "R8"
    ],
    "confidence": "moderate",
-   "caveat": "The trial data are from 2011 to 2012 and the antivenom products in use now may differ. R15 is a single case report. For R8 only the title and subject terms are available."
+   "caveat": "The trial data are about 14 years old and the products may have changed. The 2025 item is a single case report. For R8 there is only a title."
   },
   {
-   "statement": "General background: community-based surveys in South Asia, including some in the Nepal Terai, have generally found far more bites and deaths than hospital records show. Many victims go first or only to traditional healers, and many deaths happen at home or in transit. A population-level view of 'antivenom in time' would also need to look at distance and transport, antivenom stock at peripheral facilities, staff training, and cost to the patient.",
+   "statement": "The DHS indicators and other items in the set are not about snakebite. At national level, 35.3% of women reported big problems getting money for treatment in 2022. This is a possible general access barrier, but it says nothing directly about snakebite care.",
+   "basis": "evidence",
+   "refs": [
+    "R2",
+    "R6"
+   ],
+   "confidence": "low",
+   "caveat": "This is a national and provincial survey figure about women only, not specific to snakebite or to any community."
+  },
+  {
+   "statement": "General background: in South Asia, hospital records usually undercount snakebite, because many bites and deaths happen in villages and never reach a facility. Community household surveys and verbal autopsy usually find more bites and deaths than hospital data. To estimate local incidence and timely antivenom access, you would need three things: a household survey on bites and outcomes in the past 12 months, verbal autopsy of suspected snakebite deaths, and an audit of antivenom stock, staff training and transport at the nearest health posts and hospitals.",
    "basis": "ai_hypothesis",
    "refs": [],
    "confidence": "low",
-   "caveat": "This is general public-health knowledge, not drawn from this repository's data. It should be checked against Nepal community survey data and Ministry of Health records before being relied on."
-  },
-  {
-   "statement": "Other repository items do not answer this question. R1 is an illustrative antenatal care example. R2 to R7 are national DHS and World Bank indicators on general barriers to care for women, HIV test knowledge, and community health worker density. For example, 35.3% of women nationally reported big problems getting money for treatment in 2022 (R2). That could be relevant to whether people can pay for snakebite care, but the indicator does not measure snakebite care.",
-   "basis": "evidence",
-   "refs": [
-    "R1",
-    "R2",
-    "R6",
-    "R7"
-   ],
-   "confidence": "moderate",
-   "caveat": "Applying general access-barrier indicators to snakebite care would be an assumption. These are national or provincial figures."
+   "caveat": "This is general public-health knowledge, not from this repository's data."
   }
  ],
  "not_answerable": [
-  "national snakebite incidence rate per 100,000 population in Nepal, preferably recent and broken down by province and district",
-  "community-based (household survey) snakebite incidence and mortality in the Nepal Terai, including deaths that occur at home or before reaching a facility",
-  "proportion of all people bitten by snakes in Nepal (not only hospital attendees) who receive antivenom, and the proportion who receive it within a defined time after the bite",
-  "national Ministry of Health or HMIS data on snakebite cases, deaths and antivenom use reported by health facilities in Nepal",
-  "antivenom stock availability and stock-outs at primary health care centres and designated snakebite treatment centres in Nepal",
-  "distance and travel time from communities to the nearest facility able to give antivenom in Terai districts of Nepal",
-  "out-of-pocket costs to patients for snakebite treatment and antivenom in Nepal"
+  "Population-based (community survey) snakebite incidence for Nepal, national and by province or district, after 2015",
+  "National snakebite mortality for Nepal, including deaths outside health facilities",
+  "Proportion of all snakebite victims in Nepal (not just hospital patients) who receive antivenom, and time from bite to antivenom",
+  "Antivenom stock availability and stockouts at peripheral health facilities in Nepal, by district",
+  "Snakebite incidence and access to antivenom in Nepal's hill and mountain districts",
+  "Snakebite incidence and treatment-seeking data for the specific community under investigation"
  ],
  "flags": [
-  "Lowered confidence of \"Other repository items do not answer this question. R1 is an illustrat…\" to moderate: none of its sources has been checked by a person."
+  "Lowered confidence of hypothesis \"General background: in South Asia, hospital records usually undercount…\" to low: it is not supported by a source."
  ],
  "note": "",
  "sources": [
@@ -531,5 +503,365 @@
     ]
    ]
   }
- ]
+ ],
+ "gap_result": {
+  "literature_added": {
+   "NPL": 0,
+   "WLD": 1
+  },
+  "indicators_added": [
+   {
+    "code": "WHOSIS_000001",
+    "name": "Life expectancy at birth (years)"
+   },
+   {
+    "code": "WHOSIS_000002",
+    "name": "Healthy life expectancy (HALE) at birth (years)"
+   },
+   {
+    "code": "WHOSIS_000015",
+    "name": "Life expectancy at age 60 (years)"
+   },
+   {
+    "code": "MDG_0000000001",
+    "name": "Infant mortality rate (probability of dying between birth and age 1 per 1000 live births)"
+   },
+   {
+    "code": "MDG_0000000007",
+    "name": "Under-five mortality rate (probability of dying by age 5 per 1000 live births)"
+   },
+   {
+    "code": "MDG_0000000026",
+    "name": "Maternal mortality ratio (per 100 000 live births)"
+   },
+   {
+    "code": "MDG_0000000020",
+    "name": "Incidence of tuberculosis (per 100 000 population per year)"
+   },
+   {
+    "code": "MDG_0000000025",
+    "name": "Births attended by skilled health personnel (%)"
+   },
+   {
+    "code": "WHS4_100",
+    "name": "Diphtheria tetanus toxoid and pertussis third-dose  (DTP3) immunization coverage among 1-year-olds (%) (WUENIC)"
+   },
+   {
+    "code": "WHS4_117",
+    "name": "Hepatitis B (HepB3) immunization coverage among 1-year-olds (%) (WUENIC)"
+   },
+   {
+    "code": "WHS4_543",
+    "name": "BCG immunization coverage among 1-year-olds (%) (WUENIC)"
+   },
+   {
+    "code": "WHS4_544",
+    "name": "Polio vaccine: inactivated second or third-dose polio vaccine (IPVc) immunization coverage by the locally recommended age (%) (WUENIC)"
+   },
+   {
+    "code": "WHS8_110",
+    "name": "Measles-containing-vaccine first-dose (MCV1) immunization coverage among 1-year-olds (%) (WUENIC)"
+   },
+   {
+    "code": "MCV2",
+    "name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)"
+   },
+   {
+    "code": "PCV3",
+    "name": "Pneumococcal conjugate second or third-dose vaccines (PCVc) immunization coverage by the locally recommended age (%) (WUENIC)"
+   },
+   {
+    "code": "ROTAC",
+    "name": "Rotavirus vaccines completed dose (RotaC) immunization coverage among 1-year-olds (%)"
+   },
+   {
+    "code": "NCDMORT3070",
+    "name": "Probability (%) of dying between age 30 and exact age 70 from any of cardiovascular disease, cancer, diabetes, or chronic respiratory disease"
+   },
+   {
+    "code": "NCD_BMI_30A",
+    "name": "Obesity among adults, BMI ≥ 30 kg/m2 (age-standardized estimate) (%)"
+   },
+   {
+    "code": "NCD_BMI_25A",
+    "name": "Overweight among adults, BMI ≥ 25 kg/m2 (age-standardized estimate) (%)"
+   },
+   {
+    "code": "NCD_BMI_18A",
+    "name": "Underweight among adults, BMI < 18.5 kg/m2 (age-standardized estimate) (%)"
+   },
+   {
+    "code": "NCD_HYP_PREVALENCE_A",
+    "name": "Hypertension among adults aged 30-79 years, prevalence, age-standardized"
+   },
+   {
+    "code": "NCD_HYP_TREATMENT_A",
+    "name": "Hypertension treatment coverage among adults aged 30-79 with hypertension, age-standardized (%)"
+   },
+   {
+    "code": "NCD_HYP_CONTROL_A",
+    "name": "Hypertension effective treatment coverage (controlled hypertension )among adults aged 30-79, age-standardized (%)"
+   },
+   {
+    "code": "NCD_GLUC_04",
+    "name": "Raised fasting blood glucose (>=7.0 mmol/L) (age-standardized estimate)"
+   },
+   {
+    "code": "NCD_DIABETES_PREVALENCE_AGESTD",
+    "name": "Prevalence of diabetes, age-standardized"
+   },
+   {
+    "code": "NCD_PAC",
+    "name": "Prevalence of insufficient physical activity among adults aged 18+ years (crude estimate) (%)"
+   },
+   {
+    "code": "NCD_PAA",
+    "name": "Prevalence of insufficient physical activity among adults aged 18+ years (age-standardized estimate) (%)"
+   },
+   {
+    "code": "SA_0000001688",
+    "name": "Alcohol, total per capita (15+) consumption (in litres of pure alcohol) (SDG Indicator 3.5.2), three-year average"
+   },
+   {
+    "code": "M_Est_smk_curr_std",
+    "name": "Estimate of current tobacco smoking prevalence (%) (age-standardized)"
+   },
+   {
+    "code": "M_Est_tob_curr_std",
+    "name": "Estimate of current tobacco use prevalence (%) (age-standardized)"
+   },
+   {
+    "code": "SDGSUICIDE",
+    "name": "Crude suicide rates (per 100 000 population)"
+   },
+   {
+    "code": "MH_12",
+    "name": "Age-standardized suicide rates (per 100 000 population)"
+   },
+   {
+    "code": "RS_198",
+    "name": "Estimated road traffic death rate (per 100 000 population)"
+   },
+   {
+    "code": "RS_196",
+    "name": "Estimated number of road traffic deaths"
+   },
+   {
+    "code": "SDGPM25",
+    "name": "Concentrations of fine particulate matter (PM2.5)"
+   },
+   {
+    "code": "SDGAIRBODA",
+    "name": "Ambient and household air pollution attributable death rate (per 100 000 population, age-standardized)"
+   },
+   {
+    "code": "AIR_41",
+    "name": "Ambient air pollution attributable deaths"
+   },
+   {
+    "code": "AIR_42",
+    "name": "Ambient air pollution attributable death rate (per 100 000 population, age-standardized)"
+   },
+   {
+    "code": "SDGWSHBOD",
+    "name": "Mortality rate attributed to exposure to unsafe WASH services (per 100 000 population) (SDG 3.9.2)"
+   },
+   {
+    "code": "WSH_SANITATION_SAFELY_MANAGED",
+    "name": "Population using safely managed sanitation services (%)"
+   },
+   {
+    "code": "WSH_WATER_SAFELY_MANAGED",
+    "name": "Population using safely managed drinking-water services (%)"
+   },
+   {
+    "code": "WSH_SANITATION_BASIC",
+    "name": "Population using at least basic sanitation services (%)"
+   },
+   {
+    "code": "WSH_WATER_BASIC",
+    "name": "Population using at least basic drinking-water services (%)"
+   },
+   {
+    "code": "WSH_HYGIENE_BASIC",
+    "name": "Population with basic handwashing facilities at home (%)"
+   },
+   {
+    "code": "SDGPOISON",
+    "name": "Mortality rate attributed to unintentional poisoning (per 100 000 population)"
+   },
+   {
+    "code": "UHC_INDEX_REPORTED",
+    "name": "UHC Service Coverage Index (SDG 3.8.1)"
+   },
+   {
+    "code": "FINPROTECTION_CATA_TOT_10_POP",
+    "name": "Population with household spending on health greater than 10% of total household budget (SDG 3.8.2, reported data) (%)"
+   },
+   {
+    "code": "HWF_0001",
+    "name": "Medical doctors (per 10,000)"
+   },
+   {
+    "code": "HWF_0006",
+    "name": "Nursing and midwifery personnel (per 10,000)"
+   },
+   {
+    "code": "HWF_0010",
+    "name": "Dentists (per 10,000)"
+   },
+   {
+    "code": "HWF_0014",
+    "name": "Pharmacists  (per 10,000)"
+   },
+   {
+    "code": "GHED_CHEGDP_SHA2011",
+    "name": "Current health expenditure (CHE) as percentage of gross domestic product (GDP) (%)"
+   },
+   {
+    "code": "GHED_OOPSCHE_SHA2011",
+    "name": "Out-of-pocket expenditure as percentage of current health expenditure (CHE) (%)"
+   },
+   {
+    "code": "GHED_GGHE-DGGE_SHA2011",
+    "name": "Domestic general government health expenditure (GGHE-D) as percentage of general government expenditure (GGE) (%)"
+   },
+   {
+    "code": "GHED_CHE_pc_US_SHA2011",
+    "name": "Current health expenditure (CHE) per capita in US$"
+   },
+   {
+    "code": "MALARIA_EST_INCIDENCE",
+    "name": "Estimated malaria incidence (per 1000 population at risk)"
+   },
+   {
+    "code": "MALARIA_EST_DEATHS",
+    "name": "Estimated number of malaria deaths"
+   },
+   {
+    "code": "HIV_0000000001",
+    "name": "Estimated number of people (all ages) living with HIV"
+   },
+   {
+    "code": "HIV_0000000026",
+    "name": "Number of new HIV infections"
+   },
+   {
+    "code": "TB_c_newinc",
+    "name": "Tuberculosis - new and relapse cases"
+   },
+   {
+    "code": "TB_1",
+    "name": "Tuberculosis treatment coverage (%)"
+   },
+   {
+    "code": "NUTRITION_ANAEMIA_REPRODUCTIVEAGE_PREV",
+    "name": "Prevalence of anaemia in women of reproductive age (aged 15-49) (%)"
+   },
+   {
+    "code": "NUTRITION_ANAEMIA_CHILDREN_PREV",
+    "name": "Prevalence of anaemia in children aged 6-59 months (%)"
+   },
+   {
+    "code": "NUTSTUNTINGPREV",
+    "name": "Stunting prevalence among children under 5 years of age (% height-for-age <-2 SD), model-based estimates"
+   },
+   {
+    "code": "NUTOVERWEIGHTPREV",
+    "name": "Overweight prevalence among children under 5 years of age (% weight-for-height >+2 SD), model-based estimates"
+   },
+   {
+    "code": "NUTRITION_WH_2",
+    "name": "Wasting prevalence among children under 5 years of age (% weight-for-height <-2 SD), survey-based estimates"
+   },
+   {
+    "code": "NUTRITION_564",
+    "name": "Children aged <5 years wasted for age (%)"
+   },
+   {
+    "code": "LBW_PREVALENCE",
+    "name": "Low birth weight prevalence (%)"
+   },
+   {
+    "code": "SRHINSTITUTIONALBIRTH",
+    "name": "Proportion of births delivered in a health facility (Facility births) (%)"
+   },
+   {
+    "code": "SDGFPALL",
+    "name": "Women of reproductive age (aged 15-49 years) who have their need for family planning satisfied with modern methods (%)"
+   },
+   {
+    "code": "SDGIPV12M",
+    "name": "Proportion of ever-partnered women and girls aged 15 years or older subjected to physical and/or sexual violence by a current or former intimate partner in the previous 12 months"
+   },
+   {
+    "code": "SDGIPVLT",
+    "name": "Proportion of ever-partnered women and girls aged 15–49 years subjected to physical and/or sexual violence by a current or former intimate partner in their lifetime"
+   },
+   {
+    "code": "SDGODA01",
+    "name": "Total net official development assistance to medical research and basic health sectors per capita (US$), by recipient country"
+   },
+   {
+    "code": "SDGHEPHBSAGPRV",
+    "name": "Hepatitis B surface antigen (HBsAg) prevalence (%)"
+   },
+   {
+    "code": "SDGNTDTREATMENT",
+    "name": "Reported number of people requiring interventions against NTDs"
+   },
+   {
+    "code": "SDGIHR2021",
+    "name": "International Health Regulations core capacity scores, SPAR version, 2nd edition"
+   },
+   {
+    "code": "CM_01",
+    "name": "Number of under-five deaths"
+   },
+   {
+    "code": "CM_02",
+    "name": "Number of infant deaths"
+   },
+   {
+    "code": "CM_03",
+    "name": "Number of neonatal deaths"
+   },
+   {
+    "code": "WHS3_62",
+    "name": "Measles - number of reported cases"
+   },
+   {
+    "code": "WHS3_41",
+    "name": "Diphtheria - number of reported cases"
+   },
+   {
+    "code": "WHS3_57",
+    "name": "Rubella - number of reported cases"
+   },
+   {
+    "code": "WHS3_49",
+    "name": "Poliomyelitis - number of reported cases"
+   },
+   {
+    "code": "CHOLERA_0000000001",
+    "name": "Number of reported cases of cholera"
+   },
+   {
+    "code": "CHOLERA_0000000002",
+    "name": "Number of reported deaths from cholera"
+   },
+   {
+    "code": "WHS2_138",
+    "name": "Deaths due to HIV/AIDS (per 100 000 population)"
+   }
+  ],
+  "needs_people": [
+   "Run a household survey in sampled Terai wards asking about snakebites in the past 12 months, including where each person was treated, time to treatment, antivenom received, and deaths at home or before reaching a facility.",
+   "Audit antivenom stock and stock-out records at primary health care centres and designated snakebite treatment centres in Terai districts, using stock ledgers and interviews with store keepers.",
+   "Obtain Ministry of Health and district HMIS snakebite case, death and antivenom-use records from district health offices and compare them with hospital registers.",
+   "Map travel time and cost from sampled communities to the nearest antivenom-capable facility, by asking households and recording transport fares and time taken.",
+   "Collect out-of-pocket costs from patients and families who were treated for snakebite, through exit interviews at facilities and recall interviews in the community."
+  ],
+  "found_something": true
+ }
 }
