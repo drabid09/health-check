@@ -87,15 +87,123 @@
       "licence": "World Bank Open Data, CC BY 4.0 (https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets)",
       "requested_but_unavailable": [
         {
+          "code": "SP.POP.0014.TO.ZS",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SP.P); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SP.DYN.LE00.IN",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SP.D); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SP.DYN.LE00.MA.IN",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SP.D); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SP.DYN.TFRT.IN",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SP.D); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SM.POP.NETM",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SM.P); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "BX.TRF.PWKR.DT.GD.ZS",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/BX.T); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SH.STA.BRTW.ZS",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SH.S); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SH.TBS.INCD",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SH.T); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SH.STA.DIAB.ZS",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SH.S); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SH.PRV.SMOK",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SH.P); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SH.STA.WASH.P5",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SH.S); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SH.XPD.CHEX.PC.CD",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SH.X); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SH.XPD.GHED.GD.ZS",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SH.X); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SH.XPD.EHEX.CH.ZS",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SH.X); kept the copy retrieved 2026-12-12"
+        },
+        {
           "code": "SH.UHC.SRVS.CV.XD",
           "reason": "no data returned"
         },
         {
           "code": "SH.UHC.OOPC.10.ZS",
           "reason": "no data returned"
+        },
+        {
+          "code": "SH.MED.PHYS.ZS",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SH.M); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SH.MED.CMHW.P3",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SH.M); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SH.H2O.BASW.ZS",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SH.H); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SH.STA.BASS.ZS",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SH.S); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SH.STA.SMSS.ZS",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SH.S); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "EG.CFT.ACCS.ZS",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/EG.C); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SE.SEC.ENRR",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SE.S); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SI.POV.NAHC",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SI.P); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SI.POV.GINI",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SI.P); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "NY.GDP.PCAP.CD",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/NY.G); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "NY.GDP.PCAP.PP.KD",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/NY.G); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SL.TLF.CACT.FE.ZS",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SL.T); kept the copy retrieved 2026-12-12"
+        },
+        {
+          "code": "SG.GEN.PARL.ZS",
+          "reason": "not refreshed this run (failed after 5 attempts: https://api.worldbank.org/v2/country/BGD/indicator/SG.G); kept the copy retrieved 2026-12-12"
         }
       ],
-      "retrieved": "2026-12-12",
+      "retrieved": "2026-12-14",
       "series": 85,
       "years": [
         1990,
