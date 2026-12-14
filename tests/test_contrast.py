@@ -38,6 +38,9 @@ PAIRS = [
     ("panel", "warn", 4.5), ("panel", "accent", 4.5),   # notice icon glyphs
     ("field-line", "panel", 3),             # input borders
     ("series-1", "panel-2", 3),             # chart line
+    ("lo-ink", "lo1", 7), ("lo-ink", "lo2", 7), ("lo-ink", "lo3", 4.5),     # gap cells: international lower
+    ("hi-ink", "hi1", 7), ("hi-ink", "hi2", 7), ("hi-ink", "hi3", 4.5),     # gap cells: international higher
+    ("ink", "g0", 7),
 ]
 
 

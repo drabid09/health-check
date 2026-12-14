@@ -1,0 +1,54 @@
+{
+ "country": "BGD",
+ "introductions": [
+  {
+   "antigen": "HEPB",
+   "name": "Hepatitis B vaccine",
+   "year": 2005
+  },
+  {
+   "antigen": "HIB",
+   "name": "Hib (Haemophilus influenzae type B) vaccine",
+   "year": 2009
+  },
+  {
+   "antigen": "MCV2",
+   "name": "Measles-containing vaccine 2nd dose",
+   "year": 2012
+  },
+  {
+   "antigen": "RUBELLA",
+   "name": "Rubella vaccine",
+   "year": 2012
+  },
+  {
+   "antigen": "IPV",
+   "name": "IPV (Inactivated polio vaccine)",
+   "year": 2015
+  },
+  {
+   "antigen": "PNEUMO_CONJ",
+   "name": "PCV (Pneumococcal conjugate vaccine)",
+   "year": 2015
+  },
+  {
+   "antigen": "COVID19",
+   "name": "COVID-19 vaccine",
+   "year": 2024
+  },
+  {
+   "antigen": "HPV",
+   "name": "HPV (Human papillomavirus) vaccine",
+   "year": 2024
+  },
+  {
+   "antigen": "INFLUENZA",
+   "name": "Seasonal Influenza vaccine",
+   "year": 2025
+  }
+ ],
+ "licence": "WHO Immunization Data portal, CC BY-NC-SA 3.0 IGO unless a dataset states otherwise (https://www.who.int/about/policies/publishing/copyright)",
+ "retrieved": "2026-12-14",
+ "source": "WHO Immunization Data portal: year of introduction into the national schedule",
+ "url": "https://immunizationdata.who.int/"
+}

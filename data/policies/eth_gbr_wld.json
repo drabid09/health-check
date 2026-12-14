@@ -1,0 +1,815 @@
+[
+ {
+  "id": "eth-health-policy-1993",
+  "country": "ETH",
+  "title": "Health Policy of the Transitional Government of Ethiopia",
+  "kind": "policy",
+  "level": "national",
+  "year_adopted": 1993,
+  "year_started": null,
+  "summary": "Set the direction for the post-1991 health system: decentralised services, priority to prevention and health promotion, more equitable access, and room for private and NGO providers.",
+  "indicators": [],
+  "source_url": "https://faolex.fao.org/en/documents/LEX-FAOC174474/health-policy-1993-eth-1993",
+  "source_title": "Health policy 1993. | FAO Legal Database (FAOLEX)",
+  "evidence": "The FAOLEX record dates the policy 1 September 1993 and names the Transitional Government of Ethiopia as the issuing body.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "eth-hsdp-1997",
+  "country": "ETH",
+  "title": "Health Sector Development Programme (HSDP)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 1997,
+  "year_started": null,
+  "summary": "A 20-year rolling sector programme, run in successive phases, that turned the 1993 health policy into long-term goals and phased investment in the health system.",
+  "indicators": [
+   "uhc_index"
+  ],
+  "source_url": "https://www.moh.gov.et/node/129",
+  "source_title": "Pillars | MOH",
+  "evidence": "The Ministry of Health page says the government developed the 20-year rolling HSDP in 1997/98 (1990 Ethiopian fiscal year); a World Bank UNICO study dates the launch of HSDP I to 1996/97, so the government year is used.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "eth-hep-2003",
+  "country": "ETH",
+  "title": "Health Extension Programme (HEP)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2003,
+  "year_started": null,
+  "summary": "Moved basic preventive and promotive care to community level through salaried health extension workers based at village health posts, covering hygiene and sanitation, family health, and disease prevention.",
+  "indicators": [
+   "open_defecation",
+   "basic_sanitation",
+   "antenatal_care",
+   "dtp3",
+   "measles1",
+   "modern_contraception",
+   "under5_mortality",
+   "malaria_incidence"
+  ],
+  "source_url": "https://www.moh.gov.et/initiatives-4-col/disease-prevention-and-control",
+  "source_title": "Disease Prevention and Control | MOH",
+  "evidence": "The Ministry of Health page states that the HEP was introduced in 2003 during the Health Sector Development Programme; a World Bank UNICO study agrees on 2003 and adds that it became operational in 2004.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "eth-abortion-2005",
+  "country": "ETH",
+  "title": "Revised Penal (Criminal) Code: reform of the law on abortion",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2004,
+  "year_started": 2005,
+  "summary": "Kept abortion in the criminal code but added a broad list of legal grounds, moving from a near-total ban to permitted abortion in a wide range of circumstances.",
+  "indicators": [
+   "maternal_mortality"
+  ],
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9195348/",
+  "source_title": "Agenda setting and socially contentious policies: Ethiopia's 2005 reform of its law on abortion (Reproductive Health, 2022; PMC9195348)",
+  "evidence": "The article says the final Penal Code was approved in May 2004 and issued in June 2005, and dates the abortion law reform to 2005.",
+  "source_type": "peer_reviewed",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": "Europe PMC copy of the article"
+  }
+ },
+ {
+  "id": "eth-nnp-2008",
+  "country": "ETH",
+  "title": "National Nutrition Programme (NNP)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2008,
+  "year_started": null,
+  "summary": "Ethiopia's first national nutrition programme, bringing nutrition interventions aimed at the immediate causes of poor child growth under one government-led programme.",
+  "indicators": [
+   "stunting",
+   "wasting"
+  ],
+  "source_url": "https://documents1.worldbank.org/curated/en/276231563896790836/txt/Ethiopia-Nutrition-Project.txt",
+  "source_title": "Ethiopia - Nutrition Project (World Bank, Report No. 136172, 26 June 2019)",
+  "evidence": "The World Bank report states that the government launched the first National Nutrition Program in 2008.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "eth-cbhi-2011",
+  "country": "ETH",
+  "title": "Community-Based Health Insurance (CBHI) scheme",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2011,
+  "year_started": null,
+  "summary": "Introduced voluntary, household-premium health insurance for rural and informal-sector households, piloted in 13 districts and then scaled up to several hundred districts.",
+  "indicators": [
+   "out_of_pocket_share",
+   "uhc_index"
+  ],
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8994817/",
+  "source_title": "Scaling up community-based health insurance in Ethiopia: a qualitative study of the benefits and challenges (BMC Health Services Research, 2022; PMC8994817)",
+  "evidence": "The article says Ethiopia launched the CBHI scheme in 2011, piloting it in 13 woredas between 2011 and 2013 before scaling up to over 350 woredas in 2017.",
+  "source_type": "peer_reviewed",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": "Europe PMC copy of the article"
+  }
+ },
+ {
+  "id": "eth-wda-2011",
+  "country": "ETH",
+  "title": "Women's Development Army (Health Development Army)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2011,
+  "year_started": null,
+  "summary": "Organised networks of unpaid women volunteers who work alongside health extension workers to promote healthy practices and care-seeking, especially for mothers and children.",
+  "indicators": [
+   "facility_births",
+   "skilled_births",
+   "antenatal_care"
+  ],
+  "source_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0257602",
+  "source_title": "Exploring women's development group leaders' support to maternal, neonatal and child health care: A qualitative study in Tigray region, Ethiopia (PLOS ONE, 2021)",
+  "evidence": "The abstract says Ethiopia introduced these community volunteers in 2011, and the article lists Women's Development Army and Health Development Army among the names used for them.",
+  "source_type": "peer_reviewed",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "eth-onewash-2013",
+  "country": "ETH",
+  "title": "One WASH National Programme (OWNP)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2013,
+  "year_started": null,
+  "summary": "Brought water supply, sanitation and hygiene work across ministries and donors into one multi-phase national programme aimed at universal access in rural and urban areas.",
+  "indicators": [
+   "basic_water",
+   "basic_sanitation",
+   "open_defecation"
+  ],
+  "source_url": "https://www.worldbank.org/en/results/2025/10/23/strengthening-sustainable-wash-access-and-resilience-in-ethiopia",
+  "source_title": "Strengthening Sustainable WASH Access and Resilience in Ethiopia",
+  "evidence": "The World Bank page states that the Government of Ethiopia launched the One WASH National Program in 2013; UNICEF Ethiopia's OWNP page gives Phase I as October 2013 to July 2017.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "eth-hstp-2015",
+  "country": "ETH",
+  "title": "Health Sector Transformation Plan (HSTP)",
+  "kind": "strategy",
+  "level": "national",
+  "year_adopted": 2015,
+  "year_started": null,
+  "summary": "Five-year national health plan that followed the HSDP, shifting the emphasis from expanding coverage to quality and equity, with targets to halve child and maternal deaths and to advance malaria, TB and HIV control.",
+  "indicators": [
+   "under5_mortality",
+   "maternal_mortality",
+   "malaria_incidence",
+   "tb_treatment_coverage"
+  ],
+  "source_url": "https://www.afro.who.int/news/ethiopia-launches-its-health-sector-transformation-plan",
+  "source_title": "Ethiopia Launches Its Health Sector Transformation Plan",
+  "evidence": "The WHO Regional Office for Africa release reports the plan's launch on 28 October 2015 at the health sector's 17th Annual Review Meeting in Adama.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "eth-seqota-2016",
+  "country": "ETH",
+  "title": "Seqota Declaration",
+  "kind": "strategy",
+  "level": "national",
+  "year_adopted": 2015,
+  "year_started": 2016,
+  "summary": "A 15-year government commitment to end stunting in children under two by 2030, delivered in three phases that began with an innovation phase in Amhara and Tigray.",
+  "indicators": [
+   "stunting"
+  ],
+  "source_url": "https://www.moh.gov.et/initiatives-4-col/Seqota_Declaration",
+  "source_title": "Seqota Declaration | MOH",
+  "evidence": "The Ministry of Health page says the commitment was made in 2015 and that the roadmap runs 2016 to 2030, starting with the 2016-2020 innovation phase in Amhara and Tigray.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "eth-tobacco-2019",
+  "country": "ETH",
+  "title": "Food and Medicine Administration Proclamation No. 1112/2019 (tobacco control provisions)",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2019,
+  "year_started": null,
+  "summary": "Put comprehensive tobacco control into federal law, including smoke-free public places and workplaces and a ban on tobacco sales to or by anyone under 21.",
+  "indicators": [
+   "tobacco_use"
+  ],
+  "source_url": "https://www.afro.who.int/news/who-recognizes-ethiopias-house-peoples-representatives-effort-against-tobacco-tobacco-use",
+  "source_title": "WHO Recognizes Ethiopia's House of People's Representatives for effort against tobacco, tobacco Use",
+  "evidence": "The WHO release of 19 June 2019 reports the House being recognised on 18 June 2019 for adopting Proclamation No. 1112/2019; a peer-reviewed legal history (PMC10970567) gives the gazette date as 28 February 2019.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "gbr-surestart-1998",
+  "country": "GBR",
+  "title": "Sure Start",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 1998,
+  "year_started": null,
+  "summary": "Created joined-up early childhood services in England, combining health, maternity, parenting and family support for young children, later delivered through Sure Start Children's Centres.",
+  "indicators": [],
+  "source_url": "https://www.gov.uk/government/publications/giving-every-child-the-best-start-in-life/giving-every-child-the-best-start-in-life",
+  "source_title": "Giving every child the best start in life - GOV.UK",
+  "evidence": "The GOV.UK policy paper states that the Sure Start programme launched in 1998.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "gbr-nhsplan-2000",
+  "country": "GBR",
+  "title": "The NHS Plan: a plan for investment, a plan for reform",
+  "kind": "strategy",
+  "level": "national",
+  "year_adopted": 2000,
+  "year_started": null,
+  "summary": "Government plan for the NHS in England that paired a large rise in funding with reforms to expand capacity and staffing and improve access to services.",
+  "indicators": [
+   "government_health_spending",
+   "physicians",
+   "nurses"
+  ],
+  "source_url": "https://www.legislation.gov.uk/ukpga/2001/15/notes/division/2?view=plain",
+  "source_title": "Health and Social Care Act 2001 - Explanatory Notes",
+  "evidence": "The official explanatory notes say the NHS Plan was published in July 2000 as Command Paper Cm 4818.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "gbr-smokefree-sco-2006",
+  "country": "GBR",
+  "title": "Smoking, Health and Social Care (Scotland) Act 2005 (smoke-free provisions)",
+  "kind": "law",
+  "level": "state",
+  "year_adopted": 2005,
+  "year_started": 2006,
+  "summary": "Made it an offence to smoke in enclosed public places in Scotland, the first UK nation to bring in a smoking ban.",
+  "indicators": [
+   "tobacco_use"
+  ],
+  "source_url": "https://www.legislation.gov.uk/ssi/2006/90/regulation/1/made",
+  "source_title": "The Prohibition of Smoking in Certain Premises (Scotland) Regulations 2006",
+  "evidence": "Regulation 1 brings the regulations into force at 06:00 on 26 March 2006; the Act's own page on legislation.gov.uk shows Royal Assent on 5 August 2005.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "gbr-smokefree-wal-2007",
+  "country": "GBR",
+  "title": "Smoke-free Premises etc. (Wales) Regulations 2007",
+  "kind": "law",
+  "level": "state",
+  "year_adopted": 2007,
+  "year_started": null,
+  "summary": "Brought smoke-free rules for enclosed public places and workplaces into effect in Wales.",
+  "indicators": [
+   "tobacco_use"
+  ],
+  "source_url": "https://www.legislation.gov.uk/wsi/2007/787/regulation/1/made",
+  "source_title": "The Smoke-free Premises etc. (Wales) Regulations 2007",
+  "evidence": "Regulation 1 states the regulations come into force at 6am on 2 April 2007 and apply in relation to Wales.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "gbr-smokefree-nir-2007",
+  "country": "GBR",
+  "title": "Smoking (Northern Ireland) Order 2006",
+  "kind": "law",
+  "level": "state",
+  "year_adopted": 2006,
+  "year_started": 2007,
+  "summary": "Brought the smoking ban for enclosed public places and workplaces into operation in Northern Ireland.",
+  "indicators": [
+   "tobacco_use"
+  ],
+  "source_url": "https://www.legislation.gov.uk/nisr/2007/118/article/2/made",
+  "source_title": "The Smoking (2006 Order) (Commencement) Order (Northern Ireland) 2007",
+  "evidence": "Article 2 of the commencement order appoints 30 April 2007 as the day the remaining provisions of the 2006 Order come into operation.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "gbr-smokefree-eng-2007",
+  "country": "GBR",
+  "title": "Health Act 2006 (smoke-free premises, places and vehicles in England)",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2006,
+  "year_started": 2007,
+  "summary": "Prohibited smoking in enclosed public places and workplaces in England, completing smoke-free coverage across the four UK nations.",
+  "indicators": [
+   "tobacco_use"
+  ],
+  "source_url": "https://www.legislation.gov.uk/uksi/2006/3368/regulation/1/made",
+  "source_title": "The Smoke-free (Premises and Enforcement) Regulations 2006",
+  "evidence": "Regulation 1 brings the regulations into force on 1 July 2007 for England only; the Health Act 2006 page on legislation.gov.uk shows Royal Assent on 19 July 2006.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "gbr-hpv-2008",
+  "country": "GBR",
+  "title": "HPV vaccination programme",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2008,
+  "year_started": null,
+  "summary": "Added routine HPV vaccination for girls aged 12 to 13 to the school immunisation schedule to prevent cervical cancer; boys were included from September 2019.",
+  "indicators": [],
+  "source_url": "https://www.gov.uk/government/publications/hpv-universal-vaccination-guidance-for-health-professionals/hpv-vaccination-guidance-for-healthcare-practitioners",
+  "source_title": "HPV vaccination guidance for healthcare practitioners - GOV.UK",
+  "evidence": "The GOV.UK guidance states the programme was first introduced in September 2008 for girls in school year 8.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "gbr-climate-2008",
+  "country": "GBR",
+  "title": "Climate Change Act 2008",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2008,
+  "year_started": null,
+  "summary": "Set a legally binding 2050 target for cutting greenhouse gas emissions, a system of carbon budgets, and an independent Committee on Climate Change.",
+  "indicators": [],
+  "source_url": "https://www.legislation.gov.uk/ukpga/2008/27/introduction",
+  "source_title": "Climate Change Act 2008",
+  "evidence": "The Act's introduction on legislation.gov.uk shows the date of Royal Assent as 26 November 2008.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "gbr-hsca-2012",
+  "country": "GBR",
+  "title": "Health and Social Care Act 2012",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2012,
+  "year_started": null,
+  "summary": "Restructured the NHS in England by creating a national commissioning board and clinical commissioning groups and by changing how public health and care regulation are organised.",
+  "indicators": [],
+  "source_url": "https://www.legislation.gov.uk/ukpga/2012/7/introduction",
+  "source_title": "Health and Social Care Act 2012",
+  "evidence": "The Act's introduction on legislation.gov.uk shows the date of Royal Assent as 27 March 2012.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "gbr-drinkdrive-sco-2014",
+  "country": "GBR",
+  "title": "Lower drink-drive limit (Scotland)",
+  "kind": "law",
+  "level": "state",
+  "year_adopted": 2014,
+  "year_started": null,
+  "summary": "Cut the legal blood alcohol limit for drivers in Scotland from 80mg to 50mg per 100ml of blood, lower than the limit in the rest of the UK.",
+  "indicators": [
+   "road_deaths"
+  ],
+  "source_url": "https://www.gov.scot/publications/drink-drive-limit-policy/",
+  "source_title": "Drink-drive limit: policy - gov.scot",
+  "evidence": "The Scottish Government page states that the lower limit came into effect on 5 December 2014.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "gbr-plainpack-2016",
+  "country": "GBR",
+  "title": "Standardised Packaging of Tobacco Products Regulations 2015",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2015,
+  "year_started": 2016,
+  "summary": "Required tobacco products across the UK to be sold in standardised packaging, removing branded pack designs.",
+  "indicators": [
+   "tobacco_use"
+  ],
+  "source_url": "https://www.legislation.gov.uk/uksi/2015/829/regulation/1/made",
+  "source_title": "The Standardised Packaging of Tobacco Products Regulations 2015",
+  "evidence": "Regulation 1 of this 2015 statutory instrument states that the regulations come into force on 20 May 2016.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "gbr-sdil-2018",
+  "country": "GBR",
+  "title": "Soft Drinks Industry Levy (Finance Act 2017, Part 2)",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2017,
+  "year_started": 2018,
+  "summary": "Introduced a UK-wide tax on packaged soft drinks with added sugar, charged to producers and importers, to push reformulation and cut sugar intake.",
+  "indicators": [],
+  "source_url": "https://www.legislation.gov.uk/ukpga/2017/10/part/2",
+  "source_title": "Finance Act 2017, Part 2: Soft drinks industry levy",
+  "evidence": "Part 2 of the Finance Act 2017 creates the levy, and section 31 applies the charge to chargeable events on or after 6 April 2018; a GOV.UK news story also confirms it took effect on 6 April 2018.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "gbr-mup-sco-2018",
+  "country": "GBR",
+  "title": "Alcohol (Minimum Pricing) (Scotland) Act 2012",
+  "kind": "law",
+  "level": "state",
+  "year_adopted": 2012,
+  "year_started": 2018,
+  "summary": "Set a minimum price per unit of alcohol sold from licensed premises in Scotland, so that drinks cannot be sold below a floor price tied to their alcohol content.",
+  "indicators": [
+   "alcohol_per_capita"
+  ],
+  "source_url": "https://www.legislation.gov.uk/ssi/2018/88/made",
+  "source_title": "The Alcohol (Minimum Pricing) (Scotland) Act 2012 (Commencement No. 2) Order 2018",
+  "evidence": "The commencement order brings the Act into force on 1 May 2018; the Act's own page on legislation.gov.uk shows it was passed on 24 May 2012 with Royal Assent on 29 June 2012.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "wld-gavi-2000",
+  "country": "WLD",
+  "title": "Gavi, the Vaccine Alliance",
+  "kind": "programme",
+  "level": "international",
+  "year_adopted": 2000,
+  "year_started": null,
+  "summary": "A global partnership that finances and supports the introduction of new and underused vaccines in lower-income countries' routine immunisation programmes.",
+  "indicators": [
+   "dtp3",
+   "hepb3",
+   "pcv3",
+   "rotavirus",
+   "measles1",
+   "measles2"
+  ],
+  "source_url": "https://www.gavi.org/our-alliance/about",
+  "source_title": "Mission & vision (Gavi, the Vaccine Alliance)",
+  "evidence": "Gavi's own page refers to its inception in 2000.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "wld-mdgs-2000",
+  "country": "WLD",
+  "title": "Millennium Development Goals (United Nations Millennium Declaration)",
+  "kind": "strategy",
+  "level": "international",
+  "year_adopted": 2000,
+  "year_started": null,
+  "summary": "Eight global goals with targets for 2015, measured against 1990 levels, including cutting child and maternal deaths, reversing HIV, malaria and TB, and widening access to water and sanitation.",
+  "indicators": [
+   "under5_mortality",
+   "infant_mortality",
+   "measles1",
+   "maternal_mortality",
+   "skilled_births",
+   "antenatal_care",
+   "modern_contraception",
+   "adolescent_fertility",
+   "hiv_prevalence",
+   "malaria_incidence",
+   "tb_incidence",
+   "basic_water",
+   "basic_sanitation"
+  ],
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/millennium-development-goals-(mdgs)",
+  "source_title": "Millennium Development Goals (MDGs)",
+  "evidence": "The WHO fact sheet says the goals derive from the Millennium Declaration signed in September 2000, with targets set for 2015.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "wld-globalfund-2002",
+  "country": "WLD",
+  "title": "The Global Fund to Fight AIDS, Tuberculosis and Malaria",
+  "kind": "programme",
+  "level": "international",
+  "year_adopted": 2002,
+  "year_started": null,
+  "summary": "An international financing partnership that pools donor money and channels it to country-led programmes against HIV, tuberculosis and malaria.",
+  "indicators": [
+   "hiv_prevalence",
+   "tb_incidence",
+   "tb_treatment_coverage",
+   "malaria_incidence"
+  ],
+  "source_url": "https://www.theglobalfund.org/en/about-the-global-fund/history-of-the-global-fund/",
+  "source_title": "History of the Global Fund",
+  "evidence": "The Global Fund's history page says it came into being in January 2002, after G8 endorsement at Genoa in July 2001.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "wld-fctc-2005",
+  "country": "WLD",
+  "title": "WHO Framework Convention on Tobacco Control (WHO FCTC)",
+  "kind": "treaty",
+  "level": "international",
+  "year_adopted": 2003,
+  "year_started": 2005,
+  "summary": "A global public health treaty that commits parties to measures that reduce tobacco demand and supply, such as smoke-free laws, advertising bans, pack warnings and tobacco taxes.",
+  "indicators": [
+   "tobacco_use"
+  ],
+  "source_url": "https://fctc.who.int/convention",
+  "source_title": "WHO Framework Convention on Tobacco Control",
+  "evidence": "The Convention Secretariat page says the World Health Assembly adopted the treaty on 21 May 2003 and that it entered into force on 27 February 2005.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "wld-ihr-2007",
+  "country": "WLD",
+  "title": "International Health Regulations (2005)",
+  "kind": "treaty",
+  "level": "international",
+  "year_adopted": 2005,
+  "year_started": 2007,
+  "summary": "A legally binding international instrument that requires countries to detect, assess, report and respond to public health events that could spread across borders.",
+  "indicators": [],
+  "source_url": "https://www.who.int/news/item/14-06-2007-international-health-regulations-enter-into-force",
+  "source_title": "International Health Regulations enter into force",
+  "evidence": "The WHO release of 14 June 2007 says the revised regulations, agreed by the World Health Assembly in 2005, enter into force on 15 June 2007.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "wld-sun-2010",
+  "country": "WLD",
+  "title": "Scaling Up Nutrition (SUN) Movement",
+  "kind": "programme",
+  "level": "international",
+  "year_adopted": 2010,
+  "year_started": null,
+  "summary": "A country-led movement, backed by networks of UN agencies, donors, civil society and business, to put nutrition into national policy and scale up action against malnutrition.",
+  "indicators": [
+   "stunting",
+   "wasting"
+  ],
+  "source_url": "https://sdgs.un.org/un-system-sdg-implementation/scaling-nutrition-movement-sun-34616",
+  "source_title": "Scaling Up Nutrition Movement (SUN)",
+  "evidence": "The UN Department of Economic and Social Affairs page states that the Movement was launched in 2010.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "wld-sdgs-2016",
+  "country": "WLD",
+  "title": "Transforming our world: the 2030 Agenda for Sustainable Development (Sustainable Development Goals)",
+  "kind": "strategy",
+  "level": "international",
+  "year_adopted": 2015,
+  "year_started": 2016,
+  "summary": "Replaced the MDGs with 17 goals for 2030 that apply to every country, including a health goal covering mortality, infectious disease, universal health coverage and risk factors, alongside goals on nutrition, water, sanitation and energy.",
+  "indicators": [
+   "maternal_mortality",
+   "skilled_births",
+   "under5_mortality",
+   "neonatal_mortality",
+   "hiv_prevalence",
+   "tb_incidence",
+   "malaria_incidence",
+   "road_deaths",
+   "modern_contraception",
+   "adolescent_fertility",
+   "uhc_index",
+   "tobacco_use",
+   "alcohol_per_capita",
+   "stunting",
+   "wasting",
+   "child_marriage",
+   "basic_water",
+   "basic_sanitation",
+   "open_defecation",
+   "electricity_access",
+   "clean_cooking_fuels"
+  ],
+  "source_url": "https://sdgs.un.org/2030agenda",
+  "source_title": "Transforming our world: the 2030 Agenda for Sustainable Development",
+  "evidence": "The UN page records adoption at the summit of 25-27 September 2015 and says the goals and targets come into effect on 1 January 2016.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "wld-astana-2018",
+  "country": "WLD",
+  "title": "Declaration of Astana on Primary Health Care",
+  "kind": "policy",
+  "level": "international",
+  "year_adopted": 2018,
+  "year_started": null,
+  "summary": "Renewed the global political commitment to primary health care as the foundation for universal health coverage.",
+  "indicators": [
+   "uhc_index"
+  ],
+  "source_url": "https://www.who.int/teams/primary-health-care/conference/declaration",
+  "source_title": "Declaration on Primary Health Care (Astana, 2018)",
+  "evidence": "The WHO page says the declaration was endorsed at the Global Conference on Primary Health Care in Astana, Kazakhstan, in October 2018.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ }
+]

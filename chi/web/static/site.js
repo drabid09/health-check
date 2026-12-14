@@ -37,7 +37,7 @@
     if (S.site && url.indexOf("data/") === 0) url += "?v=" + encodeURIComponent(S.site.built || "");
     return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); });
   }
-  var SOURCE = { worldbank: "World Bank", who_gho: "WHO", dhs: "DHS Program", lit: "Research" };
+  var SOURCE = { worldbank: "World Bank", who_gho: "WHO", dhs: "DHS Program", who_immunization: "WHO Immunization Data", lit: "Research" };
 
   // ---------- search over the published index
   var STOP = {}; ("a about after all also an and any are as at be been between both but by can could did do does for from had has have how i if in into is it its " +
@@ -114,14 +114,15 @@
     while (v < hi + step * 0.999) { t.push(parseFloat(v.toFixed(10))); v += step; }
     return t;
   }
-  function lineChart(host, series, title) {
+  function lineChart(host, series, title, opts) {
     host.textContent = "";
+    var marks = (opts && opts.marks) || [];
     series = series.filter(function (s) { return s.points.length; });
     if (!series.length) { host.appendChild(el("p", { class: "none", text: "No numeric values to plot." })); return; }
     var W = 720, H = 300, L = 54, R = series.length > 1 ? 18 : 60, T = 14, B = 30, w = W - L - R, h = H - T - B;
     var xs = [], ys = [];
     series.forEach(function (s) { s.points.forEach(function (p) { xs.push(p[0]); ys.push(p[1]); }); });
-    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys);
+    var x0 = Math.min.apply(null, xs.concat(marks.map(function (m) { return m.x; }))), x1 = Math.max.apply(null, xs.concat(marks.map(function (m) { return m.x; }))), ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys);
     var ticks = niceTicks(ymin >= 0 && ymin < 0.6 * ymax ? 0 : ymin, ymax, 4), y0 = ticks[0], y1 = ticks[ticks.length - 1];
     function X(v) { return L + (x1 > x0 ? w * (v - x0) / (x1 - x0) : w / 2); }
     function Y(v) { return T + h - h * (v - y0) / (y1 - y0); }
@@ -132,6 +133,10 @@
     });
     var span = Math.max(1, x1 - x0), step = [1, 2, 5, 10, 20].filter(function (s) { return span / s <= 8; })[0] || 20;
     for (var yr = Math.ceil(x0 / step) * step; yr <= x1; yr += step) { var xt = svg("text", { class: "tick", x: X(yr), y: T + h + 20, "text-anchor": "middle" }); xt.textContent = yr; root.appendChild(xt); }
+    marks.forEach(function (m) {
+      root.appendChild(svg("line", { class: "mark", x1: X(m.x), x2: X(m.x), y1: T, y2: T + h }));
+      var right = X(m.x) > L + w * 0.7, ml = svg("text", { class: "tick mark-label", x: X(m.x) + (right ? -6 : 6), y: T + 11, "text-anchor": right ? "end" : "start" }); ml.textContent = m.label; root.appendChild(ml);
+    });
     series.forEach(function (s, i) {
       var cls = "series c" + (i + 1);
       if (s.points.length > 1) root.appendChild(svg("polyline", { class: cls, points: s.points.map(function (p) { return X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); }).join(" ") }));
@@ -355,6 +360,7 @@
     chips.push(["Who is most affected?", function () { ask("Who is most affected?"); }]);
     chips.push(["What has been tried elsewhere?", function () { ask("What have other countries done about this?"); }]);
     chips.push(["See the data", function () { location.hash = "#/explore?q=" + encodeURIComponent(topic); }]);
+    chips.push(["Check it through the lenses", function () { location.hash = "#/lenses"; }]);
     host.appendChild(el("div", { class: "chips inline" }, chips.map(function (c) { return el("button", { type: "button", class: "chip", text: c[0], onclick: c[1] }); })));
   }
   function askClaude(q, turn) {
@@ -608,6 +614,224 @@
   }
   function paintConnection() { var b = $("connect"); b.textContent = S.token ? "Connected" : "Connect GitHub"; b.classList.toggle("on", !!S.token); }
 
+  // ---------- lenses: the same figure seen by owner, year, period and place; trends; policies; policy against data
+  var LZ = { data: null, country: null, tab: "differences", group: "all", indicator: null, level: "all" };
+  var LTABS = [["differences", "Data differences"], ["trends", "Trends"], ["policies", "Policies and laws"], ["responses", "Policy against data"]];
+  var GROUPS = { survey_vs_international: "National survey vs international estimate", government_vs_international: "Government's figure vs international estimate",
+    government_vs_survey: "Government's records vs national survey", international_vs_international: "One international body vs another" };
+  var KIND = { law: "Law", policy: "Policy", programme: "Programme", strategy: "Strategy", constitution: "Constitution", treaty: "Treaty" };
+  var LEVEL = { national: "National", state: "State or devolved nation", provincial: "Province", local: "Local", international: "International" };
+  var SRCTYPE = { government: "Government source", international_body: "International body", peer_reviewed: "Peer-reviewed paper" };
+  function pct(v, digits) { if (v === null || v === undefined) return "–"; var a = Math.abs(v); return (v > 0 ? "+" : v < 0 ? "−" : "") + a.toFixed(digits === undefined ? (a < 10 ? 1 : 0) : digits) + "%"; }
+  function gapClass(rel) { var a = Math.abs(rel); return "gap " + (a < 2.5 ? "g0" : (rel < 0 ? "lo" : "hi") + (a < 7.5 ? 1 : a < 12.5 ? 2 : 3)); }
+  function tableOf(head, rows, cls) {
+    return el("div", { class: "scroll" }, [el("table", { class: "grid " + (cls || "") }, [
+      el("thead", {}, [el("tr", {}, head.map(function (h) { return el("th", { class: h[1] || "", scope: "col", text: h[0] }); }))]),
+      el("tbody", {}, rows.map(function (r) { return el("tr", {}, r.map(function (c, i) { return c && c.nodeType ? c : el(i === 0 ? "th" : "td", i === 0 ? { scope: "row", text: String(c) } : { class: head[i][1] || "", text: c === null || c === undefined ? "–" : String(c) }); })); }))])]);
+  }
+  function gapCell(rel, title) { var a = { class: "num " + gapClass(rel), text: pct(rel) }; if (title) a.title = title; return el("td", a); }
+  function panel(title, lede, kids) { return el("section", { class: "panel" }, [el("h2", { text: title }), lede ? el("p", { class: "hint", text: lede }) : null].concat(kids)); }
+  function stat(value, label) { return el("div", { class: "stat" }, [el("strong", { text: value }), el("span", { text: label })]); }
+  function lensName(iso) { return iso === "WLD" ? "Global frameworks" : (LZ.data.countries[iso] || iso); }
+
+  function differencesTab(iso) {
+    var d = LZ.data.differences[iso], out = [];
+    if (!d || !d.comparisons.length) return [el("section", { class: "panel" }, [el("p", { class: "none", text: "Nothing is held for " + lensName(iso) + " that can be compared between owners." })])];
+    var groups = Object.keys(GROUPS).filter(function (g) { return d.comparisons.some(function (c) { return c.group === g; }); });
+    if (LZ.group !== "all" && groups.indexOf(LZ.group) < 0) LZ.group = "all";
+    var shown = d.comparisons.filter(function (c) { return LZ.group === "all" || c.group === LZ.group; });
+    var medians = shown.map(function (c) { return c.median_gap; }).sort(function (a, b) { return a - b; });
+    var worst = shown.slice().sort(function (a, b) { return b.median_gap - a.median_gap; })[0];
+    var bar = el("div", { class: "segmented", role: "group", "aria-label": "Which owners to compare" });
+    segmented(bar, [["all", "All " + d.comparisons.length]].concat(groups.map(function (g) { return [g, GROUPS[g].replace(" vs ", " / ")]; })), LZ.group, function (g) { LZ.group = g; paintLens(); });
+    var list = el("div", { class: "cmp-list" });
+    groups.filter(function (g) { return LZ.group === "all" || g === LZ.group; }).forEach(function (g) {
+      list.appendChild(el("h3", { text: GROUPS[g] }));
+      d.comparisons.filter(function (c) { return c.group === g; }).forEach(function (c) {
+        var body = el("div", { class: "cmp-body" }), drawn = false, last = c.latest;
+        var det = el("details", { class: "cmp" }, [el("summary", {}, [
+          el("span", { class: "cmp-title" }, [el("strong", { text: c.indicator }), el("span", { class: "sub", text: c.a.label + " vs " + c.b.label })]),
+          el("span", { class: "cmp-nums" }, [el("span", { class: gapClass(c.median_gap < 2.5 ? 0 : last[3] < 0 ? -c.median_gap : c.median_gap), text: "typical gap " + c.median_gap.toFixed(1) + "%" }),
+            el("span", { class: "sub", text: last[0] + ": " + fmt(last[1]) + " vs " + fmt(last[2]) })])]), body]);
+        det.addEventListener("toggle", function () {
+          if (!det.open || drawn) return; drawn = true;
+          var plot = el("div", { class: "plot" });
+          body.appendChild(plot);
+          lineChart(plot, [{ label: c.a.label, points: c.rows.map(function (r) { return [r[0], r[1]]; }) }, { label: c.b.label + (c.lag ? " (" + c.lag + " year" + (c.lag > 1 ? "s" : "") + " earlier)" : ""), points: c.rows.map(function (r) { return [r[0], r[2]]; }) }], c.indicator + ": " + c.a.label + " and " + c.b.label);
+          body.appendChild(el("p", { class: "datum", text: "Across " + c.n + " year" + (c.n > 1 ? "s" : "") + " with both figures, the second sits a typical " + c.median_gap.toFixed(1) + "% from the first. Largest gap: " + pct(c.largest[1]) + " in " + c.largest[0] + ". Unit: " + c.unit + "." }));
+          if (c.note) body.appendChild(el("p", { class: "sub", text: c.note }));
+          body.appendChild(el("details", {}, [el("summary", { text: "Year by year" }), tableOf([["Year"], [c.a.label, "num"], [c.b.label, "num"], ["Gap", "num"]],
+            c.rows.map(function (r) { return [r[0], fmt(r[1]), fmt(r[2]), gapCell(r[3])]; }), "narrow")]));
+        });
+        list.appendChild(det);
+      });
+    });
+    out.push(panel("By owner: who published the figure", "Each line pairs two owners of the same indicator for " + lensName(iso) + ". Open one to see both series and the gap in every year.", [
+      el("div", { class: "stats" }, [stat(String(shown.length), "pairs compared"), stat(medians.length ? medians[Math.floor(medians.length / 2)].toFixed(1) + "%" : "–", "typical gap (median)"),
+        stat(worst ? worst.median_gap.toFixed(1) + "%" : "–", worst ? "widest: " + worst.indicator.toLowerCase() : "widest")]),
+      el("div", { class: "filters" }, [bar]), list,
+      el("p", { class: "sub", text: "The gap is the second figure minus the first, as a percentage of the first. A gap is not an error: the two owners often measure slightly different things, which each note explains." })]));
+    var sv = d.comparisons.filter(function (c) { return c.group === "survey_vs_international"; });
+    if (sv.length) {
+      var years = {}; sv.forEach(function (c) { c.rows.forEach(function (r) { years[r[0]] = 1; }); });
+      years = Object.keys(years).map(Number).sort();
+      var rows = sv.map(function (c) { var at = {}; c.rows.forEach(function (r) { at[r[0]] = r; }); return [c.indicator].concat(years.map(function (y) { return at[y] ? gapCell(at[y][3], c.a.label + " " + fmt(at[y][1]) + ", " + c.b.label + " " + fmt(at[y][2])) : el("td", { class: "num", text: "" }); })); });
+      rows.push(["Median gap, ignoring direction"].concat(years.map(function (y) { var m = d.by_year.filter(function (b) { return b[0] === y; })[0]; return m ? m[1].toFixed(1) + "%" : ""; })));
+      out.push(panel("By year: has the gap narrowed?", "International estimate against the national survey, one column per survey round. Blank means one side has no figure that year.", [
+        tableOf([["Indicator"]].concat(years.map(function (y) { return [String(y), "num"]; })), rows, "gapgrid"),
+        el("p", { class: "legend" }, [el("span", {}, [el("span", { class: "key gap lo2" }), "International lower than survey"]), el("span", {}, [el("span", { class: "key gap g0" }), "Within 2.5%"]), el("span", {}, [el("span", { class: "key gap hi2" }), "International higher"]), el("span", { class: "sub", text: "Darker means a larger gap." })])]));
+    }
+    if (d.windows.length) out.push(panel("By period: the same survey, read two ways", "A survey can report births or deaths over a short or a long look-back. International tables do not always say which they used, and some switch between rounds.",
+      d.windows.map(function (w) { return el("div", { class: "block" }, [el("h3", { text: w.indicator + " (" + w.unit + ")" }), tableOf([["Survey"], [w.columns[0], "num"], [w.columns[1], "num"], ["Difference", "num"]],
+        w.rows.map(function (r) { return [r[0], fmt(r[1]), r[2] === null ? "not published" : fmt(r[2]), r[2] === null ? "" : fmt(Math.round((r[1] - r[2]) * 10) / 10)]; }), "narrow")]); })));
+    if (d.places) out.push(panel("By place: what one national figure hides", "Provincial values from the " + d.places.year + " survey beside the national figure. Open a row for every province.",
+      [el("div", { class: "cmp-list" }, d.places.rows.map(function (r) {
+        var max = Math.max.apply(null, r.values.map(function (v) { return v[1]; }));
+        return el("details", { class: "cmp" }, [el("summary", {}, [el("span", { class: "cmp-title" }, [el("strong", { text: r.indicator }), el("span", { class: "sub", text: "National " + (r.national === null || r.national === undefined ? "not published" : fmt(r.national)) + " · " + r.unit })]),
+          el("span", { class: "cmp-nums" }, [el("span", { class: "sub", text: r.low[0] + " " + fmt(r.low[1]) + " to " + r.high[0] + " " + fmt(r.high[1]) }), r.ratio ? el("span", { class: "badge", text: r.ratio.toFixed(1) + "× apart" }) : null])]),
+          el("div", { class: "cmp-body bars" }, r.values.map(function (v) { return el("div", { class: "hbar" }, [el("span", { class: "hbar-label", text: v[0] }), el("span", { class: "hbar-track" }, [el("span", { class: "hbar-fill", style: "width:" + Math.max(1, 100 * v[1] / max).toFixed(1) + "%" })]), el("span", { class: "hbar-value", text: fmt(v[1]) })]); }))]);
+      }))]));
+    if (!d.has_survey) out.push(el("section", { class: "panel quiet" }, [el("p", { class: "sub", text: "No national survey is held in the repository for " + lensName(iso) + ", so the comparisons by year, period and place are shown for " + lensName(LZ.data.primary) + " only." })]));
+    return out;
+  }
+
+  function trendsTab(iso) {
+    var all = LZ.data.trends, mine = all.filter(function (t) { return t.countries[iso]; });
+    if (!mine.length) return [el("section", { class: "panel" }, [el("p", { class: "none", text: "No trend series are held for " + lensName(iso) + "." })])];
+    if (!LZ.indicator || !mine.some(function (t) { return t.key === LZ.indicator; })) LZ.indicator = mine[0].key;
+    var t = mine.filter(function (x) { return x.key === LZ.indicator; })[0];
+    var select = el("select", { id: "lind", onchange: function () { LZ.indicator = select.value; paintLens(); } }, mine.map(function (x) { var o = el("option", { value: x.key, text: x.title }); if (x.key === LZ.indicator) o.selected = true; return o; }));
+    var isos = Object.keys(t.countries).sort(function (a, b) { return (a === iso ? 0 : 1) - (b === iso ? 0 : 1) || t.countries[a].rank - t.countries[b].rank; });
+    var plot = el("div", { class: "plot" });
+    lineChart(plot, isos.map(function (c) { return { label: lensName(c), points: t.countries[c].points }; }), t.title + " by country");
+    var better = t.better === "lower" ? "Lower is better." : t.better === "higher" ? "Higher is better." : "";
+    var n = isos.length, me = t.countries[iso];
+    var chartPanel = panel("One indicator across countries", "Each line is that country's national series from the same source. " + better, [
+      el("label", { class: "pick", for: "lind" }, ["Indicator ", select]), plot,
+      el("p", { class: "datum", text: lensName(iso) + ": " + fmt(me.first[1]) + " in " + me.first[0] + " to " + fmt(me.last[1]) + " in " + me.last[0] + (me.change_pct !== undefined ? " (" + pct(me.change_pct) + ")" : "") + ". Rank " + me.rank + " of " + n + " on the latest figure. Unit: " + t.unit + "." }),
+      tableOf([["Country"], ["First"], ["Latest"], ["Change", "num"], ["Change %", "num"], ["A year, on average", "num"], ["Rank", "num"]],
+        isos.map(function (c) { var x = t.countries[c]; return [lensName(c), fmt(x.first[1]) + " (" + x.first[0] + ")", fmt(x.last[1]) + " (" + x.last[0] + ")", fmt(x.change), x.change_pct === undefined ? "–" : pct(x.change_pct), x.annual_pct === undefined ? fmt(x.per_year) : pct(x.annual_pct, 2), x.rank + " of " + n]; })),
+      el("p", { class: "sub", text: "Change runs from the first figure in or after 2000 to the latest. “A year, on average” is the steady yearly rate that would produce it. A description of each series, not a tested trend; definitions and survey methods can differ between countries." })]);
+    var rows = mine.map(function (x) {
+      var m = x.countries[iso], k = Object.keys(x.countries).length;
+      var good = x.better && m.change !== 0 ? ((x.better === "lower") === (m.change < 0) ? "improved" : "worsened") : "";
+      return [el("th", { scope: "row" }, [el("button", { class: "linklike", type: "button", text: x.title, onclick: function () { LZ.indicator = x.key; paintLens(); $("lens-body").scrollIntoView({ behavior: "smooth" }); } })]),
+        fmt(m.first[1]) + " (" + m.first[0] + ")", fmt(m.last[1]) + " (" + m.last[0] + ")", m.change_pct === undefined ? "–" : pct(m.change_pct), good, m.rank + " of " + k];
+    });
+    return [chartPanel, panel("Every indicator for " + lensName(iso), "Select an indicator to chart it against the other countries.", [
+      tableOf([["Indicator"], ["First"], ["Latest"], ["Change %", "num"], ["Direction"], ["Rank now", "num"]], rows)])];
+  }
+
+  function policyItem(e) {
+    var src = el("a", { href: e.source_url, target: "_blank", rel: "noopener noreferrer", text: e.source_title || "Source" });
+    return el("li", { class: "tl-item" }, [el("span", { class: "tl-year", text: String(e.year) }), el("div", { class: "tl-body" }, [
+      el("h4", { text: e.title }),
+      el("p", { class: "tl-tags" }, [el("span", { class: "badge", text: KIND[e.kind] || e.kind }), el("span", { class: "badge", text: LEVEL[e.level] || e.level }),
+        e.lag ? el("span", { class: "badge", text: "began " + e.started + ", " + e.lag + " year" + (e.lag > 1 ? "s" : "") + " later" }) : null,
+        el("span", { class: "sub", text: e.origin === "curated" ? (SRCTYPE[e.source_type] || "Source") : "From WHO's database" })]),
+      e.summary ? el("p", { text: e.summary }) : null,
+      el("p", { class: "sub" }, ["Date read from: ", src, e.evidence ? " · " + e.evidence : ""]),
+      e.link_check ? el("p", { class: "sub", text: "Checked " + e.link_check.date + (e.link_check.via ? " through the " + e.link_check.via : "") + ": the source answered" + (e.link_check.year_found ? " and the year appears in it." : e.link_check.document === "pdf" ? "; it is a PDF, so the year was not re-read by machine." : ".") }) : null])]);
+  }
+  function policiesTab(iso) {
+    var mine = LZ.data.policies.filter(function (e) { return e.country === iso; }), world = LZ.data.policies.filter(function (e) { return e.country === "WLD"; });
+    var levels = ["all"].concat(Object.keys(LEVEL).filter(function (l) { return mine.some(function (e) { return e.level === l; }); }));
+    if (levels.indexOf(LZ.level) < 0) LZ.level = "all";
+    var shown = mine.filter(function (e) { return LZ.level === "all" || e.level === LZ.level; }).sort(function (a, b) { return b.year - a.year; });
+    var bar = el("div", { class: "segmented", role: "group", "aria-label": "Level of government" });
+    segmented(bar, levels.map(function (l) { return [l, l === "all" ? "All " + mine.length : LEVEL[l]]; }), LZ.level, function (l) { LZ.level = l; paintLens(); });
+    var curated = mine.filter(function (e) { return e.origin === "curated"; }).length;
+    var out = [panel("Laws, policies and programmes in " + lensName(iso), "Newest first. Each entry links the page its date was read from.", [
+      el("div", { class: "stats" }, [stat(String(mine.length), "entries"), stat(String(curated), "laws, policies and programmes"), stat(String(mine.length - curated), "vaccine introductions")]),
+      levels.length > 2 ? el("div", { class: "filters" }, [bar]) : null,
+      shown.length ? el("ol", { class: "timeline" }, shown.map(policyItem)) : el("p", { class: "none", text: "No dated entries are held for " + lensName(iso) + " yet." }),
+      el("p", { class: "sub", text: "This is a short, sourced list, not a complete register of the country's law. The dates were read from the linked pages by an automated search; no person has yet checked them against the original documents." })])];
+    if (world.length) out.push(panel("Global frameworks", "International agreements that national measures followed.", [el("ol", { class: "timeline" }, world.slice().sort(function (a, b) { return b.year - a.year; }).map(policyItem))]));
+    return out;
+  }
+
+  function responsesTab(iso) {
+    var P = LZ.data.policies, out = [];
+    out.push(el("div", { class: "notice n-warn" }, [el("span", { class: "n-icon", text: "!" }), el("span", { text: "These charts show what an indicator did around the year a measure began. They do not show that the measure caused the change: other programmes, the economy and the way the figure is measured all move at the same time." })]));
+    var vac = P.filter(function (e) { return e.rollout; }), names = {}, order = [];
+    vac.forEach(function (e) { var k = e.vaccine || e.title.split(" added")[0]; if (!names[k]) { names[k] = {}; order.push(k); } names[k][e.country] = e; });
+    var isos = Object.keys(LZ.data.countries).filter(function (c) { return vac.some(function (e) { return e.country === c; }); }).sort(function (a, b) { return (a === iso ? 0 : 1) - (b === iso ? 0 : 1) || lensName(a).localeCompare(lensName(b)); });
+    if (order.length) {
+      var cell = function (e) { if (!e) return "–"; var r = e.rollout; return e.year + ": " + (r.years_to_90 !== null && r.years_to_90 !== undefined ? r.years_to_90 + "\u00a0yr" : (r.latest ? "not yet (" + fmt(r.latest[1]) + "% in\u00a0" + r.latest[0] + ")" : "no coverage data")); };
+      out.push(panel("How fast a decision reaches children: new vaccines", "The year each vaccine entered the national schedule, and the years it took for coverage to reach 90% (WHO/UNICEF estimate).", [
+        tableOf([["Vaccine"]].concat(isos.map(function (c) { return [lensName(c)]; })), order.map(function (k) { return [k].concat(isos.map(function (c) { return cell(names[k][c]); })); })),
+        el("p", { class: "sub", text: "“Not yet” gives the latest coverage. A dash means the vaccine is not recorded in that country's schedule since 1990, or the country used it before then." })]));
+      var mineV = vac.filter(function (e) { return e.country === iso && e.rollout.points.length > 1; });
+      if (mineV.length) {
+        var plot = el("div", { class: "plot" });
+        lineChart(plot, mineV.slice(0, 8).map(function (e) { return { label: (e.vaccine || e.title.split(" added")[0]) + " (" + e.year + ")", points: e.rollout.points }; }), "Coverage of each newly introduced vaccine in " + lensName(iso));
+        out.push(panel("Roll-out in " + lensName(iso), "Coverage of each vaccine from the year it was introduced.", [plot]));
+      }
+    }
+    var acted = P.filter(function (e) { return e.country === iso && e.origin === "curated" && e.responses.length; }).sort(function (a, b) { return b.year - a.year; });
+    if (acted.length) out.push(panel("Laws and programmes against their indicator", "For each measure: the linked indicator five years before it began, when it began, and five and ten years after.",
+      [el("div", { class: "cmp-list" }, acted.map(function (e) {
+        var start = e.started || e.year, body = el("div", { class: "cmp-body" }), drawn = false;
+        var det = el("details", { class: "cmp" }, [el("summary", {}, [el("span", { class: "cmp-title" }, [el("strong", { text: e.title }), el("span", { class: "sub", text: "Began " + start + " · " + (LEVEL[e.level] || e.level) })]),
+          el("span", { class: "cmp-nums" }, e.responses.slice(0, 2).map(function (r) { return el("span", { class: "sub", text: r.title + ": " + r.verdict }); }))]), body]);
+        det.addEventListener("toggle", function () {
+          if (!det.open || drawn) return; drawn = true;
+          e.responses.forEach(function (r) {
+            var plot = el("div", { class: "plot" });
+            body.appendChild(el("h4", { text: r.title + " (" + r.unit + ")" })); body.appendChild(plot);
+            lineChart(plot, [{ label: r.title, points: r.points }], r.title + " around " + start, { marks: [{ x: start, label: "began " + start }] });
+            var bits = [];
+            if (r.before) bits.push(fmt(r.before[1]) + " in " + r.before[0]);
+            bits.push(fmt(r.at[1]) + " in " + r.at[0] + " (" + r.baseline + ")");
+            if (r.after5) bits.push(fmt(r.after5[1]) + " in " + r.after5[0]);
+            if (r.after10) bits.push(fmt(r.after10[1]) + " in " + r.after10[0]);
+            body.appendChild(el("p", { class: "datum", text: bits.join(" → ") + ". " + r.verdict.charAt(0).toUpperCase() + r.verdict.slice(1) + (r.before_rate !== null && r.after_rate !== null ? ": " + fmt(r.before_rate) + " a year before, " + fmt(r.after_rate) + " a year after." : ".") }));
+            if (r.smoothed) body.appendChild(el("p", { class: "sub", text: "The source publishes this series as a smoothed trend, not as separate yearly measurements, so a change of pace in a single year cannot show in it. Treat “" + r.verdict + "” with that in mind." }));
+          });
+          body.appendChild(el("p", { class: "sub" }, ["Date read from: ", el("a", { href: e.source_url, target: "_blank", rel: "noopener noreferrer", text: e.source_title || "source" })]));
+        });
+        return det;
+      }))]));
+    var local = P.filter(function (e) { return e.country === iso && e.no_local_series; });
+    if (local.length) out.push(panel("State and provincial measures", "These apply to one part of the country. The repository holds national series only, so they are listed but not set against a figure for the whole country.", [
+      tableOf([["Measure"], ["Year", "num"], ["Level"]], local.sort(function (a, b) { return b.year - a.year; }).map(function (e) { return [e.title, e.year, LEVEL[e.level] || e.level]; }))]));
+    var lagged = P.filter(function (e) { return e.country === iso && e.lag; });
+    if (lagged.length) out.push(panel("From adoption to a start", "Measures whose source gives both the year adopted and the year implementation began.", [
+      tableOf([["Measure"], ["Adopted", "num"], ["Began", "num"], ["Years between", "num"]], lagged.map(function (e) { return [e.title, e.year, e.started, e.lag]; }))]));
+    var world = P.filter(function (e) { return e.country === "WLD" && e.followers && e.followers.length; });
+    world.forEach(function (w) {
+      var f = w.followers.filter(function (x) { return x.country === iso; }).concat(w.followers.filter(function (x) { return x.country !== iso; }));
+      out.push(panel("After " + w.title + " (" + w.year + ")", "National measures on the same subject, and how many years after the global framework each came. Timing only: it does not show the framework prompted them.", [
+        tableOf([["Country"], ["Measure"], ["Year", "num"], ["Years after", "num"]], f.map(function (x) { return [lensName(x.country), x.title, x.year, x.lag]; }))]));
+    });
+    if (out.length === 1) out.push(el("section", { class: "panel" }, [el("p", { class: "none", text: "No dated measure for " + lensName(iso) + " is linked to an indicator held in the repository yet." })]));
+    return out;
+  }
+
+  function paintLens() {
+    var body = $("lens-body"), iso = LZ.country, d = LZ.data;
+    body.textContent = "";
+    if (d.error) { body.appendChild(el("section", { class: "panel" }, [el("p", { class: "none", text: d.error })])); return; }
+    $("lhint").textContent = { differences: "The same indicator as different owners publish it, and how the gap moves by year, look-back period and place.",
+      trends: "How far and how fast each indicator has moved in each country.", policies: "Dated laws, policies and programmes, national and sub-national, each with its source.",
+      responses: "What the data did before and after a measure began, and how quickly a decision turned into coverage." }[LZ.tab];
+    ({ differences: differencesTab, trends: trendsTab, policies: policiesTab, responses: responsesTab })[LZ.tab](iso).forEach(function (n) { if (n) body.appendChild(n); });
+    var q = "#/lenses?tab=" + LZ.tab + "&country=" + iso;
+    if (location.hash !== q) history.replaceState(null, "", q);
+  }
+  function renderLenses(query) {
+    (LZ.data ? Promise.resolve(LZ.data) : getJSON("data/lenses.json").then(function (d) { LZ.data = d; return d; })).then(function (d) {
+      var isos = Object.keys(d.countries || {}).sort(function (a, b) { return (a === d.primary ? 0 : 1) - (b === d.primary ? 0 : 1) || d.countries[a].localeCompare(d.countries[b]); });
+      var want = query.get("country"), tab = query.get("tab");
+      if (want && isos.indexOf(want) >= 0) LZ.country = want;
+      if (!LZ.country || isos.indexOf(LZ.country) < 0) LZ.country = isos[0];
+      if (tab && LTABS.some(function (t) { return t[0] === tab; })) LZ.tab = tab;
+      segmented($("lcountry"), isos.map(function (c) { return [c, d.countries[c]]; }), LZ.country, function (c) { LZ.country = c; paintLens(); });
+      segmented($("ltabs"), LTABS, LZ.tab, function (t) { LZ.tab = t; paintLens(); });
+      paintLens();
+    }).catch(function (e) { $("lhint").textContent = "The lenses could not be loaded: " + e.message; });
+  }
+
   // ---------- routing and start-up
   function route() {
     var hash = location.hash.replace(/^#\/?/, ""), name = hash.split("?")[0] || "ask", query = new URLSearchParams(hash.split("?")[1] || "");
@@ -615,6 +839,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".view"), function (v) { v.hidden = v.id !== "view-" + name; });
     Array.prototype.forEach.call(document.querySelectorAll(".topbar nav a"), function (a) { if (a.getAttribute("href") === "#/" + (name === "ask" ? "" : name)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     if (name === "explore") renderExplore(query.get("q") === null ? undefined : query.get("q"));
+    if (name === "lenses") renderLenses(query);
     if (name === "investigations") renderInvestigations();
     if (name === "history") renderHistory();
     window.scrollTo(0, 0);
@@ -634,7 +859,7 @@
     $("settings-cancel").addEventListener("click", function () { $("settings").close(); });
     $("xform").addEventListener("submit", function (e) { e.preventDefault(); S.filter.year = null; renderExplore(); });
     segmented($("xkind"), [["all", "Everything"], ["indicator", "Indicators"], ["literature", "Research"]], "all", function (k) { S.filter.kind = k; S.filter.year = null; renderExplore(); });
-    segmented($("xsource"), [["", "All sources"], ["worldbank", "World Bank"], ["who_gho", "WHO"], ["dhs", "DHS"], ["lit", "Research"]], "", function (s) { S.filter.source = s; S.filter.year = null; renderExplore(); });
+    segmented($("xsource"), [["", "All sources"], ["worldbank", "World Bank"], ["who_gho", "WHO"], ["who_immunization", "Immunisation"], ["dhs", "DHS"], ["lit", "Research"]], "", function (s) { S.filter.source = s; S.filter.year = null; renderExplore(); });
     segmented($("xcountry"), (site.countries || []).filter(function (c) { return c.total; }).map(function (c) { return [c.iso3 === site.primary ? "" : c.iso3, c.name + " " + c.total.toLocaleString()]; }), "", function (c) { S.filter.country = c; S.filter.year = null; paintYears(); renderExplore(); });
     paintYears();
     $("inv-form").addEventListener("submit", startInvestigation);

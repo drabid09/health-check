@@ -1,0 +1,89 @@
+{
+ "country": "GBR",
+ "introductions": [
+  {
+   "antigen": "RUBELLA",
+   "name": "Rubella vaccine",
+   "year": 1970
+  },
+  {
+   "antigen": "HIB",
+   "name": "Hib (Haemophilus influenzae type B) vaccine",
+   "year": 1992
+  },
+  {
+   "antigen": "MUMPS",
+   "name": "Mumps vaccine",
+   "year": 1995
+  },
+  {
+   "antigen": "MCV2",
+   "name": "Measles-containing vaccine 2nd dose",
+   "year": 1996
+  },
+  {
+   "antigen": "MMCV",
+   "name": "Meningococcal meningitis vaccines (any strain)",
+   "year": 1999
+  },
+  {
+   "antigen": "INFLUENZA",
+   "name": "Seasonal Influenza vaccine",
+   "year": 2000
+  },
+  {
+   "antigen": "AP",
+   "name": "aP (acellular pertussis) vaccine",
+   "year": 2002
+  },
+  {
+   "antigen": "PNEUMO_PS",
+   "name": "PPV (Pneumococcal polysaccharide vaccine)",
+   "year": 2003
+  },
+  {
+   "antigen": "IPV",
+   "name": "IPV (Inactivated polio vaccine)",
+   "year": 2004
+  },
+  {
+   "antigen": "IPV2",
+   "name": "IPV (Inactivated polio vaccine) 2nd dose",
+   "year": 2004
+  },
+  {
+   "antigen": "PNEUMO_CONJ",
+   "name": "PCV (Pneumococcal conjugate vaccine)",
+   "year": 2006
+  },
+  {
+   "antigen": "HPV",
+   "name": "HPV (Human papillomavirus) vaccine",
+   "year": 2008
+  },
+  {
+   "antigen": "ROTAVIRUS",
+   "name": "Rotavirus vaccine",
+   "year": 2013
+  },
+  {
+   "antigen": "HEPB",
+   "name": "Hepatitis B vaccine",
+   "year": 2017
+  },
+  {
+   "antigen": "COVID19",
+   "name": "COVID-19 vaccine",
+   "year": 2024
+  },
+  {
+   "antigen": "RSV_STRAT",
+   "name": "RSV (Respiratory syncytial virus) immunization strategy",
+   "year": 2024
+  }
+ ],
+ "licence": "WHO Immunization Data portal, CC BY-NC-SA 3.0 IGO unless a dataset states otherwise (https://www.who.int/about/policies/publishing/copyright)",
+ "retrieved": "2026-12-14",
+ "source": "WHO Immunization Data portal: year of introduction into the national schedule",
+ "url": "https://immunizationdata.who.int/"
+}

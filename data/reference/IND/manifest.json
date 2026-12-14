@@ -44,11 +44,19 @@
           "reason": "HTTP Error 404: Not Found"
         },
         {
+          "code": "TB_e_inc_num",
+          "reason": "no rows for this country"
+        },
+        {
           "code": "TB_1",
           "reason": "no rows for this country"
         },
         {
           "code": "NTD_1",
+          "reason": "no rows for this country"
+        },
+        {
+          "code": "MALARIA_EST_CASES",
           "reason": "no rows for this country"
         },
         {
@@ -80,11 +88,22 @@
           "reason": "HTTP Error 404: Not Found"
         }
       ],
-      "retrieved": "2026-12-12",
-      "series": 82,
+      "retrieved": "2026-12-14",
+      "series": 83,
       "years": [
         1990,
         2030
+      ]
+    },
+    "who_immunization": {
+      "api": "https://xmart-api-public.who.int/WIISE/",
+      "government_reported_series": 24,
+      "licence": "WHO Immunization Data portal, CC BY-NC-SA 3.0 IGO unless a dataset states otherwise (https://www.who.int/about/policies/publishing/copyright)",
+      "retrieved": "2026-12-14",
+      "series": 36,
+      "years": [
+        1978,
+        2025
       ]
     },
     "worldbank": {
@@ -108,5 +127,5 @@
       ]
     }
   },
-  "updated": "2026-12-13"
+  "updated": "2026-12-14"
 }

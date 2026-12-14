@@ -17,6 +17,7 @@ from types import SimpleNamespace
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from . import lenses
 from .config import ROOT
 from .models import EVIDENCE_KINDS, PROVENANCE
 from .pipeline import render
@@ -106,7 +107,7 @@ def export_data(out):
                     if trend:
                         entry["v"] = [trend["first_year"], trend["first_value"], trend["last_year"], trend["last_value"], trend["direction"]]
                     entry["n"] = len(pts)
-                    if doc["source"] in ("worldbank", "who_gho") and doc["geo_level"] == "national":
+                    if doc["source"] in ("worldbank", "who_gho", "who_immunization") and doc["geo_level"] == "national":
                         compare.setdefault("%s:%s" % (doc["source"], meta.get("code")), {})[country] = sid
                 else:
                     groups = {}
@@ -199,6 +200,13 @@ def build(out="_site", root=None):
                               for g in corpus.get("groups", [])]},
         "literature_by_year": exported["literature_by_year"], "series": exported["series"],
     }
+    try:
+        lens = lenses.build()
+    except Exception as exc:              # a fault in one lens must not take the site down with it
+        lens = {"schema": 1, "error": "The lenses could not be built: %s: %s" % (type(exc).__name__, str(exc)[:200]), "countries": {},
+                "differences": {}, "trends": [], "policies": [], "indicators": {}}
+    (out / "data" / "lenses.json").write_text(json.dumps(lens, ensure_ascii=False, separators=(",", ":")))
+    site["lenses"] = {"policies": len(lens.get("policies") or []), "trends": len(lens.get("trends") or []), "error": lens.get("error", "")}
     (out / "data" / "site.json").write_text(json.dumps(site, ensure_ascii=False))
     index = env.get_template("site_app.html").render(repo=repo, base="", site=site)
     (out / "index.html").write_text(index, encoding="utf-8")

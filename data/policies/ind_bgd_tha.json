@@ -1,0 +1,753 @@
+[
+ {
+  "id": "ind-cotpa-2003",
+  "country": "IND",
+  "title": "Cigarettes and Other Tobacco Products (Prohibition of Advertisement and Regulation of Trade and Commerce, Production, Supply and Distribution) Act, 2003 (COTPA)",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2003,
+  "year_started": null,
+  "summary": "India's national tobacco control law. It prohibits tobacco advertising and regulates the trade, production, supply and distribution of cigarettes and other tobacco products.",
+  "indicators": [
+   "tobacco_use"
+  ],
+  "source_url": "https://ntcp.mohfw.gov.in/cigarettes_and_other_tobacco_products",
+  "source_title": "Cigarettes and Other Tobacco Products (National Tobacco Control Programme, Ministry of Health and Family Welfare)",
+  "evidence": "The page heading names the Act as COTPA, 2003 and lists its date of notification as 19 May 2003.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "ind-nrhm-2005",
+  "country": "IND",
+  "title": "National Rural Health Mission (NRHM)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2005,
+  "year_started": null,
+  "summary": "A national mission to strengthen public health care for the rural population, later made one of the two sub-missions of the National Health Mission alongside the urban mission.",
+  "indicators": [
+   "maternal_mortality",
+   "infant_mortality",
+   "under5_mortality",
+   "facility_births",
+   "government_health_spending"
+  ],
+  "source_url": "https://nhm.gov.in/index1.php?lang=1&level=1&sublinkid=969&lid=49",
+  "source_title": "National Rural Health Mission :: National Health Mission",
+  "evidence": "The page says the Prime Minister launched NRHM on 12 April 2005; it also dates the Cabinet approval of the urban mission to 1 May 2013.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "ind-jsy-2005",
+  "country": "IND",
+  "title": "Janani Suraksha Yojana (JSY)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2005,
+  "year_started": null,
+  "summary": "A safe-motherhood scheme under the National Health Mission that pays cash to poor pregnant women who deliver in a health facility, aiming to cut maternal and newborn deaths.",
+  "indicators": [
+   "facility_births",
+   "skilled_births",
+   "maternal_mortality",
+   "neonatal_mortality"
+  ],
+  "source_url": "https://nhm.gov.in/index1.php?lang=1&level=3&lid=309&sublinkid=841",
+  "source_title": "Janani Suraksha Yojana :: National Health Mission",
+  "evidence": "The page states that the scheme was launched by the Prime Minister on 12 April 2005.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "ind-nfsa-2013",
+  "country": "IND",
+  "title": "National Food Security Act, 2013 (NFSA)",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2013,
+  "year_started": null,
+  "summary": "Turned subsidised food grain from a welfare scheme into a legal entitlement for a large share of the population, with nutritional support for women and children.",
+  "indicators": [
+   "stunting",
+   "wasting"
+  ],
+  "source_url": "https://nfsa.gov.in/portal/NFSA-Act",
+  "source_title": "NFSA (National Food Security Portal, Department of Food and Public Distribution)",
+  "evidence": "The page describes the enactment of the National Food Security Act 2013 on 5 July 2013 as a shift to a rights-based approach, and gives July 2013 as the Act's commencement.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "ind-sbm-2014",
+  "country": "IND",
+  "title": "Swachh Bharat Mission (SBM)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2014,
+  "year_started": null,
+  "summary": "A national sanitation drive to end open defecation by building household and community toilets and improving waste management.",
+  "indicators": [
+   "open_defecation",
+   "basic_sanitation"
+  ],
+  "source_url": "https://swachhbharatmission.ddws.gov.in/about-us",
+  "source_title": "About Us | sbm (Swachh Bharat Mission Grameen, Department of Drinking Water and Sanitation)",
+  "evidence": "The page states that the Prime Minister launched the Swachh Bharat Mission on 2 October 2014.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "ind-mission-indradhanush-2014",
+  "country": "IND",
+  "title": "Mission Indradhanush",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2014,
+  "year_started": null,
+  "summary": "A catch-up immunisation drive targeting children and pregnant women who were unvaccinated or only partly vaccinated under the routine programme, to raise full immunisation coverage.",
+  "indicators": [
+   "dtp3",
+   "measles1",
+   "hepb3"
+  ],
+  "source_url": "https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=824&lid=220",
+  "source_title": "Immunization :: National Health Mission",
+  "evidence": "The page states that Mission Indradhanush was launched in December 2014.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "ind-nhp-2017",
+  "country": "IND",
+  "title": "National Health Policy 2017",
+  "kind": "policy",
+  "level": "national",
+  "year_adopted": 2017,
+  "year_started": null,
+  "summary": "India's current national health policy, replacing the 2002 policy; it sets the direction for universal access to good-quality care and higher public spending on health.",
+  "indicators": [
+   "government_health_spending",
+   "out_of_pocket_share",
+   "uhc_index"
+  ],
+  "source_url": "https://extranet.who.int/cpcd/global-repository/national-health-policy-2017",
+  "source_title": "National Health Policy 2017 | WHO - CPCD",
+  "evidence": "WHO's country planning cycle database lists this document for India with adoption year 2017. (The Press Information Bureau release giving the Cabinet approval date would not load, so only the year is confirmed.)",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "ind-poshan-2018",
+  "country": "IND",
+  "title": "POSHAN Abhiyaan (National Nutrition Mission)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2018,
+  "year_started": null,
+  "summary": "The national flagship nutrition programme, intended to improve the nutritional status of young children, adolescent girls, pregnant women and nursing mothers, with a headline target on child stunting.",
+  "indicators": [
+   "stunting",
+   "anaemia_women"
+  ],
+  "source_url": "https://www.unicef.org/india/what-we-do/stop-stunting",
+  "source_title": "Stunting in Children & Child Nutrition: UNICEF India",
+  "evidence": "The page says POSHAN Abhiyaan was launched by the Prime Minister in March 2018 and aims at a reduction in child stunting over 2018 to 2020.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "ind-pmjay-2018",
+  "country": "IND",
+  "title": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2018,
+  "year_started": null,
+  "summary": "A publicly funded health assurance scheme that pays for hospital care for poor and vulnerable families, replacing the earlier national insurance scheme for the poor.",
+  "indicators": [
+   "out_of_pocket_share",
+   "uhc_index"
+  ],
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025111681901.pdf",
+  "source_title": "Towards Universal Healthcare: Ayushman Bharat Pradhan Mantri - Jan Arogya Yojana (Press Information Bureau backgrounder, PDF)",
+  "evidence": "The PIB document says the scheme was launched on 23 September 2018. A Health Policy and Planning article also opened gives the same launch year.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": null,
+   "document": "pdf",
+   "via": ""
+  }
+ },
+ {
+  "id": "ind-ap-aarogyasri-2007",
+  "country": "IND",
+  "title": "Rajiv Aarogyasri Community Health Insurance Scheme (Andhra Pradesh)",
+  "kind": "programme",
+  "level": "state",
+  "year_adopted": 2007,
+  "year_started": null,
+  "summary": "A state-wide, fully state-funded health insurance scheme in Andhra Pradesh covering hospital treatment for serious and life-threatening illness among poorer households.",
+  "indicators": [
+   "out_of_pocket_share"
+  ],
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4054646/",
+  "source_title": "Changes in addressing inequalities in access to hospital care in Andhra Pradesh and Maharashtra states of India: a difference-in-differences study using repeated cross-sectional surveys",
+  "evidence": "The article states that Andhra Pradesh launched its state-wide, fully state-funded health insurance scheme in 2007.",
+  "source_type": "peer_reviewed",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": "Europe PMC copy of the article"
+  }
+ },
+ {
+  "id": "ind-tn-cmchis-2009",
+  "country": "IND",
+  "title": "Chief Minister's Comprehensive Health Insurance Scheme (CMCHIS), Tamil Nadu",
+  "kind": "programme",
+  "level": "state",
+  "year_adopted": 2009,
+  "year_started": null,
+  "summary": "A premium-free, state-funded insurance scheme in Tamil Nadu covering a defined set of mainly inpatient procedures for poor and vulnerable families at public and empanelled private hospitals.",
+  "indicators": [
+   "out_of_pocket_share"
+  ],
+  "source_url": "https://documents1.worldbank.org/curated/en/345471588851378588/txt/Nuts-and-Bolts-of-the-Chief-Minister-s-Comprehensive-Health-Insurance-Scheme-CMCHIS-A-Case-Study-from-Tamil-Nadu.txt",
+  "source_title": "Nuts and Bolts of the Chief Minister's Comprehensive Health Insurance Scheme (CMCHIS): A Case Study from Tamil Nadu (World Bank)",
+  "evidence": "The case study says the scheme began implementation in 2009 under an earlier name and was renamed CMCHIS in 2012. The Tamil Nadu government page that reportedly gives 2012 would not load, so the World Bank year is used.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "ind-rj-free-medicines-2011",
+  "country": "IND",
+  "title": "Mukhyamantri Nishulk Dava Yojana (Chief Minister's Free Medicines Scheme), Rajasthan",
+  "kind": "programme",
+  "level": "state",
+  "year_adopted": 2011,
+  "year_started": null,
+  "summary": "Rajasthan's scheme to make essential medicines available free in government facilities, backed by higher public spending and a state medical services corporation for procurement and supply.",
+  "indicators": [
+   "out_of_pocket_share"
+  ],
+  "source_url": "https://www.who.int/docs/default-source/primary-health-care-conference/phc-regional-report-south-east-asia.pdf?sfvrsn=1c2a8e85",
+  "source_title": "Primary Health Care at forty: reflections from South-East Asia (WHO)",
+  "evidence": "The WHO report states that the State Government of Rajasthan introduced the scheme in 2011. The Rajasthan Medical Services Corporation page would not load, so the exact launch date is not confirmed.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": null,
+   "document": "pdf",
+   "via": ""
+  }
+ },
+ {
+  "id": "bgd-hpsp-1998",
+  "country": "BGD",
+  "title": "Health and Population Sector Programme (HPSP)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 1998,
+  "year_started": null,
+  "summary": "Bangladesh's first sector-wide health programme (1998-2003), which replaced many separate projects with one government-led programme financed jointly with development partners.",
+  "indicators": [
+   "under5_mortality",
+   "maternal_mortality",
+   "modern_contraception"
+  ],
+  "source_url": "https://documents1.worldbank.org/curated/en/201211514407103482/txt/ICR4281-replacement.txt",
+  "source_title": "Implementation Completion and Results Report: Bangladesh - Health Sector Development Program (P118708), Report No. ICR00004281 (World Bank)",
+  "evidence": "A footnote lists the first sector programme as HPSP 1998-2003, followed by HNPSP 2003-2011.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "bgd-community-clinics-1998",
+  "country": "BGD",
+  "title": "Community Clinics (community-based health services)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 1998,
+  "year_started": null,
+  "summary": "Introduced village-level clinics offering essential primary health care as a one-stop service for rural communities; more than 14,000 were operating by 2019.",
+  "indicators": [
+   "uhc_index",
+   "antenatal_care"
+  ],
+  "source_url": "https://www.who.int/bangladesh/activities/strengthening-community-based-health-services/strengthening-community-based-health-services",
+  "source_title": "Strengthening community-based health services (WHO Bangladesh)",
+  "evidence": "The page states that Bangladesh introduced community clinics in 1998. The 2001 closure and 2009 revitalisation are not stated on this page and were not confirmed on another page that loaded.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "bgd-sanitation-campaign-2003",
+  "country": "BGD",
+  "title": "National Sanitation Campaign",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2003,
+  "year_started": null,
+  "summary": "A government campaign run through several tiers of local government from 2003 to 2006 to end open defecation in rural areas and reach full sanitation coverage by 2010.",
+  "indicators": [
+   "open_defecation",
+   "basic_sanitation"
+  ],
+  "source_url": "https://documents1.worldbank.org/curated/en/742331468006879467/txt/717460WP0Box370on0Bangladesh0Report.txt",
+  "source_title": "Long-Term Sustainability of Improved Sanitation in Rural Bangladesh (Water and Sanitation Program technical paper, World Bank)",
+  "evidence": "The executive summary says the government scaled up a national sanitation campaign from 2003 to 2006, aiming to stop rural open defecation by 2010.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "bgd-tobacco-act-2005",
+  "country": "BGD",
+  "title": "Smoking and Tobacco Products Usage (Control) Act, 2005",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2005,
+  "year_started": null,
+  "summary": "Bangladesh's national tobacco control law, passed the year after the country ratified the WHO tobacco treaty and strengthened by amendment in 2013.",
+  "indicators": [
+   "tobacco_use"
+  ],
+  "source_url": "https://www.who.int/bangladesh/news/detail/15-01-2017-making-a-difference-tobacco-control-in-bangladesh",
+  "source_title": "Making a difference: Tobacco control in Bangladesh (WHO Bangladesh)",
+  "evidence": "The page says the government enacted the Act in 2005 and amended it in 2013; the government tobacco cell's own page would not load.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "bgd-mhvs-2007",
+  "country": "BGD",
+  "title": "Maternal Health Voucher Scheme (demand-side financing)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2007,
+  "year_started": null,
+  "summary": "Gives poor pregnant women vouchers for antenatal check-ups, skilled delivery and postnatal care from approved providers; it started as a pilot in 21 sub-districts and grew to 53 by 2010.",
+  "indicators": [
+   "antenatal_care",
+   "skilled_births",
+   "facility_births",
+   "maternal_mortality"
+  ],
+  "source_url": "https://journals.plos.org/plosmedicine/article?id=10.1371%2Fjournal.pmed.1004022",
+  "source_title": "Health care services use, stillbirth, and neonatal and infant survival following implementation of the Maternal Health Voucher Scheme in Bangladesh: A difference-in-differences analysis of Bangladesh Demographic and Health Survey data, 2000 to 2016 (PLOS Medicine)",
+  "evidence": "The introduction dates the pilot to 2006 to 2007 (a financial year) and the discussion says it was introduced in 2007; a Health Policy and Planning article also opened dates implementation in its study sub-district to April 2007. No government page was found.",
+  "source_type": "peer_reviewed",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "bgd-hpnsdp-2011",
+  "country": "BGD",
+  "title": "Health, Population and Nutrition Sector Development Programme (HPNSDP)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2011,
+  "year_started": null,
+  "summary": "The third sector-wide health programme, focused on strengthening health systems and improving health, family planning and nutrition services across the whole public sector.",
+  "indicators": [
+   "under5_mortality",
+   "maternal_mortality",
+   "skilled_births",
+   "modern_contraception"
+  ],
+  "source_url": "https://documents1.worldbank.org/curated/en/201211514407103482/txt/ICR4281-replacement.txt",
+  "source_title": "Implementation Completion and Results Report: Bangladesh - Health Sector Development Program (P118708), Report No. ICR00004281 (World Bank)",
+  "evidence": "The report says the programme was to be implemented from 2011 to 2016; a footnote in the same report gives 2011-2017, reflecting an extension.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "bgd-national-health-policy-2011",
+  "country": "BGD",
+  "title": "National Health Policy 2011",
+  "kind": "policy",
+  "level": "national",
+  "year_adopted": 2011,
+  "year_started": null,
+  "summary": "The national health policy that frames access to health, nutrition and population services as part of recognised human rights and guides the sector programmes that followed.",
+  "indicators": [
+   "uhc_index"
+  ],
+  "source_url": "https://cdn.who.int/media/docs/default-source/searo/bangladesh/pdf-reports/year-2014-2015/who-country-cooperation-strategy-bangladesh-2014-2017-ccs-ban-2014-2017.pdf",
+  "source_title": "WHO Country Cooperation Strategy Bangladesh 2014-2017",
+  "evidence": "The governance section says the Government of Bangladesh has framed the National Health Policy 2011. The year is the one in the policy's name; the approval date itself was not found.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": null,
+   "document": "pdf",
+   "via": ""
+  }
+ },
+ {
+  "id": "bgd-nutrition-policy-2015",
+  "country": "BGD",
+  "title": "National Nutrition Policy 2015",
+  "kind": "policy",
+  "level": "national",
+  "year_adopted": 2015,
+  "year_started": null,
+  "summary": "A multisectoral nutrition policy that assigns action to several ministries and led to the second National Plan of Action for Nutrition for 2016-2025.",
+  "indicators": [
+   "stunting",
+   "wasting",
+   "anaemia_women"
+  ],
+  "source_url": "https://documents1.worldbank.org/curated/en/553931536092795914/txt/Supporting-the-National-Action-Plan-on-Nutrition.txt",
+  "source_title": "Supporting the National Action Plan on Nutrition: Estimating the Costs, Impact, and Cost-Effectiveness, and Economic Benefits of Expanding the Coverage of Direct Nutrition Interventions in Bangladesh (World Bank)",
+  "evidence": "The paper states that the National Nutrition Policy was adopted in 2015 and that the second action plan covers 2016-2025.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "bgd-hpnsp4-2017",
+  "country": "BGD",
+  "title": "4th Health, Population and Nutrition Sector Programme (4th HPNSP)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2017,
+  "year_started": null,
+  "summary": "The fourth sector-wide programme, a five-and-a-half-year plan covering governance, health system strengthening and delivery of quality health, nutrition and population services.",
+  "indicators": [
+   "uhc_index",
+   "under5_mortality",
+   "maternal_mortality"
+  ],
+  "source_url": "https://documents1.worldbank.org/curated/en/519821560339000771/txt/Social-Management-Framework.txt",
+  "source_title": "Health Sector Support Project (HSSP) Including Additional Financing: Updated Social Management Framework (Ministry of Health and Family Welfare, Government of Bangladesh)",
+  "evidence": "This ministry document says the 4th HPNSP covers January 2017 to June 2022; the approval date is not stated in it.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "bgd-child-marriage-act-2017",
+  "country": "BGD",
+  "title": "Child Marriage Restraint Act, 2017",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2017,
+  "year_started": null,
+  "summary": "Replaced the colonial-era child marriage law with stronger penalties and prevention measures; implementing rules followed in 2018.",
+  "indicators": [
+   "child_marriage",
+   "adolescent_fertility"
+  ],
+  "source_url": "https://www.unicef.org/bangladesh/en/reports/review-and-recommendation-reform-child-marriage-restraint-act-2017",
+  "source_title": "Review and Recommendation for the Reform of the Child Marriage Restraint Act, 2017 | UNICEF Bangladesh",
+  "evidence": "The page names the law as the Child Marriage Restraint Act, 2017 and its rules as the Child Marriage Restraint Rules, 2018.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "tha-100-condom-1991",
+  "country": "THA",
+  "title": "100% Condom Programme",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 1991,
+  "year_started": null,
+  "summary": "Required condom use in every commercial sex act, enforced jointly by provincial governors, police and health officers, after a provincial pilot that began in 1989.",
+  "indicators": [
+   "hiv_prevalence"
+  ],
+  "source_url": "https://data.unaids.org/publications/irc-pub01/jc275-100pcondom_en.pdf",
+  "source_title": "Evaluation of the 100% Condom Programme in Thailand (UNAIDS Case Study)",
+  "evidence": "The case study says the approach was pioneered in Ratchaburi province in 1989 and that in August 1991 the National AIDS Committee resolved to implement it nationally. A World Bank case study also opened gives 1992 for nationwide adoption.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": null,
+   "document": "pdf",
+   "via": ""
+  }
+ },
+ {
+  "id": "tha-tobacco-products-control-act-1992",
+  "country": "THA",
+  "title": "Tobacco Products Control Act 1992",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 1992,
+  "year_started": null,
+  "summary": "Thailand's first dedicated tobacco law, placing control under the Ministry of Public Health and banning most forms of tobacco advertising, sponsorship and promotion.",
+  "indicators": [
+   "tobacco_use"
+  ],
+  "source_url": "https://www.who.int/thailand/news/feature-stories/detail/tobacco-advertisement-ban-in-thailand",
+  "source_title": "Tobacco advertisement ban in Thailand (WHO Thailand)",
+  "evidence": "The page says the Ministry of Public Health became responsible for the newly enacted Tobacco Products Control Act 1992 after 4 August 1992.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "tha-thaihealth-2001",
+  "country": "THA",
+  "title": "Health Promotion Foundation Act 2001 (Thai Health Promotion Foundation, ThaiHealth)",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2001,
+  "year_started": null,
+  "summary": "Created an independent health promotion fund financed by a 2% surcharge on tobacco and alcohol excise taxes.",
+  "indicators": [
+   "tobacco_use",
+   "alcohol_per_capita"
+  ],
+  "source_url": "https://extranet.who.int/fctcapps/fctcapps/fctc/kh/tobacco-taxation/e-library/lessons-thai-health-promotion-foundation-bulletin-world",
+  "source_title": "Lessons from the Thai Health Promotion Foundation. Bulletin of the World Health Organization. 97: 213-220 (WHO FCTC Knowledge Hub)",
+  "evidence": "The abstract shown on the page says parliament adopted the Health Promotion Foundation Act in 2001.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "tha-ucs-2002",
+  "country": "THA",
+  "title": "National Health Security Act B.E. 2545 (2002) and the Universal Coverage Scheme (30-baht scheme)",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2002,
+  "year_started": null,
+  "summary": "Gave every citizen a legal right to standard health services and set up the National Health Security Office and fund that run the tax-financed Universal Coverage Scheme.",
+  "indicators": [
+   "out_of_pocket_share",
+   "uhc_index",
+   "government_health_spending"
+  ],
+  "source_url": "https://eng.nhso.go.th/law-regulation",
+  "source_title": "Law & Regulation | NHSO English Website",
+  "evidence": "The page says the Act was published in the Government Gazette on 18 November 2002; NHSO's 'UCS at a Glance' page gives 2002 as the launch year. A World Bank study also opened dates the first six-province pilot to April 2001; the government year is used.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "tha-national-health-act-2007",
+  "country": "THA",
+  "title": "National Health Act B.E. 2550 (2007)",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2007,
+  "year_started": null,
+  "summary": "Established the National Health Commission Office and a participatory process for shaping health policy, serving as a framework for health system reform.",
+  "indicators": [],
+  "source_url": "https://en.nationalhealth.or.th/national-health-act-of-thailand-and-the-17-years-of-interconnectedness-of-hard-and-soft-power/",
+  "source_title": "National Health Act of Thailand and the 17 years of interconnectedness of hard and soft power - NHCO",
+  "evidence": "The page states that the National Health Commission Office was established under the National Health Act of 2007.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "tha-alcohol-control-act-2008",
+  "country": "THA",
+  "title": "Alcoholic Beverage Control Act B.E. 2551 (2008)",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2008,
+  "year_started": null,
+  "summary": "Thailand's comprehensive alcohol law, creating national policy and control committees and restricting alcohol sales and advertising.",
+  "indicators": [
+   "alcohol_per_capita"
+  ],
+  "source_url": "https://ddc.moph.go.th/uploads/files/14020220209072300.pdf",
+  "source_title": "Alcoholic Beverage Control Act, B.E. 2551 (2008), unofficial translation (Department of Disease Control, Ministry of Public Health)",
+  "evidence": "The text is dated 6 February B.E. 2551 and a footnote records publication in the Government Gazette on 13 February 2008, with the Act in force from the following day.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": null,
+   "document": "pdf",
+   "via": ""
+  }
+ },
+ {
+  "id": "tha-tobacco-products-control-act-2017",
+  "country": "THA",
+  "title": "Tobacco Products Control Act B.E. 2560 (2017)",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2017,
+  "year_started": null,
+  "summary": "The updated tobacco law that replaced the 1992 legislation and brought Thai tobacco control in line with the WHO tobacco treaty.",
+  "indicators": [
+   "tobacco_use"
+  ],
+  "source_url": "https://www.who.int/thailand/activities/curbing_tobacco",
+  "source_title": "Supporting policies and regulations to curb tobacco use (WHO Thailand)",
+  "evidence": "The page names the law as the Tobacco Product Control Act B.E. 2560 (2017); it gives no separate effective date.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ },
+ {
+  "id": "tha-malaria-elimination-2017",
+  "country": "THA",
+  "title": "National Malaria Elimination Strategy 2017-2026",
+  "kind": "strategy",
+  "level": "national",
+  "year_adopted": 2017,
+  "year_started": null,
+  "summary": "A cabinet-approved strategy that shifted the malaria programme from control to elimination, built on rapid case notification, investigation and response, with a 2024 elimination target.",
+  "indicators": [
+   "malaria_incidence"
+  ],
+  "source_url": "https://www.who.int/news-room/feature-stories/detail/thailand-gears-up-to-eliminate-malaria-by-2024",
+  "source_title": "Thailand gears up to eliminate malaria by 2024 (WHO)",
+  "evidence": "The page says the strategy has been in place since 2017 and guides malaria programming until 2026.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ }
+]

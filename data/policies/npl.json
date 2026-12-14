@@ -1,0 +1,388 @@
+[
+ {
+  "id": "npl-safe-abortion-2002",
+  "country": "NPL",
+  "title": "Legalisation of abortion under the Muluki Ain (Eleventh Amendment)",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2002,
+  "year_started": 2004,
+  "summary": "Parliament replaced a near-total ban with a law allowing abortion on request up to 12 weeks and on set medical or legal grounds after that. Listed facilities then began offering legal services, the first in March 2004.",
+  "indicators": [
+   "maternal_mortality"
+  ],
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3373381/",
+  "source_title": "Implementation of legal abortion in Nepal: a model for rapid scale-up of high-quality care (Reproductive Health, 2012)",
+  "evidence": "The article says Parliament passed the reform in March 2002 through the Muluki Ain 11th Amendment and that the first legal services were offered from March 2004.",
+  "source_type": "peer_reviewed",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": "Europe PMC copy of the article"
+  }
+ },
+ {
+  "id": "npl-maternity-incentive-2005",
+  "country": "NPL",
+  "title": "Maternity Incentive Scheme (later Safe Delivery Incentive Programme)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2005,
+  "year_started": null,
+  "summary": "Introduced a cash payment to women to offset the transport cost of giving birth in a health facility. It was the first step of the free delivery care policy that later became Aama.",
+  "indicators": [
+   "facility_births",
+   "skilled_births"
+  ],
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6037495/",
+  "source_title": "Contribution of Nepal's Free Delivery Care Policies in Improving Utilisation of Maternal Health Services (Int J Health Policy Manag, 2018)",
+  "evidence": "The abstract states that the free delivery care policy was implemented in 2005 under the name Maternity Incentive Scheme to reduce transport costs of facility births.",
+  "source_type": "peer_reviewed",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": "Europe PMC copy of the article"
+  }
+ },
+ {
+  "id": "npl-free-health-care-2008",
+  "country": "NPL",
+  "title": "Free essential health care services (Free Health Care Policy)",
+  "kind": "policy",
+  "level": "national",
+  "year_adopted": 2008,
+  "year_started": null,
+  "summary": "Made essential health care services free of charge for everyone at health posts and sub-health posts, following the 2007 interim constitution's right to free basic care. Free care was extended to hospitals the next year.",
+  "indicators": [
+   "out_of_pocket_share",
+   "uhc_index"
+  ],
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6125041/",
+  "source_title": "Designing the Free Drugs List in Nepal: A Balancing Act Between Technical Strengths and Policy Processes (MDM Policy & Practice, 2017)",
+  "evidence": "The background section says the government declared essential services free at all health posts and sub-health posts in mid-January 2008, with free hospital care following in 2009; other articles date earlier targeted exemptions to 2006, so 2008 marks the universal step.",
+  "source_type": "peer_reviewed",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": "Europe PMC copy of the article"
+  }
+ },
+ {
+  "id": "npl-aama-2009",
+  "country": "NPL",
+  "title": "Aama Programme (free delivery care with transport and antenatal incentives)",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2009,
+  "year_started": null,
+  "summary": "Expanded the maternity incentive into free delivery services at health facilities, keeping the transport payment and adding a cash incentive for completing four antenatal visits.",
+  "indicators": [
+   "facility_births",
+   "skilled_births",
+   "antenatal_care"
+  ],
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6037495/",
+  "source_title": "Contribution of Nepal's Free Delivery Care Policies in Improving Utilisation of Maternal Health Services (Int J Health Policy Manag, 2018)",
+  "evidence": "The abstract states that in 2009 the scheme was expanded to include free delivery services and renamed the Aama programme, with a cash incentive for four antenatal visits.",
+  "source_type": "peer_reviewed",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": "Europe PMC copy of the article"
+  }
+ },
+ {
+  "id": "npl-sanitation-master-plan-2011",
+  "country": "NPL",
+  "title": "Sanitation and Hygiene Master Plan",
+  "kind": "strategy",
+  "level": "national",
+  "year_adopted": 2011,
+  "year_started": null,
+  "summary": "The national plan behind the open-defecation-free campaign, which aimed to make the whole country open defecation free by 2017.",
+  "indicators": [
+   "open_defecation",
+   "basic_sanitation"
+  ],
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602253/",
+  "source_title": "What motivates open defecation? A qualitative study from a rural setting in Nepal (PLoS One, 2019)",
+  "evidence": "The introduction says the government aimed to make Nepal open defecation free by 2017 by implementing the Sanitation and Hygiene Master Plan 2011.",
+  "source_type": "peer_reviewed",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": "Europe PMC copy of the article"
+  }
+ },
+ {
+  "id": "npl-tobacco-act-2011",
+  "country": "NPL",
+  "title": "Tobacco Product (Control and Regulatory) Act, 2011",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2011,
+  "year_started": null,
+  "summary": "Nepal's comprehensive tobacco control law: smoke-free public places, a ban on tobacco advertising, promotion and sponsorship, and pictorial health warnings covering 75% of the pack.",
+  "indicators": [
+   "tobacco_use"
+  ],
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7733063/",
+  "source_title": "Defending Comprehensive Tobacco Control Policy Implementation in Nepal From Tobacco Industry Interference (2011-2018) (Nicotine & Tobacco Research, 2020)",
+  "evidence": "The results section gives the dates: passed by Parliament on 11 April 2011, approved by the President on 9 May 2011 and effective from 7 August 2011.",
+  "source_type": "peer_reviewed",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": "Europe PMC record of the article (abstract)"
+  }
+ },
+ {
+  "id": "npl-msnp-2012",
+  "country": "NPL",
+  "title": "Multi-sector Nutrition Plan for Accelerating the Reduction of Maternal and Child Under-nutrition in Nepal, 2013-2017",
+  "kind": "strategy",
+  "level": "national",
+  "year_adopted": 2012,
+  "year_started": 2013,
+  "summary": "Brought the health, agriculture, education, local development and urban development ministries under one plan led by the National Planning Commission, with the goal of cutting maternal under-nutrition and child stunting by a third.",
+  "indicators": [
+   "stunting"
+  ],
+  "source_url": "https://faolex.fao.org/docs/pdf/nep143047.pdf",
+  "source_title": "Multi-sector Nutrition Plan, 2013-2017 (2023) - Government of Nepal, National Planning Commission, September 2012 (copy hosted on FAO FAOLEX)",
+  "evidence": "The plan's own text says it was endorsed by the Planning Commission board in March 2012 and approved by the Council of Ministers in June 2012; the cover gives the period 2013-2017. This is the government document, read from FAO's legal database.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": null,
+   "document": "pdf",
+   "via": ""
+  }
+ },
+ {
+  "id": "npl-constitution-2015",
+  "country": "NPL",
+  "title": "The Constitution of Nepal",
+  "kind": "constitution",
+  "level": "national",
+  "year_adopted": 2015,
+  "year_started": null,
+  "summary": "Made free basic health services and emergency care a fundamental right (Article 35) and split health powers across three tiers: national policy and standards to the federation, health services to provinces, basic health and sanitation to local governments, with health also a concurrent power.",
+  "indicators": [],
+  "source_url": "https://giwmscdnone.gov.np/media/files/Constitution%20of%20Nepal%20(2nd%20amd.%20English)_xf33zb3.pdf",
+  "source_title": "The Constitution of Nepal - English text, Nepal Law Commission (linked from lawcommission.gov.np/content/13437)",
+  "evidence": "Page 1 gives the Nepal Gazette publication date as 20 September 2015; Article 35 and Schedules 5 (item 16), 6 (item 9), 8 (item 9) and 9 (item 3) carry the health provisions.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": null,
+   "document": "pdf",
+   "via": ""
+  }
+ },
+ {
+  "id": "npl-pcv-2015",
+  "country": "NPL",
+  "title": "Introduction of 10-valent pneumococcal conjugate vaccine (PCV10) into the national immunisation schedule",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2015,
+  "year_started": null,
+  "summary": "Added pneumococcal conjugate vaccine to the routine infant schedule, given at 6 weeks, 10 weeks and 9 months.",
+  "indicators": [
+   "pcv3"
+  ],
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9242864/",
+  "source_title": "Effect of childhood vaccination and antibiotic use on pneumococcal populations and genome-wide associations with disease among children in Nepal: an observational study (Lancet Microbe, 2022)",
+  "evidence": "The methods state that PCV10 was included in the infant immunisation schedule from 1 August 2015.",
+  "source_type": "peer_reviewed",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": "Europe PMC copy of the article"
+  }
+ },
+ {
+  "id": "npl-health-insurance-2016",
+  "country": "NPL",
+  "title": "National Health Insurance Programme",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2016,
+  "year_started": null,
+  "summary": "Started the national health insurance scheme, piloted in Kailali, Baglung and Ilam, with the aim of universal coverage and less catastrophic health spending. The Health Insurance Act endorsed in 2017 put it under a Health Insurance Board.",
+  "indicators": [
+   "out_of_pocket_share",
+   "uhc_index"
+  ],
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9862822/",
+  "source_title": "Evaluation of the National Health Insurance Program of Nepal: are political promises translated into actions? (Health Research Policy and Systems, 2023)",
+  "evidence": "The article says the programme was piloted in three districts in 2016 and that Parliament endorsed the Health Insurance Act in 2017; the Health Insurance Board's own page gives the start as 25 Chaitra 2072 BS, which falls in April 2016.",
+  "source_type": "peer_reviewed",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": "Europe PMC copy of the article"
+  }
+ },
+ {
+  "id": "npl-local-government-operation-act-2017",
+  "country": "NPL",
+  "title": "Local Government Operation Act, 2074 (2017)",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2017,
+  "year_started": null,
+  "summary": "Federal law that spelled out the powers the constitution gave to local governments. For health it assigns them basic health, reproductive health and nutrition services, local hospitals and health facilities, and sanitation.",
+  "indicators": [],
+  "source_url": "https://giwmscdnone.gov.np/media/pdf_upload/5.%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8%E0%A5%80%E0%A4%AF%20%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%20%E0%A4%B8%E0%A4%9E%E0%A5%8D_%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%A8%20%E0%A4%90%E0%A4%A8%2C%20%E0%A5%A8%E0%A5%A6%E0%A5%AD%E0%A5%AA_uhq3r7x.pdf",
+  "source_title": "Sthaniya Sarkar Sanchalan Ain, 2074 (Local Government Operation Act, 2074) - Nepali text, Nepal Law Commission (linked from lawcommission.gov.np/content/12760)",
+  "evidence": "The header shows Act No. 26 of BS 2074 with authentication date 2074/6/29, which falls in October 2017; the page prints only the Nepali calendar date. A journal letter (PMC6499910) also names it the Local Government Operation Act 2017.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": null,
+   "document": "pdf",
+   "via": ""
+  }
+ },
+ {
+  "id": "npl-bagmati-health-service-act-2018",
+  "country": "NPL",
+  "title": "Province Health Service Act, 2075 (Bagmati Province)",
+  "kind": "law",
+  "level": "provincial",
+  "year_adopted": 2018,
+  "year_started": null,
+  "summary": "Bagmati Province's own health law, passed by its Provincial Assembly, covering the management, monitoring and regulation of health services in the province with the stated aim of equitable access and quality.",
+  "indicators": [],
+  "source_url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A5%87%E0%A4%B6-%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A5%8D%E0%A4%AF-%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE-%E0%A4%90%E0%A4%A8%2C-%E0%A5%A8%E0%A5%A6%E0%A5%AD%E0%A5%AB-%E0%A4%AA%E0%A4%B9%E0%A4%BF%E0%A4%B2%E0%A5%8B-%E0%A4%B8%E0%A4%82%E0%A4%B6%E0%A5%8B%E0%A4%A7%E0%A4%A8-%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A7_q5jbug1.pdf",
+  "source_title": "Pradesh Swasthya Sewa Ain, 2075 (Province Health Service Act, 2075), consolidated to 2081/07/01 - Bagmati Province Government (linked from moh.bagamati.gov.np/content/24)",
+  "evidence": "Page 2 gives the authentication and publication date as 2075/07/19 BS and Act No. 16 of 2075; Kartik 2075 falls in October-November 2018. The page prints only the Nepali calendar date, so the 2018 is a calendar conversion.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": null,
+   "document": "pdf",
+   "via": ""
+  }
+ },
+ {
+  "id": "npl-public-health-service-act-2018",
+  "country": "NPL",
+  "title": "The Public Health Service Act, 2075 (2018)",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2018,
+  "year_started": null,
+  "summary": "Gave legal force to the constitutional right to free basic health services and emergency care, and set duties for federal, provincial and local governments and for health institutions in delivering and regulating services.",
+  "indicators": [
+   "uhc_index"
+  ],
+  "source_url": "https://giwmscdnone.gov.np/media/app/public/275/posts/1721034378_96.pdf",
+  "source_title": "The Public Health Service Act, 2075 (2018) - English text, Nepal Law Commission (linked from lawcommission.gov.np/content/12880)",
+  "evidence": "Page 1 gives the date of authentication as 2075/6/2 (18 September 2018), Act No. 11 of 2075 (2018), in force immediately.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": null,
+   "document": "pdf",
+   "via": ""
+  }
+ },
+ {
+  "id": "npl-safe-motherhood-rh-act-2018",
+  "country": "NPL",
+  "title": "The Right to Safe Motherhood and Reproductive Health Act, 2075 (2018)",
+  "kind": "law",
+  "level": "national",
+  "year_adopted": 2018,
+  "year_started": null,
+  "summary": "Turned safe motherhood and reproductive health into enforceable rights, covering maternity and obstetric care, family planning and safe abortion services, and the obligation to make them accessible.",
+  "indicators": [
+   "maternal_mortality",
+   "antenatal_care",
+   "facility_births",
+   "skilled_births",
+   "modern_contraception"
+  ],
+  "source_url": "https://giwmscdnone.gov.np/media/app/public/275/posts/1721034527_98.pdf",
+  "source_title": "The Right to Safe Motherhood and Reproductive Health Act, 2075 (2018) - English text, Nepal Law Commission (linked from lawcommission.gov.np/content/12878)",
+  "evidence": "Page 1 gives the date of authentication as 2075/6/2 (18 September 2018), Act No. 9 of 2075 (2018), in force immediately.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": null,
+   "document": "pdf",
+   "via": ""
+  }
+ },
+ {
+  "id": "npl-koshi-public-health-act-2020",
+  "country": "NPL",
+  "title": "Province No. 1 Public Health Act, 2077 (Koshi Province)",
+  "kind": "law",
+  "level": "provincial",
+  "year_adopted": 2020,
+  "year_started": null,
+  "summary": "Provincial law of Province No. 1 (now Koshi) to put into effect citizens' right to basic and emergency health services and to make services regular, effective and of good quality within the province.",
+  "indicators": [],
+  "source_url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%9C%E0%A4%A8%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A5%8D%E0%A4%AF%20%E0%A4%8F%E0%A4%A8%202077_svhc9g2.pdf",
+  "source_title": "Pradesh Na. 1 Janaswasthya Ain, 2077 (Province No. 1 Public Health Act, 2077) - Ministry of Health, Koshi Province (linked from moh.koshi.gov.np/content/10)",
+  "evidence": "Page 1 gives the authentication date as 2077/04/25 BS and Act No. 10 of 2077; Shrawan 2077 falls in July-August 2020. The page prints only the Nepali calendar date, so the 2020 is a calendar conversion.",
+  "source_type": "government",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": null,
+   "document": "pdf",
+   "via": ""
+  }
+ },
+ {
+  "id": "npl-rotavirus-2020",
+  "country": "NPL",
+  "title": "Introduction of rotavirus vaccine into the National Immunization Programme",
+  "kind": "programme",
+  "level": "national",
+  "year_adopted": 2020,
+  "year_started": null,
+  "summary": "Added rotavirus vaccine against childhood diarrhoea to the routine schedule, with nationwide roll-out planned over 2020 and 2021.",
+  "indicators": [
+   "rotavirus"
+  ],
+  "source_url": "https://www.who.int/nepal/news/detail/02-07-2020-nepal-introduces-rota-virus-vaccine-against-diarrhoea-in-children-national-immunization-programme-achieves-new-milestone",
+  "source_title": "Nepal introduces Rotavirus vaccine against diarrhoea in children: National Immunization Programme achieves new milestone (WHO Nepal, 2 July 2020)",
+  "evidence": "The WHO news release, dated 2 July 2020, reports the vaccine's launch in the National Immunization Programme on that day.",
+  "source_type": "international_body",
+  "link_check": {
+   "date": "2026-12-14",
+   "answered": true,
+   "year_found": true,
+   "document": "web page",
+   "via": ""
+  }
+ }
+]

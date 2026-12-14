@@ -56,6 +56,14 @@
           "reason": "no rows for this country"
         },
         {
+          "code": "MALARIA_CONF_CASES",
+          "reason": "no rows for this country"
+        },
+        {
+          "code": "MALARIA_EST_CASES",
+          "reason": "no rows for this country"
+        },
+        {
           "code": "NUTRITION_564",
           "reason": "no rows for this country"
         },
@@ -100,11 +108,22 @@
           "reason": "HTTP Error 404: Not Found"
         }
       ],
-      "retrieved": "2026-12-12",
-      "series": 77,
+      "retrieved": "2026-12-14",
+      "series": 78,
       "years": [
         1990,
         2030
+      ]
+    },
+    "who_immunization": {
+      "api": "https://xmart-api-public.who.int/WIISE/",
+      "government_reported_series": 21,
+      "licence": "WHO Immunization Data portal, CC BY-NC-SA 3.0 IGO unless a dataset states otherwise (https://www.who.int/about/policies/publishing/copyright)",
+      "retrieved": "2026-12-14",
+      "series": 31,
+      "years": [
+        1980,
+        2025
       ]
     },
     "worldbank": {
@@ -160,5 +179,5 @@
       ]
     }
   },
-  "updated": "2026-12-13"
+  "updated": "2026-12-14"
 }

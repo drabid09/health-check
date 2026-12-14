@@ -1,5 +1,6 @@
 name: refresh reference data
-# Re-harvests the indicator series for every country in the corpus, commits the result to main and rebuilds
+# Re-harvests the indicator series for every country in the corpus (World Bank, WHO, DHS, and the immunisation
+# coverage governments report to WHO and UNICEF), commits the result to main and rebuilds
 # the site. A series, or a whole source, that fails to answer keeps its previous copy, so an outage cannot
 # remove data or fail the run; the next monthly run picks it up.
 # (Literature is added daily by the "harvest literature" workflow.)
@@ -38,6 +39,10 @@ jobs:
           python -m chi.reference.harvest --iso3 THA --dhs TH --name Thailand --only worldbank who_gho
           python -m chi.reference.harvest --iso3 ETH --dhs ET --name Ethiopia --only worldbank who_gho
           python -m chi.reference.harvest --iso3 GBR --dhs GB --name "United Kingdom" --only worldbank who_gho
+      - name: Immunisation coverage as each government reports it, beside the WHO/UNICEF estimate
+        timeout-minutes: 20
+        continue-on-error: true
+        run: python -m chi.reference.wiise --plan
       - name: Commit the refreshed series
         id: commit
         run: scripts/ci/push.sh "Refresh indicator series $(date -u +%Y-%m-%d)" data/reference

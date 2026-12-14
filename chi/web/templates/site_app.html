@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Community Health Intelligence</title>
-<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/app.css?v={{ site.built | replace(" ", "") | replace(":", "") | replace("-", "") }}">
 </head>
 <body class="site app" data-repo="{{ repo }}" data-state="idle">
 <div class="edge" aria-hidden="true"></div>
@@ -15,6 +15,7 @@
   <nav aria-label="Site">
     <a href="#/">Ask</a>
     <a href="#/explore">Explore</a>
+    <a href="#/lenses">Lenses</a>
     <a href="#/investigations">Investigations</a>
     <a href="#/history">History</a>
   </nav>
@@ -63,6 +64,17 @@
     </section>
   </section>
 
+  <section class="view" id="view-lenses" hidden>
+    <header class="page-head"><p class="eyebrow">Lenses</p><h1>Look at a figure from six directions before you rely on it</h1>
+      <p class="lede">Owner, year, period and place: the same indicator can differ on each. Trend: it moves at a different pace in each country. Policy: it sits beside laws and programmes that may or may not show up in it.</p></header>
+    <section class="panel">
+      <div class="filters"><div class="segmented" id="lcountry" role="group" aria-label="Country"></div></div>
+      <div class="segmented tabs" id="ltabs" role="group" aria-label="Lens"></div>
+      <p class="sub" id="lhint" role="status">Loading…</p>
+    </section>
+    <div id="lens-body"></div>
+  </section>
+
   <section class="view" id="view-investigations" hidden>
     <header class="page-head"><p class="eyebrow">Investigations</p><h1>Community investigations</h1>
       <p class="lede">Each one runs through seven stages on GitHub. Open a report to read it, chart it or add what you know.</p></header>
@@ -108,6 +120,6 @@
   </form>
 </dialog>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="static/site.js"></script>
+<script src="static/site.js?v={{ site.built | replace(" ", "") | replace(":", "") | replace("-", "") }}"></script>
 </body>
 </html>

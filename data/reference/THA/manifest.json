@@ -68,11 +68,22 @@
           "reason": "HTTP Error 404: Not Found"
         }
       ],
-      "retrieved": "2026-12-12",
-      "series": 85,
+      "retrieved": "2026-12-14",
+      "series": 88,
       "years": [
         1990,
         2030
+      ]
+    },
+    "who_immunization": {
+      "api": "https://xmart-api-public.who.int/WIISE/",
+      "government_reported_series": 25,
+      "licence": "WHO Immunization Data portal, CC BY-NC-SA 3.0 IGO unless a dataset states otherwise (https://www.who.int/about/policies/publishing/copyright)",
+      "retrieved": "2026-12-14",
+      "series": 36,
+      "years": [
+        1977,
+        2025
       ]
     },
     "worldbank": {
@@ -100,5 +111,5 @@
       ]
     }
   },
-  "updated": "2026-12-13"
+  "updated": "2026-12-14"
 }

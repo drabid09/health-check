@@ -67,6 +67,57 @@ Around the pipeline:
 The current mode is shown in the sidebar and on every run. Nothing is presented as analysis when
 no model produced it.
 
+## For Genji Saurav: the lenses a figure is viewed through
+
+Genji, a number on this site is never just a number. Before you rely on one, the **Lenses** page
+(`#/lenses`) lets you look at it from six directions. Each lens answers one question.
+
+| Lens | The question it answers | Where on the page |
+|---|---|---|
+| **Owner** | Who published this figure, and does another owner give a different one? A national survey, the government's own records, and an international estimate are three different things. | Data differences, "By owner" |
+| **Year** | Has the gap between owners narrowed or widened from one survey round to the next? | Data differences, "By year" |
+| **Period** | What stretch of time does the figure look back over? The same survey gives one answer for births in the last two years and another for the last five. | Data differences, "By period" |
+| **Place** | What does the national figure hide? Provinces can sit far apart on the same indicator. | Data differences, "By place" |
+| **Trend** | How far and how fast has it moved, here and in the other countries? | Trends |
+| **Policy** | Which law, policy or programme began when, at which level of government, and what did the indicator do before and after? | Policies and laws; Policy against data |
+
+How to read each one:
+
+- **Owner.** The site pairs the same indicator from two owners and shows both lines and the gap in
+  every year. For Nepal it holds 30 such pairs. A gap is not an error. A survey counts
+  what families report; government records count doses given against a target population that may
+  be under-counted (which is how coverage passes 100%); an international estimate is a model
+  fitted through both. The note under each pair says which is which.
+- **Year.** One grid, one column per survey round. Blue means the international estimate sits below
+  the survey, red above, and darker means further apart.
+- **Period.** International tables do not always say which look-back window they used, and some
+  switch between rounds. That alone can add several points to an apparent rise.
+- **Place.** Provincial values come from the latest survey. The repository holds no district or
+  municipality figures, so this lens stops at the province.
+- **Trend.** Change runs from the first figure in or after 2000 to the latest, with the steady
+  yearly rate that would produce it and the country's rank among those held. It describes the
+  series; it is not a tested trend.
+- **Policy.** 78 dated laws, policies and programmes are held (Bangladesh 10, Ethiopia 11, United Kingdom 13, India 12, Nepal 16, Thailand 8, global frameworks 8), plus the year
+  each vaccine entered each country's schedule. Every entry links the page its date was read from.
+
+Four cautions that apply to every lens:
+
+1. **Policy against data shows timing, not cause.** An indicator that improved after a law began
+   may have been improving anyway. The page puts the pace before beside the pace after for that
+   reason, and says so on every chart.
+2. **Some series cannot show a policy at all.** Several international series are published as a
+   smoothed trend line, not as separate yearly measurements. A turn in one year cannot appear in
+   them. The page marks these.
+3. **A state or provincial measure is not set against a national figure.** They are listed, but the
+   repository holds national series only.
+4. **The policy list is short and machine-read.** Each date was found by an automated search and
+   then checked by a second automated pass that fetched the source again. No person has yet compared
+   them with the original documents. It is a starting list, not a register of law.
+
+What is not in the lenses, because it is not in the repository: Nepal's own health information
+system reports (HMIS) and the 2021 census. The government figures that are held are the ones Nepal
+reports to WHO and UNICEF each year on immunisation and tuberculosis.
+
 ## Reference corpus
 
 `data/reference/NPL/` holds the Nepal corpus, harvested from public APIs. Nothing in it is
@@ -77,6 +128,7 @@ generated or estimated by this project; each record carries its source, URL and 
 | World Bank Open Data | national indicator series: demography, mortality, service coverage, nutrition, disease, financing, workforce, WASH, education, poverty | 1990 onward |
 | WHO Global Health Observatory | national indicator series, with sex and age breakdowns where published | 1990 onward |
 | The DHS Program | Demographic and Health Survey estimates, all national indicators, and regional / provincial breakdowns for key indicators | surveys from 1996 onward |
+| WHO Immunization Data | immunisation coverage three ways: the government's administrative records, the government's official figure, and the WHO/UNICEF estimate; and the year each vaccine entered the schedule | 1980 onward |
 | Europe PMC (MEDLINE) | literature records with "Nepal" in the title; abstract text only for openly licensed articles | 1995 onward |
 
 As harvested on 2026-12-12: 85 World Bank series, 86 WHO series, 3,529 DHS national series (38 also

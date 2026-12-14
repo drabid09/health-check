@@ -95,6 +95,7 @@ ids, and under `requested_but_unavailable` every series that was asked for and n
 |---|---|---|
 | World Bank Open Data | annual national series from 1990 for a fixed list of health, demographic, WASH, education and poverty indicators | `api.worldbank.org/v2` |
 | WHO Global Health Observatory | national series from 1990 for a fixed list of indicator codes, including sex / age / residence breakdowns as published | `ghoapi.azureedge.net/api` |
+| WHO Immunization Data portal | for each routine vaccine and year: administrative coverage and official coverage as the government reported them on the WHO/UNICEF Joint Reporting Form, and the WHO/UNICEF estimate (WUENIC); the year each vaccine entered the national schedule | `xmart-api-public.who.int/WIISE` |
 | The DHS Program | every national indicator from every Demographic and Health Survey for the country, plus subnational breakdowns for about 40 key indicators | `api.dhsprogram.com/rest/dhs` |
 | Europe PMC | MEDLINE records with the country name in the title, from 1995 | `ebi.ac.uk/europepmc/webservices/rest` |
 
@@ -153,6 +154,7 @@ manifest. As understood at the time of writing:
 |---|---|
 | World Bank Open Data | Creative Commons Attribution 4.0 |
 | WHO Global Health Observatory | CC BY-NC-SA 3.0 IGO unless a dataset states otherwise |
+| WHO Immunization Data portal | CC BY-NC-SA 3.0 IGO unless a dataset states otherwise |
 | The DHS Program | indicator data from the public API; attribution to The DHS Program required |
 | Europe PMC | bibliographic metadata is freely reusable; abstracts stored only under the article's own Creative Commons licence, recorded per record |
 
@@ -177,3 +179,15 @@ its previous copy.
 
 The search index (`var/reference_index.sqlite`) is derived from these files and rebuilt
 automatically when they change.
+
+## Policies and laws (`data/policies/`)
+
+A short, sourced list of dated laws, policies and programmes for the countries in the corpus, and a
+few global frameworks. It is not harvested from an API: each entry was found by a web search, read on
+the page given in `source_url`, and then fetched a second time by an independent check that looked
+for the year in the page (`link_check`). PDFs answered but were not re-read by machine; journal
+articles that refuse automated readers were checked through Europe PMC's copy of the same article.
+
+No person has yet compared these entries with the original documents. An entry without a `source_url`,
+an id, a title or a year is ignored by the platform (`chi.lenses.load_policies`). To add one, append
+it to a file in `data/policies/` with the page that states its date.

@@ -62,7 +62,8 @@ def test_site_exports_search_index_series_and_app_shell(tmp_path):
     stored = next(d for d in docs if d["k"] == "MED:1")
     assert stored["a"] == 1 and "Synthetic abstract" not in json.dumps(stored)      # index terms only, never abstract text
     shell = (out / "index.html").read_text()
-    assert 'src="static/site.js"' in shell and "Content-Security-Policy" in shell and "api.github.com" in shell
+    assert 'src="static/site.js?v=' in shell and 'href="static/app.css?v=' in shell           # a new build never runs an old cached script
+    assert "Content-Security-Policy" in shell and "api.github.com" in shell
     assert (out / "static" / "site.js").exists()
 
 

@@ -30,6 +30,7 @@ SOURCE_LABELS = {
     "worldbank": "World Bank Open Data",
     "who_gho": "WHO Global Health Observatory",
     "dhs": "The DHS Program",
+    "who_immunization": "WHO Immunization Data",
     "europepmc": "Europe PMC (MEDLINE)",
     "openalex": "OpenAlex",
     "pubmed": "PubMed",

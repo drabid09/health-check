@@ -1,0 +1,69 @@
+{
+ "country": "NPL",
+ "introductions": [
+  {
+   "antigen": "HEPB",
+   "name": "Hepatitis B vaccine",
+   "year": 2005
+  },
+  {
+   "antigen": "HIB",
+   "name": "Hib (Haemophilus influenzae type B) vaccine",
+   "year": 2009
+  },
+  {
+   "antigen": "RUBELLA",
+   "name": "Rubella vaccine",
+   "year": 2013
+  },
+  {
+   "antigen": "IPV",
+   "name": "IPV (Inactivated polio vaccine)",
+   "year": 2014
+  },
+  {
+   "antigen": "MCV2",
+   "name": "Measles-containing vaccine 2nd dose",
+   "year": 2015
+  },
+  {
+   "antigen": "PNEUMO_CONJ",
+   "name": "PCV (Pneumococcal conjugate vaccine)",
+   "year": 2015
+  },
+  {
+   "antigen": "JAPENC",
+   "name": "Japanese Encephalitis",
+   "year": 2017
+  },
+  {
+   "antigen": "ROTAVIRUS",
+   "name": "Rotavirus vaccine",
+   "year": 2020
+  },
+  {
+   "antigen": "TYPHOID_CONJ",
+   "name": "Typhoid conjugate vaccine",
+   "year": 2022
+  },
+  {
+   "antigen": "IPV2",
+   "name": "IPV (Inactivated polio vaccine) 2nd dose",
+   "year": 2023
+  },
+  {
+   "antigen": "COVID19",
+   "name": "COVID-19 vaccine",
+   "year": 2024
+  },
+  {
+   "antigen": "HPV",
+   "name": "HPV (Human papillomavirus) vaccine",
+   "year": 2025
+  }
+ ],
+ "licence": "WHO Immunization Data portal, CC BY-NC-SA 3.0 IGO unless a dataset states otherwise (https://www.who.int/about/policies/publishing/copyright)",
+ "retrieved": "2026-12-14",
+ "source": "WHO Immunization Data portal: year of introduction into the national schedule",
+ "url": "https://immunizationdata.who.int/"
+}
