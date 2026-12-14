@@ -44,10 +44,10 @@
     },
     "openalex": {
       "api": "https://api.openalex.org/",
-      "complete": false,
+      "complete": true,
       "licence": "OpenAlex metadata is CC0. Abstract text is stored only where the work has a Creative Commons or public-domain licence, recorded per record.",
-      "records": 46700,
-      "retrieved": "2026-12-13",
+      "records": 53005,
+      "retrieved": "2026-12-14",
       "sets": {
         "health": {
           "available_at_source": 33040,
@@ -61,11 +61,11 @@
         },
         "social": {
           "available_at_source": 52013,
-          "complete": false,
+          "complete": true,
           "query": "title_and_abstract.search:\"Nepal\",primary_topic.domain.id:2, 1990-2026, year by year, most cited first within each year",
-          "records": 13680,
+          "records": 19985,
           "years": [
-            2008,
+            1990,
             2026
           ]
         }
@@ -81,7 +81,7 @@
       "public_health_subset": false,
       "query": "(\"Nepal\"[Title/Abstract] OR \"Nepal\"[MeSH Terms] OR \"Nepal\"[Affiliation]) AND (\"1990\"[PDAT] : \"2026\"[PDAT])",
       "records": 33246,
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "selection": "Every matching record.",
       "years": [
         1990,
