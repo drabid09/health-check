@@ -12,7 +12,7 @@
       "public_health_subset": true,
       "query": "(\"United Kingdom\"[Title/Abstract] OR \"United Kingdom\"[MeSH Terms] OR \"United Kingdom\"[Affiliation]) AND (\"public health\"[MeSH Terms] OR \"epidemiology\"[MeSH Subheading] OR \"prevention and control\"[MeSH Subheading] OR \"health services\"[MeSH Terms] OR \"health policy\"[MeSH Terms] OR \"socioeconomic factors\"[MeSH Terms] OR \"health care economics and organizations\"[MeSH Terms] OR \"delivery of health care\"[MeSH Terms]) AND (\"1990\"[PDAT] : \"2026\"[PDAT])",
       "records": 50000,
-      "retrieved": "2026-12-15",
+      "retrieved": "2026-12-16",
       "selection": "The same number of records from each publication year, best match first, up to the cap.",
       "years": [
         1990,
@@ -179,5 +179,5 @@
       ]
     }
   },
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }
