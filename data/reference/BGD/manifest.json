@@ -6,16 +6,16 @@
       "api": "https://api.openalex.org/",
       "complete": false,
       "licence": "OpenAlex metadata is CC0. Abstract text is stored only where the work has a Creative Commons or public-domain licence, recorded per record.",
-      "records": 11133,
-      "retrieved": "2026-12-17",
+      "records": 28559,
+      "retrieved": "2026-12-18",
       "sets": {
         "health": {
           "available_at_source": 56834,
           "complete": false,
           "query": "title_and_abstract.search:\"Bangladesh\",primary_topic.domain.id:4, 1990-2026, year by year, most cited first within each year",
-          "records": 11133,
+          "records": 28559,
           "years": [
-            2024,
+            2019,
             2026
           ]
         }
@@ -31,7 +31,7 @@
       "public_health_subset": false,
       "query": "(\"Bangladesh\"[Title/Abstract] OR \"Bangladesh\"[MeSH Terms] OR \"Bangladesh\"[Affiliation]) AND (\"1990\"[PDAT] : \"2026\"[PDAT])",
       "records": 50000,
-      "retrieved": "2026-12-17",
+      "retrieved": "2026-12-18",
       "selection": "The same number of records from each publication year, best match first, up to the cap.",
       "years": [
         1990,
@@ -230,5 +230,5 @@
       ]
     }
   },
-  "updated": "2026-12-17"
+  "updated": "2026-12-18"
 }
