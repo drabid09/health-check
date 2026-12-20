@@ -2,6 +2,25 @@
   "country": "THA",
   "country_name": "Thailand",
   "sources": {
+    "openalex": {
+      "api": "https://api.openalex.org/",
+      "complete": false,
+      "licence": "OpenAlex metadata is CC0. Abstract text is stored only where the work has a Creative Commons or public-domain licence, recorded per record.",
+      "records": 8040,
+      "retrieved": "2026-12-20",
+      "sets": {
+        "health": {
+          "available_at_source": 83080,
+          "complete": false,
+          "query": "title_and_abstract.search:\"Thailand\",primary_topic.domain.id:4, 1990-2026, year by year, most cited first within each year",
+          "records": 8040,
+          "years": [
+            2023,
+            2026
+          ]
+        }
+      }
+    },
     "pubmed": {
       "api": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
       "available_at_source": 154182,
@@ -12,7 +31,7 @@
       "public_health_subset": true,
       "query": "(\"Thailand\"[Title/Abstract] OR \"Thailand\"[MeSH Terms] OR \"Thailand\"[Affiliation]) AND (\"public health\"[MeSH Terms] OR \"epidemiology\"[MeSH Subheading] OR \"prevention and control\"[MeSH Subheading] OR \"health services\"[MeSH Terms] OR \"health policy\"[MeSH Terms] OR \"socioeconomic factors\"[MeSH Terms] OR \"health care economics and organizations\"[MeSH Terms] OR \"delivery of health care\"[MeSH Terms]) AND (\"1990\"[PDAT] : \"2026\"[PDAT])",
       "records": 50000,
-      "retrieved": "2026-12-19",
+      "retrieved": "2026-12-20",
       "selection": "The same number of records from each publication year, best match first, up to the cap.",
       "years": [
         1990,
@@ -243,5 +262,5 @@
       ]
     }
   },
-  "updated": "2026-12-19"
+  "updated": "2026-12-20"
 }
