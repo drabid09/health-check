@@ -7,7 +7,7 @@
       "complete": true,
       "licence": "OpenAlex metadata is CC0. Abstract text is stored only where the work has a Creative Commons or public-domain licence, recorded per record.",
       "records": 49976,
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-23",
       "sets": {
         "health": {
           "available_at_source": 300751,
@@ -31,7 +31,7 @@
       "public_health_subset": true,
       "query": "(\"India\"[Title/Abstract] OR \"India\"[MeSH Terms] OR \"India\"[Affiliation]) AND (\"public health\"[MeSH Terms] OR \"epidemiology\"[MeSH Subheading] OR \"prevention and control\"[MeSH Subheading] OR \"health services\"[MeSH Terms] OR \"health policy\"[MeSH Terms] OR \"socioeconomic factors\"[MeSH Terms] OR \"health care economics and organizations\"[MeSH Terms] OR \"delivery of health care\"[MeSH Terms]) AND (\"1990\"[PDAT] : \"2026\"[PDAT])",
       "records": 50000,
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-23",
       "selection": "The same number of records from each publication year, best match first, up to the cap.",
       "years": [
         1990,
@@ -278,5 +278,5 @@
       ]
     }
   },
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
 }
