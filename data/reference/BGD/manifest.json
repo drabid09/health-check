@@ -7,7 +7,7 @@
       "complete": true,
       "licence": "OpenAlex metadata is CC0. Abstract text is stored only where the work has a Creative Commons or public-domain licence, recorded per record.",
       "records": 49944,
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "sets": {
         "health": {
           "available_at_source": 56834,
@@ -31,7 +31,7 @@
       "public_health_subset": false,
       "query": "(\"Bangladesh\"[Title/Abstract] OR \"Bangladesh\"[MeSH Terms] OR \"Bangladesh\"[Affiliation]) AND (\"1990\"[PDAT] : \"2026\"[PDAT])",
       "records": 50000,
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "selection": "The same number of records from each publication year, best match first, up to the cap.",
       "years": [
         1990,
@@ -230,5 +230,5 @@
       ]
     }
   },
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
 }
