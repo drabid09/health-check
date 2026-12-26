@@ -47,7 +47,7 @@
       "complete": true,
       "licence": "OpenAlex metadata is CC0. Abstract text is stored only where the work has a Creative Commons or public-domain licence, recorded per record.",
       "records": 53005,
-      "retrieved": "2026-12-25",
+      "retrieved": "2026-12-26",
       "sets": {
         "health": {
           "available_at_source": 33040,
@@ -81,7 +81,7 @@
       "public_health_subset": false,
       "query": "(\"Nepal\"[Title/Abstract] OR \"Nepal\"[MeSH Terms] OR \"Nepal\"[Affiliation]) AND (\"1990\"[PDAT] : \"2026\"[PDAT])",
       "records": 33246,
-      "retrieved": "2026-12-25",
+      "retrieved": "2026-12-26",
       "selection": "Every matching record.",
       "years": [
         1990,
@@ -172,5 +172,5 @@
       ]
     }
   },
-  "updated": "2026-12-25"
+  "updated": "2026-12-26"
 }
